@@ -62,8 +62,11 @@ export type Line = {
   price: string;
 };
 
-export const lineKey = (l: { kind: "unit" | "qty"; unit_id: string | null; product_id: string }) =>
-  l.kind === "unit" ? `u:${l.unit_id}` : `p:${l.product_id}`;
+export const lineKey = (l: {
+  kind: "unit" | "qty";
+  unit_id: string | null;
+  product_id: string;
+}) => (l.kind === "unit" ? `u:${l.unit_id}` : `p:${l.product_id}`);
 
 export function itemToLine(it: StockItem): Line {
   return {
@@ -89,7 +92,11 @@ export function parseMoney(v: string): number {
 }
 
 export function lineQty(l: Line): number {
-  return l.kind === "unit" ? 1 : /^\d+$/.test(l.qty.trim()) ? Number(l.qty.trim()) : Number.NaN;
+  return l.kind === "unit"
+    ? 1
+    : /^\d+$/.test(l.qty.trim())
+      ? Number(l.qty.trim())
+      : Number.NaN;
 }
 
 /** IMEI/seri karşılaştırma biçimi: boşluk atılır, büyük harf; yalnız rakam ve tire ise tire de atılır. */

@@ -129,10 +129,10 @@ test("yönetici: IMEI yazarak cihaz satar (perakende), listeden düşer", async 
   await expect(page.getByRole("heading", { name: "Satış yap" })).toBeVisible();
 
   await page.getByLabel("IMEI ya da seri no").fill(imeiSold);
-  const lines = page.getByRole("list", { name: "Satış satırları" });
+  const lines = page.getByRole("table", { name: "Satış satırları" });
   await expect(lines.getByText(`${brand} Seri S`)).toBeVisible();
   await expect(lines.getByText(imeiSold)).toBeVisible();
-  await expect(lines).toContainText("Maliyet 5.000 TL");
+  await expect(lines).toContainText("5.000 TL");
 
   // Maliyetin altında fiyat: uyarı var, engel yok
   await lines.getByLabel("Birim fiyat (TL)").fill("4000");
@@ -160,13 +160,13 @@ test("yönetici: IMEI yazarak cihaz satar (perakende), listeden düşer", async 
 test("yönetici: adetli ürünü cariye satar (stoktan seç)", async ({ page }) => {
   await loginOk(page, "yonetici");
   await page.goto("/stok/satis");
-  await page.getByRole("button", { name: "Stoktan seç" }).click();
-  const dialog = page.getByRole("dialog", { name: "Stoktan seç" });
-  await dialog.getByLabel("Ara").fill(qtyBrand);
-  await dialog.getByRole("button", { name: new RegExp(`${qtyBrand} Kilif`) }).click();
-  await dialog.getByRole("button", { name: "Tamam" }).click();
+  await page.getByLabel("Stokta ara").fill(qtyBrand);
+  await page
+    .getByRole("list", { name: "Stoktaki ürünler" })
+    .getByRole("button", { name: new RegExp(`${qtyBrand} Kilif`) })
+    .click();
 
-  const lines = page.getByRole("list", { name: "Satış satırları" });
+  const lines = page.getByRole("table", { name: "Satış satırları" });
   await lines.getByLabel("Birim fiyat (TL)").fill("150");
   await lines.getByLabel("Adet").fill("9");
   await page.getByRole("button", { name: "Satışı kaydet" }).click();
@@ -191,7 +191,7 @@ test("yönetici: stokta olmayan IMEI Türkçe uyarı verir", async ({ page }) =>
   await page.goto("/stok/satis");
   await page.getByLabel("IMEI ya da seri no").fill(imeiMissing);
   await expect(page.getByRole("status").filter({ hasText: "Stokta böyle bir cihaz" })).toBeVisible();
-  await expect(page.getByRole("list", { name: "Satış satırları" })).toHaveCount(0);
+  await expect(page.getByRole("table", { name: "Satış satırları" })).toHaveCount(0);
 
   // Satılmış cihaz da eklenmez
   await page.getByLabel("IMEI ya da seri no").fill(imeiSold);
@@ -201,14 +201,14 @@ test("yönetici: stokta olmayan IMEI Türkçe uyarı verir", async ({ page }) =>
 test("yönetici: ?cihaz=<id> cihazı satıra ekli açar", async ({ page }) => {
   await loginOk(page, "yonetici");
   await page.goto(`/stok/satis?cihaz=${openUnitId}`);
-  const lines = page.getByRole("list", { name: "Satış satırları" });
+  const lines = page.getByRole("table", { name: "Satış satırları" });
   await expect(lines.getByText(imeiOpen)).toBeVisible();
   await expect(lines.getByText(`${brand} Seri S`)).toBeVisible();
 
   // Aynı cihaz ikinci satıra eklenmez
   await page.getByLabel("IMEI ya da seri no").fill(imeiOpen);
   await expect(page.getByRole("status").filter({ hasText: "zaten satırlarda" })).toBeVisible();
-  await expect(lines.getByRole("listitem")).toHaveCount(1);
+  await expect(lines.locator("tbody tr")).toHaveCount(1);
 });
 
 test("çalışan: /stok/satis 404", async ({ page }) => {

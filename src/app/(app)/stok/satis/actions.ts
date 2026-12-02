@@ -1,7 +1,11 @@
 "use server";
 
 import type { ActionResult } from "@/components/ayarlar/shared";
-import type { CustomerOpt, FoundProduct, FoundUnit } from "@/components/stok/satis/shared";
+import type {
+  CustomerOpt,
+  FoundProduct,
+  FoundUnit,
+} from "@/components/stok/satis/shared";
 import { toUserMessage } from "@/lib/errors";
 import { getSessionContext } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
@@ -43,19 +47,27 @@ export async function findStockAction(
   return {
     ok: true,
     units: r.data.units ?? [],
-    products: (r.data.products ?? []).filter((p) => p.tracking === "qty" && Number(p.qty_on_hand) > 0),
+    products: (r.data.products ?? []).filter(
+      (p) => p.tracking === "qty" && Number(p.qty_on_hand) > 0,
+    ),
   };
 }
 
 /** Ringo müşterisi arama (yalnız ad, telefon, id; stok sorgusu müşteriye dokunmaz). */
-export async function findCustomersAction(q: string): Promise<ActionResult<{ customers: CustomerOpt[] }>> {
+export async function findCustomersAction(
+  q: string,
+): Promise<ActionResult<{ customers: CustomerOpt[] }>> {
   const r = await search(q);
   if (!r.ok) return r;
   return { ok: true, customers: r.data.customers ?? [] };
 }
 
 /** Satış formundan hızlı cari ekleme. */
-export async function quickPartyAction(v: { kind: "firm" | "person"; name: string; phone: string }): Promise<
+export async function quickPartyAction(v: {
+  kind: "firm" | "person";
+  name: string;
+  phone: string;
+}): Promise<
   ActionResult<{
     party: {
       id: string;
@@ -116,7 +128,8 @@ export async function createSaleAction(
   input: SaleInput,
 ): Promise<ActionResult<{ id: string; total: number; profit: number }>> {
   if (!(await isManager())) return { ok: false, error: NOT_MANAGER };
-  if (!Array.isArray(input?.lines) || input.lines.length === 0) return { ok: false, error: "En az bir ürün ekleyin." };
+  if (!Array.isArray(input?.lines) || input.lines.length === 0)
+    return { ok: false, error: "En az bir ürün ekleyin." };
 
   const header: Record<string, unknown> = {
     buyer_kind: input.buyer_kind,

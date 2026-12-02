@@ -8,7 +8,15 @@ import {
   findStockAction,
   quickPartyAction,
 } from "@/app/(app)/stok/satis/actions";
-import { Button, Card, Input, Modal, Segmented, Select, Textarea, useToast } from "@/components/ui";
+import {
+  Button,
+  Input,
+  Modal,
+  Segmented,
+  Select,
+  Textarea,
+  useToast,
+} from "@/components/ui";
 import { formatTL, formatTLSigned } from "@/lib/stok/format";
 import {
   itemToLine,
@@ -31,6 +39,10 @@ type Pay = "" | "cash" | "card" | "transfer";
 
 const PHONE_RE = /^05\d{9}$/;
 
+const noEnter = (e: React.KeyboardEvent) => {
+  if (e.key === "Enter") e.preventDefault();
+};
+
 function todayIst(): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Istanbul",
@@ -46,14 +58,24 @@ type Props = {
 };
 
 /** /stok/satis: ürün satırları, alıcı, ödeme, canlı toplam ve kâr. İş kuralı DB'de (stock_create_sale). */
-export function SatisForm({ stock, categories, parties: initialParties, initial, initialMissing }: Props) {
+export function SatisForm({
+  stock,
+  categories,
+  parties: initialParties,
+  initial,
+  initialMissing,
+}: Props) {
   const router = useRouter();
   const toast = useToast();
   const [pending, start] = useTransition();
 
-  const [lines, setLines] = useState<Line[]>(() => (initial ? [itemToLine(initial)] : []));
+  const [lines, setLines] = useState<Line[]>(() =>
+    initial ? [itemToLine(initial)] : [],
+  );
   const [error, setError] = useState<string | undefined>(
-    initialMissing ? "Bu cihaz stokta değil, satılmış ya da bulunamadı." : undefined,
+    initialMissing
+      ? "Bu cihaz stokta değil, satılmış ya da bulunamadı."
+      : undefined,
   );
 
   // ---- ürün ekleme (IMEI/seri yazarak)
@@ -73,7 +95,9 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
 
   function addLine(l: Line): boolean {
     if (hasLine(l.key)) {
-      setCodeMsg("Bu ürün zaten satırlarda. Aynı cihaz ya da ürün iki satıra eklenemez.");
+      setCodeMsg(
+        "Bu ürün zaten satırlarda. Aynı cihaz ya da ürün iki satıra eklenemez.",
+      );
       return false;
     }
     setLines((cur) => [...cur, l]);
@@ -137,7 +161,11 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
         return;
       }
       const norm = normCode(q);
-      const exact = r.units.filter((u) => normCode(u.serial) === norm || (u.serial2 && normCode(u.serial2) === norm));
+      const exact = r.units.filter(
+        (u) =>
+          normCode(u.serial) === norm ||
+          (u.serial2 && normCode(u.serial2) === norm),
+      );
       const inStock = r.units.filter((u) => u.status === "in_stock");
       if (exact.length === 1 && exact[0].status === "in_stock") {
         const u = exact[0];
@@ -160,15 +188,18 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
         return;
       }
       setFound({ units: inStock, products: r.products });
-      setCodeMsg(inStock.length + r.products.length === 0 ? "Stokta böyle bir cihaz ya da ürün yok." : undefined);
+      setCodeMsg(
+        inStock.length + r.products.length === 0
+          ? "Stokta böyle bir cihaz ya da ürün yok."
+          : undefined,
+      );
     }, 250);
     return () => clearTimeout(t);
     // addFoundUnit yalnız setState ve ref kullanır; bağımlılığa gerek yok
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
 
-  // ---- stoktan seç
-  const [pickOpen, setPickOpen] = useState(false);
+  // ---- stoktan seç (sol bölme)
   const [pickCat, setPickCat] = useState("");
   const [pickQ, setPickQ] = useState("");
   const pickList = useMemo(() => {
@@ -176,7 +207,9 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
     return stock.filter((it) => {
       if (pickCat && it.category_id !== pickCat) return false;
       if (!q) return true;
-      return `${it.brand} ${it.model} ${it.serial ?? ""} ${it.category}`.toLocaleLowerCase("tr-TR").includes(q);
+      return `${it.brand} ${it.model} ${it.serial ?? ""} ${it.category}`
+        .toLocaleLowerCase("tr-TR")
+        .includes(q);
     });
   }, [stock, pickCat, pickQ]);
   const stockCats = useMemo(() => {
@@ -225,7 +258,9 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
     const digits = q.replace(/\D/g, "");
     return parties.filter(
       (p) =>
-        !q || p.name.toLocaleLowerCase("tr-TR").includes(q) || (digits.length >= 3 && (p.phone ?? "").includes(digits)),
+        !q ||
+        p.name.toLocaleLowerCase("tr-TR").includes(q) ||
+        (digits.length >= 3 && (p.phone ?? "").includes(digits)),
     );
   }, [parties, partyQ]);
 
@@ -238,7 +273,9 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
         setNewPartyErr(r.error);
         return;
       }
-      setParties((cur) => [...cur, r.party].sort((a, b) => a.name.localeCompare(b.name, "tr")));
+      setParties((cur) =>
+        [...cur, r.party].sort((a, b) => a.name.localeCompare(b.name, "tr")),
+      );
       setPartyId(r.party.id);
       setNewParty(null);
       toast("Cari eklendi.");
@@ -258,7 +295,8 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
 
   function lineProblem(l: Line): string | undefined {
     const price = parseMoney(l.price);
-    if (!Number.isFinite(price) || price <= 0) return "Birim fiyatı girin (0'dan büyük).";
+    if (!Number.isFinite(price) || price <= 0)
+      return "Birim fiyatı girin (0'dan büyük).";
     if (l.kind === "qty") {
       const q = lineQty(l);
       if (!Number.isFinite(q) || q < 1) return "Adet en az 1 olmalı.";
@@ -275,11 +313,15 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
       if (p) return setError(`${l.title}: ${p}`);
     }
     if (buyer === "party" && !partyId) return setError("Cari seçin.");
-    if (buyer === "customer" && !cust) return setError("Ringo müşterisini seçin.");
+    if (buyer === "customer" && !cust)
+      return setError("Ringo müşterisini seçin.");
     if (buyer === "retail") {
-      if (!retailName.trim()) return setError("Perakende alıcının adını yazın.");
+      if (!retailName.trim())
+        return setError("Perakende alıcının adını yazın.");
       if (retailPhone.trim() && !PHONE_RE.test(retailPhone.trim())) {
-        return setError("Telefonu 05XXXXXXXXX biçiminde yazın ya da boş bırakın.");
+        return setError(
+          "Telefonu 05XXXXXXXXX biçiminde yazın ya da boş bırakın.",
+        );
       }
     }
     if (!pay) return setError("Ödeme şeklini seçin.");
@@ -312,7 +354,9 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
         setError(r.error);
         return;
       }
-      toast(`Satış kaydedildi: ${formatTL(r.total)}, kâr ${formatTLSigned(r.profit)}.`);
+      toast(
+        `Satış kaydedildi: ${formatTL(r.total)}, kâr ${formatTLSigned(r.profit)}.`,
+      );
       router.push("/stok");
       router.refresh();
     });
@@ -321,37 +365,94 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
   return (
     <>
       <form
-        className="ss-form"
+        className="stk-ws-3 ss-ws"
         onSubmit={(e) => {
           e.preventDefault();
           submit();
         }}
       >
-        <Card className="ss-card">
-          <h2 className="ss-h">Ürünler</h2>
-          <div className="ss-add">
-            <Input
-              label="IMEI ya da seri no"
-              value={code}
-              inputMode="search"
-              autoComplete="off"
-              placeholder="IMEI, seri no ya da ürün adı"
-              onChange={(e) => {
-                setCode(e.target.value);
-                if (e.target.value.trim().length < 2) {
-                  seq.current++;
-                  setFound(null);
-                  setCodeMsg(undefined);
-                }
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") e.preventDefault();
-              }}
-            />
-            <Button variant="soft" onClick={() => setPickOpen(true)}>
-              Stoktan seç
-            </Button>
+        {/* SOL: stoktan seç */}
+        <section className="stk-pane stk-fill ss-left" aria-label="Stoktan seç">
+          <h2 className="stk-pane-title">Stoktan seç</h2>
+          <Input
+            label="Stokta ara"
+            value={pickQ}
+            autoComplete="off"
+            placeholder="Model, marka ya da IMEI"
+            onChange={(e) => setPickQ(e.target.value)}
+            onKeyDown={noEnter}
+          />
+          <div className="ss-chips" role="group" aria-label="Kategori">
+            <button
+              type="button"
+              aria-pressed={pickCat === ""}
+              onClick={() => setPickCat("")}
+            >
+              Tümü
+            </button>
+            {stockCats.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={pickCat === c.id}
+                onClick={() => setPickCat(c.id)}
+              >
+                {c.name}
+              </button>
+            ))}
           </div>
+          <div className="stk-scroll ss-stock-scroll">
+            {pickList.length === 0 ? (
+              <p className="stk-empty">Stokta eşleşen ürün yok.</p>
+            ) : (
+              <ul className="ss-pick" aria-label="Stoktaki ürünler">
+                {pickList.slice(0, 200).map((it) => {
+                  const k = lineKey(it);
+                  const added = lines.some((l) => l.key === k);
+                  return (
+                    <li key={k}>
+                      <button
+                        type="button"
+                        className="ss-opt"
+                        disabled={added}
+                        onClick={() => addLine(itemToLine(it))}
+                      >
+                        <b>
+                          {it.brand} {it.model}
+                        </b>
+                        <small>
+                          {it.kind === "unit" ? it.serial : `${it.qty} adet`} ·{" "}
+                          {it.category}
+                          {added ? " · Eklendi" : ""}
+                        </small>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </section>
+
+        {/* ORTA: satılacaklar */}
+        <section className="stk-pane stk-fill ss-mid" aria-label="Satılacaklar">
+          <h2 className="stk-pane-title">Satılacaklar</h2>
+          <Input
+            label="IMEI ya da seri no"
+            value={code}
+            inputMode="search"
+            autoComplete="off"
+            placeholder="IMEI, seri no ya da ürün adı"
+            onChange={(e) => {
+              setCode(e.target.value);
+              if (e.target.value.trim().length < 2) {
+                seq.current++;
+                setFound(null);
+                setCodeMsg(undefined);
+              }
+            }}
+            onKeyDown={noEnter}
+          />
           {codeMsg ? (
             <p className="ss-msg" role="status">
               {codeMsg}
@@ -361,7 +462,11 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
             <ul className="ss-suggest" aria-label="Öneriler">
               {found.units.map((u) => (
                 <li key={u.unit_id}>
-                  <button type="button" className="ss-sug" onClick={() => addFoundUnit(u)}>
+                  <button
+                    type="button"
+                    className="ss-sug"
+                    onClick={() => addFoundUnit(u)}
+                  >
                     <b>
                       {u.brand} {u.model}
                     </b>
@@ -373,12 +478,17 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
               ))}
               {found.products.map((p) => (
                 <li key={p.product_id}>
-                  <button type="button" className="ss-sug" onClick={() => addFoundProduct(p)}>
+                  <button
+                    type="button"
+                    className="ss-sug"
+                    onClick={() => addFoundProduct(p)}
+                  >
                     <b>
                       {p.brand} {p.model}
                     </b>
                     <small>
-                      {p.category} · Stokta {p.qty_on_hand} adet · Maliyet {formatTL(p.avg_cost)}
+                      {p.category} · Stokta {p.qty_on_hand} adet · Maliyet{" "}
+                      {formatTL(p.avg_cost)}
                     </small>
                   </button>
                 </li>
@@ -387,70 +497,121 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
           ) : null}
 
           {lines.length === 0 ? (
-            <p className="ss-empty">Henüz ürün eklenmedi.</p>
+            <p className="stk-empty">
+              Henüz ürün eklenmedi. IMEI yazın ya da soldan seçin.
+            </p>
           ) : (
-            <ul className="ss-lines" aria-label="Satış satırları">
-              {lines.map((l) => {
-                const price = parseMoney(l.price);
-                const q = lineQty(l);
-                const loss = Number.isFinite(price) && Number.isFinite(q) && price > 0 && price < l.cost;
-                const profit = Number.isFinite(price) && Number.isFinite(q) ? (price - l.cost) * q : null;
-                return (
-                  <li key={l.key} className="ss-line">
-                    <div className="ss-line-top">
-                      <div className="ss-line-name">
-                        <b>{l.title}</b>
-                        {l.serial ? (
-                          <small className="ss-mono">{l.serial}</small>
-                        ) : (
-                          <small>Adetli ürün, stokta {l.maxQty}</small>
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        className="ss-x"
-                        aria-label={`${l.title} satırını kaldır`}
-                        onClick={() => setLines((cur) => cur.filter((x) => x.key !== l.key))}
-                      >
-                        Kaldır
-                      </button>
-                    </div>
-                    <div className="ss-line-fields">
-                      <Input
-                        label="Birim fiyat (TL)"
-                        inputMode="decimal"
-                        value={l.price}
-                        autoComplete="off"
-                        onChange={(e) => patch(l.key, { price: e.target.value })}
-                      />
-                      {l.kind === "qty" ? (
-                        <Input
-                          label="Adet"
-                          inputMode="numeric"
-                          value={l.qty}
-                          autoComplete="off"
-                          onChange={(e) => patch(l.key, { qty: e.target.value })}
-                        />
-                      ) : null}
-                    </div>
-                    <p className="ss-sub">
-                      Maliyet {formatTL(l.cost)}
-                      {profit !== null ? `, kâr ${formatTLSigned(profit)}` : ""}
-                    </p>
-                    {loss ? (
-                      <p className="ss-warn" role="status">
-                        Zararına satış: fiyat maliyetin altında.
-                      </p>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="stk-scroll">
+              <table
+                className="stk-table ss-table"
+                aria-label="Satış satırları"
+              >
+                <thead>
+                  <tr>
+                    <th>Ürün</th>
+                    <th>Adet</th>
+                    <th>Birim fiyat (TL)</th>
+                    <th className="num">Maliyet</th>
+                    <th className="num">Kâr</th>
+                    <th aria-label="Kaldır" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {lines.map((l) => {
+                    const price = parseMoney(l.price);
+                    const q = lineQty(l);
+                    const loss =
+                      Number.isFinite(price) &&
+                      Number.isFinite(q) &&
+                      price > 0 &&
+                      price < l.cost;
+                    const profit =
+                      Number.isFinite(price) && Number.isFinite(q)
+                        ? (price - l.cost) * q
+                        : null;
+                    return (
+                      <tr key={l.key}>
+                        <td data-l="Ürün" className="ss-c-name">
+                          <div className="ss-name">
+                            <b>{l.title}</b>
+                            {l.serial ? (
+                              <small className="ss-mono">{l.serial}</small>
+                            ) : (
+                              <small>Adetli ürün, stokta {l.maxQty}</small>
+                            )}
+                            {loss ? (
+                              <small className="ss-warn" role="status">
+                                Zararına satış: fiyat maliyetin altında.
+                              </small>
+                            ) : null}
+                          </div>
+                        </td>
+                        <td data-l="Adet" className="ss-c-qty">
+                          {l.kind === "qty" ? (
+                            <input
+                              className="input ss-in"
+                              aria-label="Adet"
+                              inputMode="numeric"
+                              value={l.qty}
+                              autoComplete="off"
+                              onChange={(e) =>
+                                patch(l.key, { qty: e.target.value })
+                              }
+                            />
+                          ) : (
+                            <span className="ss-dim">1</span>
+                          )}
+                        </td>
+                        <td data-l="Birim fiyat (TL)" className="ss-c-price">
+                          <input
+                            className="input ss-in"
+                            aria-label="Birim fiyat (TL)"
+                            inputMode="decimal"
+                            value={l.price}
+                            autoComplete="off"
+                            onChange={(e) =>
+                              patch(l.key, { price: e.target.value })
+                            }
+                          />
+                        </td>
+                        <td data-l="Maliyet" className="num ss-c-cost">
+                          {formatTL(l.cost)}
+                        </td>
+                        <td
+                          data-l="Kâr"
+                          className={`num ss-c-profit${profit !== null && profit < 0 ? " ss-neg-t" : ""}`}
+                        >
+                          {profit !== null ? formatTLSigned(profit) : "-"}
+                        </td>
+                        <td className="ss-c-x">
+                          <button
+                            type="button"
+                            className="ss-x"
+                            aria-label={`${l.title} satırını kaldır`}
+                            onClick={() =>
+                              setLines((cur) =>
+                                cur.filter((x) => x.key !== l.key),
+                              )
+                            }
+                          >
+                            ×
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           )}
-        </Card>
+        </section>
 
-        <Card className="ss-card">
-          <h2 className="ss-h">Alıcı</h2>
+        {/* SAĞ: alıcı, ödeme, toplam */}
+        <aside
+          className="stk-pane stk-pane-sticky ss-right"
+          aria-label="Alıcı ve ödeme"
+        >
+          <h2 className="stk-pane-title">Alıcı</h2>
           <Segmented<Buyer>
             label="Alıcı türü"
             value={buyer}
@@ -470,9 +631,7 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
                     value={partyQ}
                     autoComplete="off"
                     onChange={(e) => setPartyQ(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") e.preventDefault();
-                    }}
+                    onKeyDown={noEnter}
                   />
                   <Button
                     variant="soft"
@@ -485,9 +644,11 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
                   </Button>
                 </div>
                 {parties.length === 0 ? (
-                  <p className="ss-empty">Henüz cari yok. &quot;Yeni cari&quot; ile ekleyin.</p>
+                  <p className="ss-sub">
+                    Henüz cari yok. &quot;Yeni cari&quot; ile ekleyin.
+                  </p>
                 ) : (
-                  <ul className="ss-pick" aria-label="Cariler">
+                  <ul className="ss-pick ss-pick-short" aria-label="Cariler">
                     {partyShown.slice(0, 40).map((p) => (
                       <li key={p.id}>
                         <button
@@ -497,11 +658,15 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
                           onClick={() => setPartyId(p.id)}
                         >
                           <b>{p.name}</b>
-                          <small>{p.phone ?? (p.kind === "firm" ? "Firma" : "Kişi")}</small>
+                          <small>
+                            {p.phone ?? (p.kind === "firm" ? "Firma" : "Kişi")}
+                          </small>
                         </button>
                       </li>
                     ))}
-                    {partyShown.length === 0 ? <li className="ss-empty">Eşleşen cari yok.</li> : null}
+                    {partyShown.length === 0 ? (
+                      <li className="ss-sub">Eşleşen cari yok.</li>
+                    ) : null}
                   </ul>
                 )}
               </>
@@ -515,7 +680,11 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
                       <b>{cust.full_name}</b>
                       <small>{cust.phone ?? ""}</small>
                     </div>
-                    <Button variant="soft" size="sm" onClick={() => setCust(null)}>
+                    <Button
+                      variant="soft"
+                      size="sm"
+                      onClick={() => setCust(null)}
+                    >
                       Değiştir
                     </Button>
                   </div>
@@ -533,16 +702,21 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
                           setCustMsg(undefined);
                         }
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") e.preventDefault();
-                      }}
+                      onKeyDown={noEnter}
                     />
                     {custMsg ? <p className="ss-msg">{custMsg}</p> : null}
                     {custList.length > 0 ? (
-                      <ul className="ss-pick" aria-label="Müşteriler">
+                      <ul
+                        className="ss-pick ss-pick-short"
+                        aria-label="Müşteriler"
+                      >
                         {custList.map((c) => (
                           <li key={c.id}>
-                            <button type="button" className="ss-opt" onClick={() => setCust(c)}>
+                            <button
+                              type="button"
+                              className="ss-opt"
+                              onClick={() => setCust(c)}
+                            >
                               <b>{c.full_name}</b>
                               <small>{c.phone ?? ""}</small>
                             </button>
@@ -552,7 +726,9 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
                     ) : null}
                   </>
                 )}
-                <p className="ss-sub">Müşterinin aşaması ve arama durumu değişmez.</p>
+                <p className="ss-sub">
+                  Müşterinin aşaması ve arama durumu değişmez.
+                </p>
               </>
             ) : null}
 
@@ -573,16 +749,15 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
                   value={retailPhone}
                   maxLength={11}
                   autoComplete="off"
-                  onChange={(e) => setRetailPhone(e.target.value.replace(/\D/g, ""))}
+                  onChange={(e) =>
+                    setRetailPhone(e.target.value.replace(/\D/g, ""))
+                  }
                 />
-                <p className="ss-sub ss-span">Perakende alıcı Ringo müşteri listesine eklenmez.</p>
               </div>
             ) : null}
           </div>
-        </Card>
 
-        <Card className="ss-card">
-          <h2 className="ss-h">Ödeme</h2>
+          <h2 className="stk-pane-title">Ödeme</h2>
           <Segmented<Pay>
             label="Ödeme şekli"
             value={pay}
@@ -593,89 +768,57 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
               { value: "transfer", label: "Havale" },
             ]}
           />
-          <div className="ss-grid2">
-            <Input label="Tarih" type="date" value={day} max={todayIst()} onChange={(e) => setDay(e.target.value)} />
-          </div>
-          <Textarea label="Not" rows={2} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />
-        </Card>
+          <Input
+            label="Tarih"
+            type="date"
+            value={day}
+            max={todayIst()}
+            onChange={(e) => setDay(e.target.value)}
+          />
+          <Textarea
+            label="Not"
+            rows={2}
+            value={note}
+            maxLength={500}
+            onChange={(e) => setNote(e.target.value)}
+          />
 
-        <div className="ss-bar">
-          <div className="ss-sum" aria-live="polite">
-            <span>
-              Toplam <b data-testid="sale-total">{formatTL(sums.total)}</b>
-            </span>
-            <span className={sums.profit < 0 ? "ss-neg" : undefined}>
-              Kâr <b data-testid="sale-profit">{formatTLSigned(sums.profit)}</b>
-            </span>
-          </div>
-          {error ? (
-            <div className="form-error" role="alert">
-              {error}
+          <div className="ss-bar">
+            <div className="ss-sum" aria-live="polite">
+              <span>
+                Toplam <b data-testid="sale-total">{formatTL(sums.total)}</b>
+              </span>
+              <span className={sums.profit < 0 ? "ss-neg" : undefined}>
+                Kâr{" "}
+                <b data-testid="sale-profit">{formatTLSigned(sums.profit)}</b>
+              </span>
             </div>
-          ) : null}
-          <div className="ss-actions">
-            <Button variant="soft" onClick={() => router.push("/stok")} disabled={pending}>
-              Vazgeç
-            </Button>
-            <Button type="submit" variant="brand" disabled={pending}>
-              {pending ? "Kaydediliyor" : "Satışı kaydet"}
-            </Button>
+            {error ? (
+              <div className="form-error" role="alert">
+                {error}
+              </div>
+            ) : null}
+            <div className="ss-actions">
+              <Button
+                variant="soft"
+                onClick={() => router.push("/stok")}
+                disabled={pending}
+              >
+                Vazgeç
+              </Button>
+              <Button type="submit" variant="brand" disabled={pending}>
+                {pending ? "Kaydediliyor" : "Satışı kaydet"}
+              </Button>
+            </div>
           </div>
-        </div>
+        </aside>
       </form>
 
-      <Modal open={pickOpen} onClose={() => setPickOpen(false)} title="Stoktan seç">
-        <div className="ss-picker">
-          <Input
-            label="Ara"
-            value={pickQ}
-            autoComplete="off"
-            data-autofocus=""
-            onChange={(e) => setPickQ(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") e.preventDefault();
-            }}
-          />
-          <Select label="Kategori" value={pickCat} onChange={(e) => setPickCat(e.target.value)}>
-            <option value="">Tümü</option>
-            {stockCats.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </Select>
-          {pickList.length === 0 ? (
-            <p className="ss-empty">Stokta eşleşen ürün yok.</p>
-          ) : (
-            <ul className="ss-pick ss-pick-tall" aria-label="Stoktaki ürünler">
-              {pickList.slice(0, 100).map((it) => {
-                const k = lineKey(it);
-                const added = lines.some((l) => l.key === k);
-                return (
-                  <li key={k}>
-                    <button type="button" className="ss-opt" disabled={added} onClick={() => addLine(itemToLine(it))}>
-                      <b>
-                        {it.brand} {it.model}
-                      </b>
-                      <small>
-                        {it.kind === "unit" ? it.serial : `${it.qty} adet`} · {it.category}
-                        {added ? " · Eklendi" : ""}
-                      </small>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          <div className="modal-foot">
-            <Button variant="brand" onClick={() => setPickOpen(false)}>
-              Tamam
-            </Button>
-          </div>
-        </div>
-      </Modal>
-
-      <Modal open={newParty !== null} onClose={() => (pending ? undefined : setNewParty(null))} title="Yeni cari">
+      <Modal
+        open={newParty !== null}
+        onClose={() => (pending ? undefined : setNewParty(null))}
+        title="Yeni cari"
+      >
         {newParty ? (
           <div className="ss-picker">
             <Input
@@ -683,7 +826,9 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
               value={newParty.name}
               maxLength={80}
               data-autofocus=""
-              onChange={(e) => setNewParty({ ...newParty, name: e.target.value })}
+              onChange={(e) =>
+                setNewParty({ ...newParty, name: e.target.value })
+              }
             />
             <Select
               label="Tür"
@@ -704,7 +849,9 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
               inputMode="tel"
               value={newParty.phone}
               maxLength={20}
-              onChange={(e) => setNewParty({ ...newParty, phone: e.target.value })}
+              onChange={(e) =>
+                setNewParty({ ...newParty, phone: e.target.value })
+              }
             />
             {newPartyErr ? (
               <div className="form-error" role="alert">
@@ -712,7 +859,11 @@ export function SatisForm({ stock, categories, parties: initialParties, initial,
               </div>
             ) : null}
             <div className="modal-foot">
-              <Button variant="soft" onClick={() => setNewParty(null)} disabled={pending}>
+              <Button
+                variant="soft"
+                onClick={() => setNewParty(null)}
+                disabled={pending}
+              >
                 Vazgeç
               </Button>
               <Button variant="brand" onClick={saveNewParty} disabled={pending}>
