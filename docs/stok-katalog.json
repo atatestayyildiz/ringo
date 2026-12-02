@@ -1,0 +1,5786 @@
+{
+ "generated": "2026-12-02",
+ "items": [
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 17e",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 16e",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 17",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro Max",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone Air",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 16",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 16 Plus",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 16 Pro Max",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 15",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 15 Plus",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 15 Pro Max",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 14",
+   "year": 2022,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 14 Plus",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 14 Pro Max",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone SE (3. nesil)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 13",
+   "year": 2021,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 13 Pro Max",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 13 mini",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 12",
+   "year": 2020,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 12 Pro",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 12 Pro Max",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 12 mini",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone SE (2. nesil)",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 11",
+   "year": 2019,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 11 Pro",
+   "year": 2019,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Apple",
+   "model": "iPhone 11 Pro Max",
+   "year": 2019,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "General Mobile",
+   "model": "GM 25",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "General Mobile",
+   "model": "GM 25 Plus",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "General Mobile",
+   "model": "GM 25 Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "General Mobile",
+   "model": "GM 26",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "General Mobile",
+   "model": "GM 24",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "General Mobile",
+   "model": "GM 24 Plus",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "General Mobile",
+   "model": "GM 24 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Google",
+   "model": "Pixel 10",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Google",
+   "model": "Pixel 10 Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Google",
+   "model": "Pixel 9a",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Google",
+   "model": "Pixel 8a",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Google",
+   "model": "Pixel 9",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Google",
+   "model": "Pixel 9 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Google",
+   "model": "Pixel 9 Pro XL",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 600",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic8 Lite",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic8 Pro",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 400",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 400 Lite",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 400 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic V3",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic V5",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic7 Lite",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic7 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X5c",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X6c",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X7c",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X9c",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 200",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 200 Lite",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 200 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 90 Lite",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic V2",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic5 Lite",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic6 Lite",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic6 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X6a",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X6b",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X7b",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X8b",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X9b",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 70 Lite",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 90",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic Vs",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic5 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X5",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X6",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X7a",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X8a",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X9a",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 50 Lite",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 60",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 70",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic4 Lite",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor Magic4 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X7",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor X8",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 10X Lite",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Honor",
+   "model": "Honor 50",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Pura 70",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 13",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 13i",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova Y72",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova Y73",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Pura 70 Ultra",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 12 SE",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 12i",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova Y91",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 10 SE",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 11 SE",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 11i",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova Y61",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova Y71",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Mate 50 Pro",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei P50 Pro",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 10",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 10 Pro",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 9 SE",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova Y60",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova Y70",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova Y90",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Y6p",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Y7a",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Y8p",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Y9a",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 8i",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 9",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Mate 40 Pro",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei P40",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei P40 Lite",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei P40 Pro",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Y7p",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei Y9s",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 7",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 7 SE",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Huawei",
+   "model": "Huawei nova 7i",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Hot 50 Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Hot 60i",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Note 50",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Note 50s",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Smart 10",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Smart 9",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Hot 40",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Hot 40 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Hot 50",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Hot 50i",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Note 40",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Note 40 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Smart 8",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Zero 30 5G",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Infinix",
+   "model": "Infinix Zero 40",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus 13",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus 13R",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus Nord 5",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus Nord CE5",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus 12",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus 12R",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus Nord 4",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus Nord CE4",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "OnePlus",
+   "model": "OnePlus Nord CE4 Lite",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A6 Pro",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno15",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno15 F",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A5",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A5 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A80",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Find X8",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno13",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno13 F",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno14",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno14 F",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A18",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A38",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A60",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A79 5G",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Find X7 Ultra",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno11",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno11 F",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno12",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno12 F",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A17",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A17k",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A58",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A78",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A98 5G",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Find N2 Flip",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno10",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno10 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno8 T",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A16s",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A57",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A76",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A77",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A96",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno7",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno7 Lite",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno8",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno8 Lite",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno8 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A16",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A54",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A74",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "A94",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Find X3 Lite",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno5",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno5 Lite",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Oppo",
+   "model": "Reno6",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 16 Pro",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C85",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 14",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 14 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 14T",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 15",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 15 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C71",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C75",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT 7",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT 7 Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme Narzo 80",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme Note 60x",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 12",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 12 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 12+",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 13",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 13 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C61",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C63",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C65",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C67",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT 6",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme Note 50",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme Note 60",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 10",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 10 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 11",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 11 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C33",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C35",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C51",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C53",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C55",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT 3",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT Neo 5",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 9",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 9 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 9 Pro+",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 9i",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C25Y",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C30",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C31",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT 2 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT Neo 3",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 8",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 8 Pro",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme 8i",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C11 2021",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C21Y",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C25",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme C25s",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Realme",
+   "model": "Realme GT Master Edition",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A27",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A37",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A57",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M17",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S26",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S26 FE",
+   "year": 2026,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S26 Ultra",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S26+",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A06",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A07",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A16",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A17",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A26",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A36",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A56",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M16",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M36",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M56",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S25",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S25 Edge",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S25 FE",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S25 Ultra",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S25+",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip7",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip7 FE",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold7",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A05",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A05s",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A15",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A25",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A35",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A55",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M15",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M35",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M55",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S24",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S24 FE",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S24 Ultra",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S24+",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip6",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold6",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A04",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A04e",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A04s",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A14",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A24",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A34",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A54",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M14",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M34",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M54",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S23",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S23 FE",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S23 Ultra",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S23+",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip5",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold5",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A03",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A03 Core",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A03s",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A13",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A23",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A33",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A52s",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A53",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A73",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M13",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M23",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M33",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy M53",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S21 FE",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S22",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S22 Ultra",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S22+",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip4",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold4",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A02",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A02s",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A12",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A22",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A32",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A42",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A52",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A72",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S21",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S21 Ultra",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S21+",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip3",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold3",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A01",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A11",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A21s",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A31",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A41",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A51",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy A71",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Note20",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Note20 Ultra",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S20",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S20 FE",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S20 Ultra",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy S20+",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold2",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Camon 40",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Phantom V Fold2",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Pop 9",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Pova 7",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark 30",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark 40",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark 40 Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark Go 5G",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Camon 30",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Camon 30 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Pop 8",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Pova 6",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Pova 6 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark 20",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark 20 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark 20C",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark 30C",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "TECNO",
+   "model": "TECNO Spark Go 2024",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo T4",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo V50",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo V50 Lite",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo V60",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo V60 Lite",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo X200 Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y19s",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y29",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y29s",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y39",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo V30",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo V30 Lite",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo V40",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo V40 Lite",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo X100",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y100",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y18",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y200",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y28",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "vivo",
+   "model": "vivo Y38",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F8",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO M8",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X8 Pro",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 15C",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 15",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 15 Pro",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 15 Pro 5G",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 15 Pro+ 5G",
+   "year": 2026,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 17",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 17 Ultra",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO C75",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO C85",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F7",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F7 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F7 Ultra",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO M7 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X7",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X7 Pro",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 14C",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 15",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi A3",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi A5",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 14",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 14 Pro",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 14 Pro 5G",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 14 Pro+ 5G",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 14S",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 15",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 15 Ultra",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 15T",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 15T Pro",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO C65",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F6",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F6 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO M6",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO M6 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X6",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X6 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 13",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 13C",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 13",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 13 5G",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 13 Pro",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 13 Pro 5G",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 13 Pro+ 5G",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 14",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 14 Ultra",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 14T",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 14T Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO C55",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F5",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F5 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO M5s",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X5",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X5 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 12",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 12C",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi A2",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 12",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 12 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 12 Pro 5G",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 12 Pro+ 5G",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 12S",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 13",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 13 Lite",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 13 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 13T",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 13T Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO C40",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F4",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F4 GT",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO M4 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO M5",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X4 Pro 5G",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 10",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 10 2022",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 10A",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 10C",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi A1",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 11",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 11 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 11 Pro 5G",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 11 Pro+ 5G",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 11S",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 12",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 12 Lite",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 12 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 12T",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 12T Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Mi 11 Lite",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Mi 11 Lite 5G NE",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Mi 11 Ultra",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO F3",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO M3",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X3 Pro",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 9A",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 9C",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 9T",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 10",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 10 5G",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 10 Pro",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 10S",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 11T",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Xiaomi 11T Pro",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Mi 10T",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Mi 10T Lite",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Mi 10T Pro",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Mi Note 10 Lite",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "POCO X3 NFC",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi 9",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 9",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 9 Pro",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Telefon",
+   "brand": "Xiaomi",
+   "model": "Redmi Note 9S",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Air 11 (M4)",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Air 13 (M4)",
+   "year": 2026,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad (A16)",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Air 11 (M3)",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Air 13 (M3)",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 11 (M5)",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 13 (M5)",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Air 11 (M2)",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Air 13 (M2)",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 11 (M4)",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 13 (M4)",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad mini (A17 Pro)",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad (10. nesil)",
+   "year": 2022,
+   "popular": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Air (5. nesil)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 11 (M2)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 12.9 (M2)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad (9. nesil)",
+   "year": 2021,
+   "popular": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 11 (M1)",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 12.9 (M1)",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad mini (6. nesil)",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad (8. nesil)",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Air (4. nesil)",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 11 (2. nesil)",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad Pro 12.9 (4. nesil)",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Apple",
+   "model": "iPad mini (5. nesil)",
+   "year": 2019,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad 10",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad X7",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad X9a",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad 9",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad X8 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad X8a",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad X9",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad X8",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Honor",
+   "model": "Honor Pad 8",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad 11.5 S",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad Pro 13.2",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad SE 11",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad 11.5",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad Air 11.5",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad Pro 11 (2024)",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad Air",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad SE",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad T 10s",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad 10.4 (2022)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad Pro 11 (2022)",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad 11",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad Pro 12.6",
+   "year": 2021,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad T 10",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad 10.4",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Huawei",
+   "model": "MatePad T 8",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Idea Tab",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Idea Tab Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Legion Tab",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab M11",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab Plus",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Legion Y700",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab P12",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab M10 (3. nesil)",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab M9",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab P11 (2. nesil)",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab P11 Pro (2. nesil)",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab P12 Pro",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab M10 Plus (3. nesil)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab M8 (4. nesil)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab P11 Plus",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab M10 FHD Plus",
+   "year": 2021,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab M8 (3. nesil)",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab P11",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab E10",
+   "year": 2020,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Lenovo",
+   "model": "Tab M8",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Realme",
+   "model": "Realme Pad 2 Lite",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Realme",
+   "model": "Realme Pad 3",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Realme",
+   "model": "Realme Pad 2",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Realme",
+   "model": "Realme Pad Mini",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Realme",
+   "model": "Realme Pad X",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Realme",
+   "model": "Realme Pad",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab A11",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab A11+",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S10 FE",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S10 FE+",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S11",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S11 Ultra",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S10 Ultra",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S10+",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab A9",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab A9+",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S9",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S9 FE",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S9 FE+",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S9 Ultra",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S9+",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab A8",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S8",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S8 Ultra",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S8+",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab A7 Lite",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S7 FE",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab A7",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S6 Lite",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S7",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Samsung",
+   "model": "Galaxy Tab S7+",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "NxtPaper 11 Plus",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "TAB 10 Gen3",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "NxtPaper 11",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "NxtPaper 12 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "TAB 10 Gen2",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "TAB 10L Gen3",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "TAB 8 LE",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "TAB 10 5G",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "TCL",
+   "model": "TAB 10L Gen2",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "POCO Pad",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Redmi Pad 2",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Redmi Pad 2 Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Pad 7",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Pad 7 Pro",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Redmi Pad Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Redmi Pad SE 8.7",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Pad 6S Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Redmi Pad SE",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Pad 6",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Pad 6 Pro",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Redmi Pad",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Pad 5",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Tablet",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Pad 5 Pro",
+   "year": 2021,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Active 2",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Balance 2",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Bip 6",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Cheetah",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Helio Strap",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit T-Rex 3",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Active",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Balance",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Bip 5 Unity",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Falcon",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTS 4 Mini",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Band 7",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Bip 5",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTR 4",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTS 4",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit T-Rex 2",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Bip 3",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Bip 3 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTR 3",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTR 3 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTS 3",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Bip U",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTR 2",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTS 2",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit GTS 2 Mini",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit Bip S",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Amazfit",
+   "model": "Amazfit T-Rex",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch SE 3",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Series 11",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Ultra 3",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Series 10",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Series 9",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Ultra 2",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch SE (2. nesil)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Series 8",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Ultra",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Series 7",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch SE",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Apple",
+   "model": "Apple Watch Series 6",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Garmin",
+   "model": "Forerunner 165",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Garmin",
+   "model": "Venu 3",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Garmin",
+   "model": "Forerunner 265",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Garmin",
+   "model": "Forerunner 55",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Garmin",
+   "model": "Venu Sq 2",
+   "year": 2023,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Band 10",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Watch 5",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Watch GS 5",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Band 9",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Watch 4 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Watch GS 3",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Band 7",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Magic Watch 2",
+   "year": 2022,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Band 6",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Honor",
+   "model": "Honor Watch ES",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Band 10",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch D2",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch Fit 4",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch Fit 4 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 6",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 6 Pro",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Band 9",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch 4 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch Fit 3",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 5",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 5 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Band 8",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch 4",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 4",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch Ultimate",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Band 7",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 3",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 3 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT Runner",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Band 6",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch 3",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch Fit",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 2",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 2 Pro",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Huawei",
+   "model": "Watch GT 2e",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch8",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch8 Classic",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Fit3",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch FE",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch Ultra",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch7",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch6",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch6 Classic",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch5",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch5 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Fit2",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch4",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch4 Classic",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Samsung",
+   "model": "Galaxy Watch3",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Smart Band 3",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Watch 5",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Watch 5 Active",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Watch 5 Lite",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Smart Band 10",
+   "year": 2025,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Watch S4",
+   "year": 2025,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Smart Band 2",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Watch 4",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Smart Band 9",
+   "year": 2024,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Smart Band 9 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Watch 2 Pro",
+   "year": 2024,
+   "popular": false,
+   "check": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Watch S3",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Watch 3",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Watch 3 Active",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Smart Band 8",
+   "year": 2023,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Smart Band 8 Pro",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Smart Band Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Redmi Watch 2 Lite",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Smart Band 7",
+   "year": 2022,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Smart Band 7 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Watch S1",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Watch S1 Active",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Mi Smart Band 6",
+   "year": 2021,
+   "popular": true
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Mi Watch",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Mi Watch Lite",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Saat",
+   "brand": "Xiaomi",
+   "model": "Mi Smart Band 5",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Anker",
+   "model": "20W Şarj Adaptörü",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Anker",
+   "model": "Powerbank 10000 mAh",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "AirPods Pro 3",
+   "year": 2025,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "AirPods 4",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "AirPods 4 (Aktif Gürültü Engelleme)",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "Apple Pencil Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "Apple Pencil (USB-C)",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "USB-C Şarj Kablosu (1 m)",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "AirPods Pro (2. nesil)",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "AirPods (3. nesil)",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "AirTag",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "20W USB-C Güç Adaptörü",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "AirPods Max",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "MagSafe Şarj Cihazı",
+   "year": 2020,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Apple",
+   "model": "USB-C - Lightning Kablo (1 m)",
+   "year": 2019,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Akıllı saat kordonu",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Araç telefon tutacağı",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Araç şarj cihazı",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Bluetooth hoparlör",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Bluetooth kulaklık (kablosuz)",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Ekran koruyucu (temperli cam)",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Hafıza kartı 128 GB (microSD)",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Kablolu kulaklık (Type-C)",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Kablosuz şarj standı",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Kamera lens koruyucu",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Powerbank 10000 mAh",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Powerbank 20000 mAh",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Tablet kılıfı",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Telefon kılıfı",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "USB-A - USB-C Kablo",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "USB-C - Lightning Kablo",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "USB-C - USB-C Kablo",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Şarj adaptörü 20W",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Şarj adaptörü 25W",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Genel",
+   "model": "Şarj adaptörü 65W GaN",
+   "year": null,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "JBL",
+   "model": "GO 4 Hoparlör",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "JBL",
+   "model": "Tune Buds",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "JBL",
+   "model": "Tune 520BT Kulaklık",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "JBL",
+   "model": "Flip 6 Hoparlör",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Samsung",
+   "model": "Galaxy Buds3",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Samsung",
+   "model": "Galaxy Buds3 Pro",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Samsung",
+   "model": "Galaxy Buds FE",
+   "year": 2023,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Samsung",
+   "model": "25W Hızlı Şarj Adaptörü",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Samsung",
+   "model": "45W Hızlı Şarj Adaptörü",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Samsung",
+   "model": "Galaxy Buds2 Pro",
+   "year": 2022,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Samsung",
+   "model": "S Pen",
+   "year": 2021,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Xiaomi",
+   "model": "Redmi Buds 6",
+   "year": 2024,
+   "popular": false
+  },
+  {
+   "category": "Aksesuar",
+   "brand": "Xiaomi",
+   "model": "Redmi Buds 5",
+   "year": 2023,
+   "popular": false
+  }
+ ]
+}
