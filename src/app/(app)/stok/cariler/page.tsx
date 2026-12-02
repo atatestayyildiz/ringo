@@ -1,5 +1,6 @@
 import { CariListe } from "@/components/stok/cariler/CariListe";
 import type { PartyRow } from "@/components/stok/cariler/shared";
+import { StokHead } from "@/components/stok/StokHead";
 import { Card, EmptyState } from "@/components/ui";
 import { loadErrorText } from "@/lib/errors";
 import { requireStokManager } from "@/lib/stok/guard";
@@ -43,9 +44,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     console.error("[stok/cariler] okunamadı:", error.code ?? error.message);
     return (
       <>
-        <div className="page-head">
-          <h1>Cariler</h1>
-        </div>
+        <StokHead title="Cariler" />
         <Card>
           <EmptyState title="Cariler yüklenemedi">{loadErrorText(error)}</EmptyState>
         </Card>
@@ -68,12 +67,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 
   return (
     <>
-      <div className="page-head">
-        <h1>Cariler</h1>
-        <p>
-          Tedarikçi ve toptan alıcılar tek listede. Bir cari hem satabilir hem alabilir.
-        </p>
-      </div>
       <CariListe parties={shown} q={q} more={more} openId={acik || undefined} />
     </>
   );

@@ -1,0 +1,172 @@
+/* Cariler: stok-layout.css çalışma alanı üzerinde, cr- önekiyle. */
+.cr-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cr-search {
+  display: flex;
+  gap: 8px;
+}
+.cr-search .input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 999px;
+  background-color: var(--surface-2);
+}
+.cr-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cr-seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.cr-seg button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.cr-seg button:hover {
+  background: var(--hatch);
+}
+.cr-seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.cr-count {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.cr-name {
+  font: inherit;
+  font-weight: 650;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.cr-note {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.stk-table tr.cr-off td {
+  opacity: 0.6;
+}
+.cr-pane-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cr-pane-head h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cr-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+.cr-info dt {
+  color: var(--ink-2);
+}
+.cr-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.cr-tx {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cr-tx > li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cr-tx-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.cr-tx-top small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.cr-tx-top b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cr-lines {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.cr-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 3px 0;
+}
+.cr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cr-form-foot {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.cr-empty-pane {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1180px) {
+  /* Mobilde liste kendi içinde kayar; ayrıntı bölmesi altta erişilebilir kalır */
+  .cr-list .stk-scroll {
+    max-height: 55vh;
+    overflow: auto;
+  }
+}
+@media (max-width: 640px) {
+  .cr-table th:nth-child(4),
+  .cr-table td:nth-child(4) {
+    display: none;
+  }
+}

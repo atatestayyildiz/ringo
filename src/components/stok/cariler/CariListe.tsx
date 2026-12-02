@@ -1,49 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { partyHistoryAction, savePartyAction } from "@/app/(app)/stok/cariler/actions";
-import a from "@/components/ayarlar/ayarlar.module.css";
-import s from "@/components/profil/profil.module.css";
-import { Button, Card, Chip, EmptyState, Input, Modal, Select, Sheet, Switch, Textarea, useToast } from "@/components/ui";
+import { StokHead } from "@/components/stok/StokHead";
+import { Button, Chip, EmptyState, Input, Select, Switch, Textarea, useToast } from "@/components/ui";
 import { formatDay, formatTl, KIND_LABEL, PAYMENT_LABEL, type HistoryItem, type PartyHistory, type PartyRow } from "./shared";
+import "./cariler.css";
 
 const FAILED = "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.";
 
 type Form = { id: string | null; kind: PartyRow["kind"]; name: string; phone: string; note: string; is_active: boolean };
+type Entry = {
+  id: string;
+  day: string;
+  total: number;
+  payment: string;
+  count: number;
+  status: string;
+  summary: string | null;
+  lines: HistoryItem[];
+};
 
-function HistoryList({
-  title,
-  empty,
-  items,
-}: {
-  title: string;
-  empty: string;
-  items: {
-    key: string;
-    day: string;
-    total: number;
-    payment: string;
-    count: number;
-    status: string;
-    summary: string | null;
-    lines: HistoryItem[];
-  }[];
-}) {
+function HistoryList({ title, empty, items }: { title: string; empty: string; items: Entry[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
   return (
-    <section style={{ marginTop: 18 }}>
-      <h3 style={{ fontSize: 15, fontWeight: 650, marginBottom: 8 }}>{title}</h3>
+    <section>
+      <h3 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>{title}</h3>
       {items.length === 0 ? (
-        <p className={s.sub}>{empty}</p>
+        <p className="stk-empty" style={{ padding: "8px 0", textAlign: "left" }}>
+          {empty}
+        </p>
       ) : (
-        <ul className={a.list} aria-label={title}>
+        <ul className="cr-tx" aria-label={title}>
           {items.map((it) => (
-            <li key={it.key} className={`${a.member} ${it.status === "cancelled" ? a.inactive : ""}`}>
-              <div className={a.memberTop}>
-                <div className={a.who}>
-                  <b>
-                    {formatDay(it.day)}
-                    {it.status === "cancelled" ? <Chip className={a.off}>İptal</Chip> : null}
+            <li key={it.id}>
+              <div className="cr-tx-top">
+                <div>
+                  <b style={{ whiteSpace: "normal" }}>
+                    {formatDay(it.day)} {it.status === "cancelled" ? <Chip>İptal</Chip> : null}
                   </b>
                   <small>
                     {it.summary || `${it.count} kalem`}, {PAYMENT_LABEL[it.payment] ?? it.payment}
@@ -52,19 +46,14 @@ function HistoryList({
                 <b style={{ textDecoration: it.status === "cancelled" ? "line-through" : undefined }}>{formatTl(it.total)}</b>
               </div>
               {it.lines.length > 0 ? (
-                <div style={{ marginTop: 6 }}>
-                  <Button
-                    size="sm"
-                    variant="soft"
-                    aria-expanded={openId === it.key}
-                    onClick={() => setOpenId(openId === it.key ? null : it.key)}
-                  >
-                    {openId === it.key ? "Kalemleri gizle" : "Kalemleri göster"}
+                <div style={{ marginTop: 4 }}>
+                  <Button size="sm" variant="soft" aria-expanded={openId === it.id} onClick={() => setOpenId(openId === it.id ? null : it.id)}>
+                    {openId === it.id ? "Kalemleri gizle" : "Kalemleri göster"}
                   </Button>
-                  {openId === it.key ? (
-                    <ul aria-label="Kalemler" style={{ listStyle: "none", padding: 0, margin: "8px 0 0" }}>
+                  {openId === it.id ? (
+                    <ul aria-label="Kalemler" className="cr-lines">
                       {it.lines.map((l, i) => (
-                        <li key={i} className={s.sub} style={{ display: "flex", justifyContent: "space-between", gap: 12, margin: "4px 0" }}>
+                        <li key={i}>
                           <span>
                             {l.brand} {l.model}
                             {l.serial ? `, ${l.serial}` : l.qty ? `, ${l.qty} adet` : ""}
@@ -84,16 +73,37 @@ function HistoryList({
   );
 }
 
-/** /stok/cariler: liste, arama, ekle/düzenle ve cari ayrıntısı (aldıkları ve sattıkları). */
+const sumOk = (xs: { total: number; status: string }[]) =>
+  xs.filter((x) => x.status !== "cancelled").reduce((n, x) => n + Number(x.total || 0), 0);
+
+/** /stok/cariler: masaüstünde liste + sağ ayrıntı/form bölmesi; mobilde tek sütun. */
 export function CariListe({ parties, q, more, openId }: { parties: PartyRow[]; q: string; more: boolean; openId?: string }) {
   const toast = useToast();
   const [pending, start] = useTransition();
   const [form, setForm] = useState<Form | null>(null);
   const [formError, setFormError] = useState<string | undefined>();
-  const [detail, setDetail] = useState<PartyRow | null>(null);
+  const [selId, setSelId] = useState<string | null>(null);
   const [history, setHistory] = useState<PartyHistory | null>(null);
   const [historyError, setHistoryError] = useState<string | undefined>();
+  const [text, setText] = useState(q);
+  const [kindF, setKindF] = useState<"" | PartyRow["kind"]>("");
+  const [statusF, setStatusF] = useState<"" | "active" | "passive">("");
   const autoOpened = useRef(false);
+  const paneRef = useRef<HTMLElement>(null);
+
+  const detail = useMemo(() => parties.find((p) => p.id === selId) ?? null, [parties, selId]);
+
+  const visible = useMemo(() => {
+    const t = text.trim().toLocaleLowerCase("tr");
+    const digits = t.replace(/\D/g, "");
+    return parties.filter((p) => {
+      if (kindF && p.kind !== kindF) return false;
+      if (statusF === "active" && !p.is_active) return false;
+      if (statusF === "passive" && p.is_active) return false;
+      if (!t) return true;
+      return p.name.toLocaleLowerCase("tr").includes(t) || (digits.length >= 3 && (p.phone ?? "").replace(/\D/g, "").includes(digits));
+    });
+  }, [parties, text, kindF, statusF]);
 
   const openForm = (p: PartyRow | null) => {
     setFormError(undefined);
@@ -102,12 +112,17 @@ export function CariListe({ parties, q, more, openId }: { parties: PartyRow[]; q
         ? { id: p.id, kind: p.kind, name: p.name, phone: p.phone ?? "", note: p.note ?? "", is_active: p.is_active }
         : { id: null, kind: "firm", name: "", phone: "", note: "", is_active: true },
     );
+    if (!p) setSelId(null);
   };
 
   const openDetail = (p: PartyRow) => {
-    setDetail(p);
+    setForm(null);
+    setSelId(p.id);
     setHistory(null);
     setHistoryError(undefined);
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 1180px)").matches) {
+      setTimeout(() => paneRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    }
     start(async () => {
       let res;
       try {
@@ -149,151 +164,215 @@ export function CariListe({ parties, q, more, openId }: { parties: PartyRow[]; q
       }
       toast(f.id ? "Cari güncellendi." : "Cari eklendi.");
       setForm(null);
-      setDetail(null);
     });
   };
 
+  const pill = (label: string, on: boolean, set: () => void) => (
+    <button type="button" aria-pressed={on} onClick={set}>
+      {label}
+    </button>
+  );
+
+  const toEntries = (kind: "p" | "s"): Entry[] =>
+    kind === "p"
+      ? (history?.purchases ?? []).map((x) => ({
+          id: x.purchase_id,
+          day: x.purchased_on,
+          total: x.total,
+          payment: x.payment_method,
+          count: x.line_count,
+          status: x.status,
+          summary: x.items_summary,
+          lines: x.items ?? [],
+        }))
+      : (history?.sales ?? []).map((x) => ({
+          id: x.sale_id,
+          day: x.sold_on,
+          total: x.total,
+          payment: x.payment_method,
+          count: x.line_count,
+          status: x.status,
+          summary: x.items_summary,
+          lines: x.items ?? [],
+        }));
+
   return (
-    <Card>
-      <div className={a.head}>
-        <form method="get" role="search" style={{ display: "flex", gap: 8, flex: "1 1 260px", maxWidth: 420 }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <Input label="" name="q" type="search" defaultValue={q} placeholder="Ad ya da telefon ara" aria-label="Cari ara" />
-          </div>
-          <Button type="submit" variant="soft">
-            Ara
+    <>
+      <StokHead
+        title="Cariler"
+        sub="Tedarikçi ve toptan alıcılar tek listede. Bir cari hem satabilir hem alabilir."
+        actions={
+          <Button variant="brand" onClick={() => openForm(null)}>
+            Cari ekle
           </Button>
-        </form>
-        <Button variant="brand" onClick={() => openForm(null)}>
-          Cari ekle
-        </Button>
-      </div>
-
-      {parties.length === 0 ? (
-        <EmptyState title={q ? "Eşleşen cari yok" : "Henüz cari yok"}>
-          {q ? "Aramayı değiştirip tekrar deneyin." : "Tedarikçi ve toptan alıcıları buraya ekleyin."}
-        </EmptyState>
-      ) : (
-        <ul className={a.list} aria-label="Cariler">
-          {parties.map((p) => (
-            <li key={p.id} className={`${a.member} ${p.is_active ? "" : a.inactive}`}>
-              <div className={a.memberTop}>
-                <div className={a.who}>
-                  <b>
-                    {p.name}
-                    <Chip>{KIND_LABEL[p.kind]}</Chip>
-                    {!p.is_active ? <Chip className={a.off}>Pasif</Chip> : null}
-                  </b>
-                  <small>{[p.phone, p.note].filter(Boolean).join(", ") || "Telefon ve not yok"}</small>
-                </div>
-                <div className={a.controls}>
-                  <Button size="sm" variant="soft" aria-label={`${p.name} ayrıntı`} onClick={() => openDetail(p)}>
-                    Ayrıntı
-                  </Button>
-                  <Button size="sm" variant="soft" aria-label={`${p.name} düzenle`} onClick={() => openForm(p)}>
-                    Düzenle
-                  </Button>
-                </div>
+        }
+      />
+      <div className="stk-ws-2">
+        <section className="stk-pane stk-fill cr-list" aria-label="Cari listesi">
+          <div className="cr-bar">
+            <form method="get" role="search" className="cr-search">
+              <input
+                className="input"
+                type="search"
+                name="q"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder="Ad ya da telefon ara"
+                aria-label="Cari ara"
+              />
+              <Button type="submit" variant="soft">
+                Ara
+              </Button>
+            </form>
+            <div className="cr-filters">
+              <div className="cr-seg" role="group" aria-label="Tür süzgeci">
+                {pill("Tümü", kindF === "", () => setKindF(""))}
+                {pill("Firma", kindF === "firm", () => setKindF("firm"))}
+                {pill("Kişi", kindF === "person", () => setKindF("person"))}
               </div>
-            </li>
-          ))}
-        </ul>
-      )}
-      {more ? <p className={s.sub}>İlk 200 cari gösteriliyor. Aramayı daraltın.</p> : null}
+              <div className="cr-seg" role="group" aria-label="Durum süzgeci">
+                {pill("Aktif ve pasif", statusF === "", () => setStatusF(""))}
+                {pill("Aktif", statusF === "active", () => setStatusF("active"))}
+                {pill("Pasif", statusF === "passive", () => setStatusF("passive"))}
+              </div>
+            </div>
+          </div>
+          {parties.length === 0 ? (
+            <EmptyState title={q ? "Eşleşen cari yok" : "Henüz cari yok"}>
+              {q ? "Aramayı değiştirip tekrar deneyin." : "Tedarikçi ve toptan alıcıları buraya ekleyin."}
+            </EmptyState>
+          ) : visible.length === 0 ? (
+            <p className="stk-empty">Süzgece uyan cari yok.</p>
+          ) : (
+            <div className="stk-scroll">
+              <table className="stk-table cr-table" aria-label="Cariler">
+                <thead>
+                  <tr>
+                    <th>Ad</th>
+                    <th>Tür</th>
+                    <th>Telefon</th>
+                    <th>Not</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visible.map((p) => (
+                    <tr
+                      key={p.id}
+                      data-clickable="true"
+                      data-selected={p.id === selId}
+                      className={p.is_active ? undefined : "cr-off"}
+                      onClick={() => openDetail(p)}
+                    >
+                      <td>
+                        <button type="button" className="cr-name" aria-label={`${p.name} ayrıntı`}>
+                          {p.name}
+                        </button>
+                      </td>
+                      <td>{KIND_LABEL[p.kind]}</td>
+                      <td>{p.phone ?? ""}</td>
+                      <td>
+                        <div className="cr-note" title={p.note ?? undefined}>
+                          {p.note ?? ""}
+                        </div>
+                      </td>
+                      <td>{p.is_active ? "Aktif" : <Chip>Pasif</Chip>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p className="cr-count">
+            {visible.length} cari{more ? ", ilk 200 gösteriliyor, aramayı daraltın" : ""}
+          </p>
+        </section>
 
-      <Sheet open={detail !== null} onClose={() => setDetail(null)} title={detail?.name ?? "Cari"}>
-        {detail ? (
-          <div>
-            <p className={s.sub} style={{ marginTop: 0 }}>
-              {KIND_LABEL[detail.kind]}
-              {detail.phone ? `, ${detail.phone}` : ""}
-              {detail.note ? `, ${detail.note}` : ""}
-            </p>
-            <Button
-              size="sm"
-              variant="soft"
-              onClick={() => {
-                setDetail(null);
-                openForm(detail);
+        <aside ref={paneRef} className="stk-pane stk-pane-sticky stk-fill" aria-label="Cari ayrıntısı">
+          {form ? (
+            <form
+              className="cr-form"
+              aria-label={form.id ? "Cariyi düzenle" : "Cari ekle"}
+              onSubmit={(e) => {
+                e.preventDefault();
+                save();
               }}
             >
-              Düzenle
-            </Button>
-            {historyError ? (
-              <div className="form-error" role="alert" style={{ marginTop: 14 }}>
-                {historyError}
+              <h2 className="stk-pane-title" style={{ fontSize: 16 }}>
+                {form.id ? "Cariyi düzenle" : "Cari ekle"}
+              </h2>
+              <Input label="Ad" value={form.name} maxLength={80} data-autofocus="" onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              <Select label="Tür" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as PartyRow["kind"] })}>
+                <option value="firm">Firma</option>
+                <option value="person">Kişi</option>
+              </Select>
+              <Input label="Telefon" type="tel" inputMode="tel" value={form.phone} maxLength={20} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+              <Textarea label="Not" rows={3} value={form.note} maxLength={500} onChange={(e) => setForm({ ...form, note: e.target.value })} />
+              <Switch label="Aktif" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
+              {formError ? (
+                <div className="form-error" role="alert">
+                  {formError}
+                </div>
+              ) : null}
+              <div className="cr-form-foot">
+                <Button variant="soft" onClick={() => setForm(null)} disabled={pending}>
+                  Vazgeç
+                </Button>
+                <Button type="submit" variant="brand" disabled={pending}>
+                  Kaydet
+                </Button>
               </div>
-            ) : null}
-            {!history && !historyError ? <p className={s.sub}>Yükleniyor...</p> : null}
-            {history ? (
-              <>
-                <HistoryList
-                  title="Aldıklarımız"
-                  empty="Bu cariden alış yok."
-                  items={history.purchases.map((x) => ({
-                    key: x.purchase_id,
-                    day: x.purchased_on,
-                    total: x.total,
-                    payment: x.payment_method,
-                    count: x.line_count,
-                    status: x.status,
-                    summary: x.items_summary,
-                    lines: x.items ?? [],
-                  }))}
-                />
-                <HistoryList
-                  title="Sattıklarımız"
-                  empty="Bu cariye satış yok."
-                  items={history.sales.map((x) => ({
-                    key: x.sale_id,
-                    day: x.sold_on,
-                    total: x.total,
-                    payment: x.payment_method,
-                    count: x.line_count,
-                    status: x.status,
-                    summary: x.items_summary,
-                    lines: x.items ?? [],
-                  }))}
-                />
-              </>
-            ) : null}
-          </div>
-        ) : null}
-      </Sheet>
-
-      <Modal open={form !== null} onClose={() => (pending ? undefined : setForm(null))} title={form?.id ? "Cariyi düzenle" : "Cari ekle"}>
-        {form ? (
-          <form
-            className={a.formStack}
-            onSubmit={(e) => {
-              e.preventDefault();
-              save();
-            }}
-          >
-            <Input label="Ad" value={form.name} maxLength={80} data-autofocus="" onChange={(e) => setForm({ ...form, name: e.target.value })} />
-            <Select label="Tür" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as PartyRow["kind"] })}>
-              <option value="firm">Firma</option>
-              <option value="person">Kişi</option>
-            </Select>
-            <Input label="Telefon" type="tel" inputMode="tel" value={form.phone} maxLength={20} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-            <Textarea label="Not" rows={3} value={form.note} maxLength={500} onChange={(e) => setForm({ ...form, note: e.target.value })} />
-            <Switch label="Aktif" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
-            {formError ? (
-              <div className="form-error" role="alert">
-                {formError}
+            </form>
+          ) : detail ? (
+            <>
+              <div className="cr-pane-head">
+                <h2>{detail.name}</h2>
+                <Button size="sm" variant="soft" onClick={() => openForm(detail)}>
+                  Düzenle
+                </Button>
               </div>
-            ) : null}
-            <div className="modal-foot">
-              <Button variant="soft" onClick={() => setForm(null)} disabled={pending}>
-                Vazgeç
-              </Button>
-              <Button type="submit" variant="brand" disabled={pending}>
-                Kaydet
-              </Button>
+              <div className="stk-scroll" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                <dl className="cr-info">
+                  <dt>Tür</dt>
+                  <dd>{KIND_LABEL[detail.kind]}</dd>
+                  <dt>Telefon</dt>
+                  <dd>{detail.phone || "Yok"}</dd>
+                  <dt>Durum</dt>
+                  <dd>{detail.is_active ? "Aktif" : "Pasif"}</dd>
+                  <dt>Not</dt>
+                  <dd>{detail.note || "Yok"}</dd>
+                </dl>
+                {historyError ? (
+                  <div className="form-error" role="alert">
+                    {historyError}
+                  </div>
+                ) : null}
+                {!history && !historyError ? <p className="cr-count">Yükleniyor...</p> : null}
+                {history ? (
+                  <>
+                    <div className="stk-kpis">
+                      <div className="stk-kpi">
+                        <span>Toplam alınan</span>
+                        <strong>{formatTl(sumOk(history.purchases))}</strong>
+                      </div>
+                      <div className="stk-kpi">
+                        <span>Toplam satılan</span>
+                        <strong>{formatTl(sumOk(history.sales))}</strong>
+                      </div>
+                    </div>
+                    <HistoryList title="Aldıklarımız" empty="Bu cariden alış yok." items={toEntries("p")} />
+                    <HistoryList title="Sattıklarımız" empty="Bu cariye satış yok." items={toEntries("s")} />
+                  </>
+                ) : null}
+              </div>
+            </>
+          ) : (
+            <div className="cr-empty-pane">
+              <EmptyState title="Bir cari seçin">Listeden bir cariye tıklayın, alış ve satış geçmişi burada görünür.</EmptyState>
             </div>
-          </form>
-        ) : null}
-      </Modal>
-    </Card>
+          )}
+        </aside>
+      </div>
+    </>
   );
 }

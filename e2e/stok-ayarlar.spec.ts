@@ -48,21 +48,22 @@ test.describe("stok ayarları ve cariler", () => {
     await page.goto("/stok/cariler");
     await expect(page.getByRole("heading", { name: "Cariler", level: 1 })).toBeVisible();
     await page.getByRole("button", { name: "Cari ekle" }).click();
-    const partyDialog = page.getByRole("dialog", { name: "Cari ekle" });
-    await partyDialog.getByLabel("Ad").fill(party);
-    await partyDialog.getByLabel("Telefon").fill(uniquePhone());
-    await partyDialog.getByRole("button", { name: "Kaydet" }).click();
+    const partyForm = page.getByRole("complementary", { name: "Cari ayrıntısı" });
+    await partyForm.getByLabel("Ad", { exact: true }).fill(party);
+    await partyForm.getByLabel("Telefon").fill(uniquePhone());
+    await partyForm.getByRole("button", { name: "Kaydet" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.getByRole("list", { name: "Cariler" }).getByRole("listitem").filter({ hasText: party })).toBeVisible();
+    await expect(page.getByRole("table", { name: "Cariler" }).getByRole("row").filter({ hasText: party })).toBeVisible();
 
     // Arama ve ayrıntı
     await page.getByRole("searchbox", { name: "Cari ara" }).fill(party);
     await page.getByRole("button", { name: "Ara", exact: true }).click();
     await expect(page).toHaveURL(/q=/);
     await page.getByRole("button", { name: `${party} ayrıntı` }).click();
-    const sheet = page.getByRole("dialog", { name: party });
-    await expect(sheet.getByText("Bu cariden alış yok.")).toBeVisible();
-    await expect(sheet.getByText("Bu cariye satış yok.")).toBeVisible();
+    const pane = page.getByRole("complementary", { name: "Cari ayrıntısı" });
+    await expect(pane.getByRole("heading", { name: party })).toBeVisible();
+    await expect(pane.getByText("Bu cariden alış yok.")).toBeVisible();
+    await expect(pane.getByText("Bu cariye satış yok.")).toBeVisible();
   });
 
   test("çalışan menüde Stok'u görmez, stok ayarları ve cariler 404 verir", async ({ page }) => {
