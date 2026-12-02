@@ -12,6 +12,12 @@ describe("resolvePeriod", () => {
   it("son 30 gün bugün dahil", () => {
     expect(resolvePeriod({ donem: "son-30" }, "2026-12-03")).toEqual({ key: "son-30", from: "2026-11-04", to: "2026-12-03" });
   });
+  it("bu yıl ocak başından bugüne", () => {
+    expect(resolvePeriod({ donem: "bu-yil" }, "2026-12-03")).toEqual({ key: "bu-yil", from: "2026-01-01", to: "2026-12-03" });
+  });
+  it("bu yıl ocak başından bugüne", () => {
+    expect(resolvePeriod({ donem: "bu-yil" }, "2026-12-03")).toEqual({ key: "bu-yil", from: "2026-01-01", to: "2026-12-03" });
+  });
   it("özel aralık geçerliyse", () => {
     expect(resolvePeriod({ donem: "ozel", bas: "2026-10-01", bit: "2026-10-31" }, "2026-12-03")).toEqual({
       key: "ozel",

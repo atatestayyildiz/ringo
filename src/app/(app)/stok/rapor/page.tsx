@@ -1,6 +1,7 @@
 import { resolvePeriod } from "@/components/stok/rapor/period";
-import { PeriodBar, RaporView } from "@/components/stok/rapor/RaporView";
+import { exportHref, PeriodBar, RaporView } from "@/components/stok/rapor/RaporView";
 import type { Report } from "@/components/stok/rapor/types";
+import { StokHead } from "@/components/stok/StokHead";
 import { Card, EmptyState } from "@/components/ui";
 import { loadErrorText } from "@/lib/errors";
 import { dayKey } from "@/lib/format";
@@ -22,12 +23,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 
   return (
     <>
-      <div className="page-head">
-        <h1>Stok raporu</h1>
-        <p>
-          Alış, satış ve kâr.
-        </p>
-      </div>
+      <StokHead
+        title="Stok raporu"
+        sub="Alış, satış ve kâr"
+        actions={
+          <a className="btn btn-ghost btn-sm" href={exportHref(period)} download>
+            Excel (CSV) indir
+          </a>
+        }
+      />
       <PeriodBar period={period} />
       {error ? (
         <Card>

@@ -1,11 +1,12 @@
 /** Rapor dönemi: URL parametresinden (donem, bas, bit) gün aralığı. Saf; testli. Günler YYYY-MM-DD. */
 
-export type PeriodKey = "bu-ay" | "gecen-ay" | "son-30" | "ozel";
+export type PeriodKey = "bu-ay" | "gecen-ay" | "son-30" | "bu-yil" | "ozel";
 
 export const PERIOD_LABEL: Record<PeriodKey, string> = {
   "bu-ay": "Bu ay",
   "gecen-ay": "Geçen ay",
   "son-30": "Son 30 gün",
+  "bu-yil": "Bu yıl",
   ozel: "Özel aralık",
 };
 
@@ -37,6 +38,8 @@ export function resolvePeriod(input: { donem?: string; bas?: string; bit?: strin
     return { key: "gecen-ay", from, to: addDays(monthStart, -1) };
   }
   if (input.donem === "son-30") return { key: "son-30", from: addDays(today, -29), to: today };
+  if (input.donem === "bu-yil") return { key: "bu-yil", from: `${today.slice(0, 4)}-01-01`, to: today };
+  if (input.donem === "bu-yil") return { key: "bu-yil", from: `${today.slice(0, 4)}-01-01`, to: today };
   if (input.donem === "ozel") {
     const bas = input.bas ?? "";
     const bit = input.bit ?? "";

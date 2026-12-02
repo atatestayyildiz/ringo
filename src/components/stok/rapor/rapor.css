@@ -1,85 +1,267 @@
-/* Stok raporu: bugun.html dili, rp- öneki. liste.css (sk-) ile birlikte kullanılır. */
-.rp-period {
+/* Stok raporu: stok-layout.css çalışma alanı üzerinde, rp- öneki. bugun.html dili (iri sayı, hap çubuk, taramalı doku). */
+.rp-bar {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.rp-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rp-pill[aria-current="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
 }
 .rp-range {
   display: flex;
-  align-items: flex-end;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
   flex-wrap: wrap;
+  margin-left: auto;
 }
 .rp-range label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 12.5px;
-  color: var(--ink-2);
-  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
 }
 .rp-range .input {
-  padding: 9px 14px;
+  width: auto;
+  padding: 7px 14px;
   font-size: 14px;
   border-radius: 999px;
   background-color: var(--surface);
   box-shadow: var(--shadow);
 }
-.rp-stats {
+
+.rp-kpis {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin-bottom: 16px;
 }
-.rp-neg {
-  color: var(--bad, #c0392b);
+.rp-kpi {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
-.rp-section {
-  margin-bottom: 16px;
+.rp-kpi small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
 }
-.rp-section h2 {
-  font-size: 15px;
-  margin: 0 0 10px;
+.rp-kpi b {
+  display: block;
+  font-size: clamp(26px, 15cqi, 44px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.rp-table-wrap {
-  overflow-x: auto;
-}
-.rp-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-}
-.rp-table th {
-  text-align: left;
-  font-size: 12px;
+.rp-kpi em {
+  font-style: normal;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-3);
-  padding: 6px 10px;
+}
+.rp-kpi-hero {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.rp-kpi-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 60%;
+  height: 100%;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--on-ink) 16%, transparent) 0 2px, transparent 2px 8px);
+  mask-image: linear-gradient(200deg, #000, transparent 70%);
+  -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%);
+  pointer-events: none;
+}
+.rp-kpi-hero > * {
+  position: relative;
+}
+.rp-kpi-hero small,
+.rp-kpi-hero em {
+  color: color-mix(in srgb, var(--on-ink) 66%, transparent);
+}
+.rp-kpi-hero b {
+  color: var(--brand);
+}
+.rp-kpi .rp-neg,
+.rp-kpi-hero b.rp-neg {
+  color: var(--c-bad, #e5484d);
+}
+.rp-neg {
+  color: var(--c-bad, #e5484d);
+}
+
+/* Sol kırılımlar + sağ tablo; yükseklik KPI satırı ve dönem satırı kadar düşülür (sayfa kaymaz). */
+.rp-ws {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+.rp-ws > * {
+  min-width: 0;
+}
+.rp-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.rp-pane-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.rp-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rp-row-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+.rp-row-top strong {
+  font-weight: 650;
+}
+.rp-row-top span {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.rp-table td {
-  padding: 9px 10px;
-  border-top: 1px solid var(--line, rgba(0, 0, 0, 0.07));
-  vertical-align: top;
+.rp-meter {
+  display: block;
+  height: 10px;
+  margin: 6px 0;
+  border-radius: 999px;
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 6px);
+  overflow: hidden;
 }
-.rp-table .num {
-  text-align: right;
-  white-space: nowrap;
+.rp-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.rp-amts {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
-.rp-table small {
+.rp-amts b {
+  font-weight: 650;
+  color: var(--ink);
+}
+.rp-amts .rp-neg b {
+  color: var(--c-bad, #e5484d);
+}
+.rp-hint {
+  margin: 0;
+  padding: 18px 10px;
+  border-radius: 16px;
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 8px);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  text-align: center;
+}
+.rp-empty-box {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 180px;
+  border-radius: 18px;
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 8px);
+  text-align: center;
+  padding: 20px;
+}
+.rp-empty-box strong {
+  font-size: 15px;
+}
+.rp-empty-box span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.rp-dev small {
   display: block;
   color: var(--ink-3);
   font-size: 12px;
 }
 .rp-note {
-  color: var(--ink-3);
+  margin: 0;
   font-size: 12.5px;
-  margin: 8px 2px 0;
+  color: var(--ink-3);
 }
-@media (max-width: 640px) {
-  .rp-stats {
-    grid-template-columns: 1fr;
+
+@media (min-width: 1181px) {
+  .rp-ws {
+    grid-template-columns: 400px minmax(0, 1fr);
+  }
+  .rp-ws .rp-fill {
+    height: calc(100vh - var(--stk-top) - 150px);
+    min-height: 300px;
+  }
+  .rp-left {
+    overflow: auto;
+    min-height: 0;
+  }
+}
+@media (max-width: 1180px) {
+  .rp-range {
+    margin-left: 0;
+  }
+  .rp-table-wrap {
+    overflow-x: auto;
+  }
+}
+@media (max-width: 900px) {
+  .rp-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .rp-kpi b {
+    font-size: 26px;
   }
 }
