@@ -465,6 +465,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"release_note_reads": {
+                  Row: {
+                    "member_id": string,"note_id": string,"read_at": string,"tenant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "member_id": string,"note_id": string,"read_at"?: string,"tenant_id": string
+                  }
+                  Update: {
+                    "member_id"?: string,"note_id"?: string,"read_at"?: string,"tenant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "release_note_reads_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "release_note_reads_tenant_id_member_id_fkey"
+      columns: ["tenant_id","member_id"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
                 },"tenant_settings": {
                   Row: {
                     "appointment_lead_minutes": number,"birthday_notice_days": number,"brand_color": string,"brand_name": string,"claim_limit": number,"distribution_hour": number,"distribution_minute": number,"distribution_mode": string,"logo_url": string | null,"max_attempts": number,"max_rounds": number,"missed_daily_cap": number,"pool_wait_days": number,"push_enabled": boolean,"summary_hour": number,"summary_minute": number,"tenant_id": string
@@ -909,6 +935,9 @@ isOneToOne: true
                            },
 "mark_absent":
 { Args: { "p_day"?: string,"p_member": string }; Returns: number
+                           },
+"mark_release_note_read":
+{ Args: { "p_note": string }; Returns: undefined
                            },
 "messenger_add_customer":
 { Args: { "p_appointment_day"?: string,"p_appointment_time"?: string,"p_full_name": string,"p_phone": string,"p_thread": string }; Returns: {
