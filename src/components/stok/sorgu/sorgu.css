@@ -1,67 +1,131 @@
-/* Stok sorgusu: bugun.html dili, sq- öneki. Satır iskeleti liste.css (sk-), rozetler islemler.css/cihaz.css'ten. */
+/* Stok sorgusu: stok-layout.css çalışma alanı üzerinde, sq- öneki. Rozetler islemler.css/cihaz.css'ten. */
 
-.sq-group {
-  margin-bottom: 16px;
-}
-.sq-h {
-  font-size: 16px;
-  font-weight: 650;
-  margin: 0 0 10px;
-}
-.sq-row {
-  display: grid;
-  grid-template-columns: minmax(160px, 1.6fr) minmax(140px, 1.2fr) minmax(90px, 0.9fr) minmax(110px, 1fr);
+.sq-search {
+  display: flex;
+  gap: 10px;
   align-items: center;
+}
+.sq-search .input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 52px;
+  padding: 0 20px;
+  font-size: 17px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+}
+.sq-search .btn {
+  height: 52px;
+  padding: 0 26px;
+  flex: none;
+}
+
+.sq-cols {
+  display: grid;
   gap: 14px;
-  width: 100%;
-  padding: 12px 8px;
-  border-top: 1px solid var(--line);
-  border-radius: 16px;
-  color: inherit;
-  text-decoration: none;
-  transition: background 0.15s;
+  align-items: start;
+  min-width: 0;
+  --stk-top: 290px;
 }
-.sk-list li:first-child .sq-row {
-  border-top-color: transparent;
+.sq-cols > * {
+  min-width: 0;
 }
-a.sq-row:hover {
+.sq-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sq-col-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sq-count {
+  min-width: 26px;
+  padding: 2px 9px;
+  border-radius: 999px;
   background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
-.sq-static {
-  cursor: default;
-}
-.sq-cancelled .sk-main b {
-  text-decoration: line-through;
+.sq-none {
+  margin: 0;
+  padding: 18px 4px;
+  text-align: center;
+  font-size: 14px;
   color: var(--ink-3);
 }
-.sq-cards {
+
+.sq-list,
+.sq-cards,
+.sq-sub,
+.sq-units {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 6px;
+}
+.sq-item {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+a.sq-item:hover {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface-2));
+}
+.sq-item b {
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.sq-item small {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.sq-item .ch-status {
+  justify-self: start;
+  padding: 2px 9px;
+  font-size: 12px;
+}
+.sq-cancelled b {
+  text-decoration: line-through;
+  color: var(--ink-3);
 }
 .sq-card {
   background: var(--surface-2);
-  border-radius: 16px;
-  padding: 12px 16px;
+  border-radius: 14px;
+  padding: 10px 12px;
 }
 .sq-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .sq-card-top b {
   display: block;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 .sq-card-top small {
   display: block;
   font-size: 12.5px;
   color: var(--ink-2);
+  overflow-wrap: anywhere;
 }
 .sq-hist {
   margin-top: 8px;
@@ -72,29 +136,21 @@ a.sq-row:hover {
   gap: 8px;
 }
 .sq-h4 {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 650;
   margin: 6px 0 0;
 }
-.sq-sub,
-.sq-units {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
 .sq-sub > li {
   background: var(--surface);
-  border-radius: 14px;
-  padding: 10px 12px;
+  border-radius: 12px;
+  padding: 8px 10px;
 }
 .sq-sub-top {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   flex-wrap: wrap;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 .sq-units {
@@ -102,28 +158,26 @@ a.sq-row:hover {
 }
 .sq-units li {
   display: flex;
-  gap: 12px;
+  gap: 4px 10px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ink-2);
 }
 .sq-sub .sq-cancelled .sq-sub-top a {
   text-decoration: line-through;
 }
 
-@media (max-width: 900px) {
-  .sq-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 14px;
-    padding: 14px 12px;
-    background: var(--surface-2);
-    border: 0;
-    margin-bottom: 8px;
+@media (min-width: 1181px) {
+  .sq-cols {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .sq-row .sk-main {
-    grid-column: 1 / -1;
+}
+@media (max-width: 1180px) {
+  .sq-cols {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .sq-row .sk-cell:empty {
-    display: none;
+  .sq-search .input,
+  .sq-search .btn {
+    height: 48px;
   }
 }

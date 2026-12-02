@@ -5,7 +5,7 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 .ch-status {
   display: inline-block;
@@ -25,14 +25,6 @@
 .ch-void {
   background: color-mix(in srgb, var(--c-bad) 14%, transparent);
   color: var(--c-bad);
-}
-.ch-timeline-card {
-  margin-top: 16px;
-}
-.ch-h {
-  font-size: 16px;
-  font-weight: 650;
-  margin: 0 0 12px;
 }
 .ch-timeline {
   list-style: none;
@@ -89,4 +81,48 @@
 }
 .ch-ev-body .ik-badge {
   justify-self: start;
+}
+
+/* Çalışma alanı: sol cihaz kartı (380) + sağ zaman çizelgesi. 1180px ve altı tek sütun. */
+.ch-ws {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+.ch-ws > * {
+  min-width: 0;
+}
+.ch-muted {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.ch-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.01em;
+}
+.ik-facts .ch-wide {
+  grid-column: 1 / -1;
+}
+.ch-timeline {
+  margin-left: 10px;
+}
+.ch-ev-body a,
+.ik-facts a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (min-width: 1181px) {
+  .ch-ws {
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
+  .ch-ws .ik-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1180px) {
+  .ch-ws {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

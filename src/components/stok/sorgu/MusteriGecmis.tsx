@@ -45,7 +45,7 @@ export function MusteriGecmis({ customerId, name }: { customerId: string; name: 
       </Button>
       {open ? (
         <div className="sq-hist-body">
-          {busy ? <p className="sk-muted">Yükleniyor...</p> : null}
+          {busy ? <p className="ch-muted">Yükleniyor...</p> : null}
           {error ? (
             <div className="form-error" role="alert">
               {error}
@@ -55,7 +55,7 @@ export function MusteriGecmis({ customerId, name }: { customerId: string; name: 
             <>
               <h4 className="sq-h4">Hattından gelen cihazlar</h4>
               {history.purchases.length === 0 ? (
-                <p className="sk-muted">Bu müşterinin hattından cihaz alınmamış.</p>
+                <p className="ch-muted">Bu müşterinin hattından cihaz alınmamış.</p>
               ) : (
                 <ul className="sq-sub" aria-label="Hattından gelen cihazlar">
                   {history.purchases.map((pu) => (
@@ -75,7 +75,7 @@ export function MusteriGecmis({ customerId, name }: { customerId: string; name: 
                             <Link prefetch={false} href={`/stok/cihaz/${u.unit_id}`}>
                               {u.brand} {u.model}
                             </Link>
-                            <span className="sk-mono">{u.serial}</span>
+                            <span className="ch-mono">{u.serial}</span>
                             <span>Verilen: {formatTL(u.unit_cost)}</span>
                             <span>
                               {statusLabel(u.unit_status)}
@@ -90,7 +90,7 @@ export function MusteriGecmis({ customerId, name }: { customerId: string; name: 
               )}
               <h4 className="sq-h4">Ona satılanlar</h4>
               {history.sales.length === 0 ? (
-                <p className="sk-muted">Bu müşteriye satış yapılmamış.</p>
+                <p className="ch-muted">Bu müşteriye satış yapılmamış.</p>
               ) : (
                 <ul className="sq-sub" aria-label="Ona satılanlar">
                   {history.sales.map((sa) => (
@@ -110,7 +110,7 @@ export function MusteriGecmis({ customerId, name }: { customerId: string; name: 
                             <span>
                               {l.brand} {l.model}
                             </span>
-                            <span className="sk-mono">{l.serial ?? `${l.qty} adet`}</span>
+                            <span className="ch-mono">{l.serial ?? `${l.qty} adet`}</span>
                             <span>{formatTL(l.unit_price)}</span>
                           </li>
                         ))}

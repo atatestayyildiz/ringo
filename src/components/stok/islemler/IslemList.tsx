@@ -173,7 +173,7 @@ export function IslemList({
       {detailError}
     </div>
   ) : !detail || !open ? (
-    <p className="sk-muted">Yükleniyor...</p>
+    <p className="text-ink-2">Yükleniyor...</p>
   ) : (
     <DetailBody kind={open.kind} detail={detail} onCancel={askCancel} />
   );
@@ -336,11 +336,11 @@ export function IslemList({
           )}
 
           {pageCount > 1 ? (
-            <nav className="sk-pager ik-pager" aria-label="Sayfalar">
+            <nav className="ik-pager" aria-label="Sayfalar">
               <span>
                 {total} kayıt, sayfa {page} / {pageCount}
               </span>
-              <span className="sk-pager-links">
+              <span className="inline-flex gap-2">
                 {page > 1 ? (
                   <Link prefetch={false} className="btn btn-soft btn-sm" href={listHref({ tur, donem, custom, sayfa: page - 1 })}>
                     Önceki
@@ -370,7 +370,7 @@ export function IslemList({
           ) : (
             <>
               <h2>Dönem özeti</h2>
-              <p className="sk-muted ik-period">{periodLabel}</p>
+              <p className="text-ink-2 ik-period">{periodLabel}</p>
               <dl className="ik-facts ik-sum">
                 <div>
                   <dt>İşlem sayısı</dt>
@@ -411,7 +411,7 @@ export function IslemList({
             submitCancel();
           }}
         >
-          <p className="sk-muted">
+          <p className="text-ink-2">
             {open?.kind === "purchase"
               ? "Alıştaki cihazlar stoktan çıkar. Cihaz satılmışsa ya da sonradan başka işlem yapılmışsa iptal edilemez."
               : "Satılan cihazlar tekrar stoğa döner. Bu işlem geri alınamaz; gerekirse yeniden satış girersiniz."}
@@ -490,7 +490,7 @@ function DetailBody({ kind, detail, onCancel }: { kind: TxKind; detail: Purchase
       <div className="ik-detail-head">
         <span className={`ik-pill ik-${kind}`}>{kindLabel(kind)}</span>
         {cancelled ? <span className="ik-badge">İptal edildi</span> : null}
-        <span className="sk-muted">{formatDay(day)}</span>
+        <span className="text-ink-2">{formatDay(day)}</span>
       </div>
 
       <dl className="ik-facts">
@@ -555,13 +555,13 @@ function DetailBody({ kind, detail, onCancel }: { kind: TxKind; detail: Purchase
                   </b>
                   <small>
                     {l.unit_id ? (
-                      <Link prefetch={false} href={`/stok/cihaz/${l.unit_id}`} className="sk-mono">
+                      <Link prefetch={false} href={`/stok/cihaz/${l.unit_id}`} className="font-mono">
                         {l.serial}
                       </Link>
                     ) : (
                       `${l.qty} adet`
                     )}
-                    {l.serial2 ? <span className="sk-mono"> / {l.serial2}</span> : null}
+                    {l.serial2 ? <span className="font-mono"> / {l.serial2}</span> : null}
                   </small>
                 </div>
                 <span className="ik-amount">{l.unit_id ? formatTL(l.unit_cost) : `${l.qty} x ${formatTL(l.unit_cost)}`}</span>
@@ -575,7 +575,7 @@ function DetailBody({ kind, detail, onCancel }: { kind: TxKind; detail: Purchase
                   </b>
                   <small>
                     {l.unit_id ? (
-                      <Link prefetch={false} href={`/stok/cihaz/${l.unit_id}`} className="sk-mono">
+                      <Link prefetch={false} href={`/stok/cihaz/${l.unit_id}`} className="font-mono">
                         {l.serial}
                       </Link>
                     ) : (
@@ -595,11 +595,11 @@ function DetailBody({ kind, detail, onCancel }: { kind: TxKind; detail: Purchase
       {d.note ? (
         <>
           <h3 className="ik-h">Not</h3>
-          <p className="sk-muted">{d.note}</p>
+          <p className="text-ink-2">{d.note}</p>
         </>
       ) : null}
 
-      <p className="sk-muted ik-meta">
+      <p className="text-ink-2 ik-meta">
         Kaydeden: {d.created_by_name ?? "bilinmiyor"}
         {d.created_at ? `, ${formatDay(d.created_at.slice(0, 10))}` : ""}
       </p>

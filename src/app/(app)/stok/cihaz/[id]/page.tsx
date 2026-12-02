@@ -9,10 +9,10 @@ import {
   type UnitHistory,
 } from "@/components/stok/cihaz/shared";
 import { openRefHref, paymentLabel } from "@/components/stok/islemler/shared";
-import "@/components/stok/liste/liste.css";
+import { StokHead } from "@/components/stok/StokHead";
 import "@/components/stok/islemler/islemler.css";
 import "@/components/stok/cihaz/cihaz.css";
-import { ButtonLink, Card, EmptyState } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import { loadErrorText } from "@/lib/errors";
 import type { FieldDef } from "@/lib/stok/attrs";
 import { formatDay, formatTL, formatTLSigned } from "@/lib/stok/format";
@@ -33,7 +33,7 @@ function Counterparty({ ev }: { ev: UnitEvent }) {
   const name = ev.counterparty || "Belirtilmemiş";
   let href: string | null = null;
   if (ev.customer_id) href = customerHref(ev.customer_id);
-  else if (ev.party_id && ev.counterparty) href = `/stok/cariler?q=${encodeURIComponent(ev.counterparty)}`;
+  else if (ev.party_id && ev.counterparty) href = `/stok/cariler?acik=${ev.party_id}`;
   return href ? (
     <Link prefetch={false} href={href}>
       {name}
@@ -55,12 +55,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     console.error("[stok/cihaz] okunamadı:", error.code ?? error.message);
     return (
       <>
-        <div className="page-head">
-          <h1>Cihaz geçmişi</h1>
-        </div>
-        <Card>
-          <p>{loadErrorText(error)}</p>
-        </Card>
+        <StokHead title="Cihaz geçmişi" />
+        <section className="stk-pane">
+          <p className="stk-empty">{loadErrorText(error)}</p>
+        </section>
       </>
     );
   }
@@ -80,109 +78,126 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   // Tanımlı alanlar sırayla, tanımı kalmamış anahtarlar sona
   attrs.sort(([a], [b]) => (defByKey.get(a)?.sort ?? 9999) - (defByKey.get(b)?.sort ?? 9999));
 
+  // Kaynak: son geçerli alış (yoksa son alış kaydı)
+  const purchases = events.filter((e) => e.kind === "purchase");
+  const sourceEv = [...purchases].reverse().find((e) => e.ref_status !== "cancelled") ?? purchases[purchases.length - 1];
+  const activeSales = events.filter((e) => e.kind === "sale" && e.ref_status !== "cancelled" && e.profit !== null);
+  const totalProfit = activeSales.reduce((sum, e) => sum + (e.profit ?? 0), 0);
+
   return (
     <>
-      <div className="page-head sk-head">
-        <div>
-          <h1>
-            {unit.brand} {unit.model}
-          </h1>
-          <p>
-            <Link prefetch={false} href="/stok/islemler">
-              İşlemler
-            </Link>
-          </p>
-        </div>
-        {unit.status === "in_stock" ? (
-          <div className="sk-actions">
-            <ButtonLink href={`/stok/satis?cihaz=${unit.unit_id}`} variant="brand">
+      <StokHead
+        title={`${unit.brand} ${unit.model}`}
+        sub={`${unit.tracking === "imei" ? "IMEI" : "Seri no"} ${unit.serial ?? "-"}`}
+        actions={
+          unit.status === "in_stock" ? (
+            <ButtonLink href={`/stok/satis?cihaz=${unit.unit_id}`} variant="ink">
               Sat
             </ButtonLink>
-          </div>
-        ) : null}
-      </div>
+          ) : null
+        }
+      />
 
-      <Card>
-        <div className="ch-head">
-          <span className={`ch-status ch-${unit.status}`}>{statusLabel(unit.status)}</span>
-          <span className="sk-muted">{unit.category}</span>
-        </div>
-        <dl className="ik-facts">
-          <div>
-            <dt>{unit.tracking === "imei" ? "IMEI" : "Seri no"}</dt>
-            <dd className="sk-mono">{unit.serial}</dd>
+      <div className="ch-ws">
+        <aside className="stk-pane" aria-label="Cihaz kartı">
+          <div className="ch-head">
+            <span className={`ch-status ch-${unit.status}`}>{statusLabel(unit.status)}</span>
+            <span className="ch-muted">{unit.category}</span>
           </div>
-          {unit.serial2 ? (
+          <dl className="ik-facts">
             <div>
-              <dt>İkinci IMEI</dt>
-              <dd className="sk-mono">{unit.serial2}</dd>
+              <dt>{unit.tracking === "imei" ? "IMEI" : "Seri no"}</dt>
+              <dd className="ch-mono">{unit.serial}</dd>
             </div>
-          ) : null}
-          <div>
-            <dt>Son alış maliyeti</dt>
-            <dd>{formatTL(unit.cost)}</dd>
-          </div>
-          {attrs.map(([k, v]) => {
-            const text = attrText(defByKey.get(k), v);
-            return text ? (
-              <div key={k}>
-                <dt>{defByKey.get(k)?.label ?? k}</dt>
-                <dd>{text}</dd>
+            {unit.serial2 ? (
+              <div>
+                <dt>İkinci IMEI</dt>
+                <dd className="ch-mono">{unit.serial2}</dd>
               </div>
-            ) : null;
-          })}
-        </dl>
-      </Card>
-
-      <Card className="ch-timeline-card">
-        <h2 className="ch-h">Zaman çizelgesi</h2>
-        {events.length === 0 ? (
-          <EmptyState title="Henüz hareket yok">Bu cihaz için kayıtlı alış ya da satış yok.</EmptyState>
-        ) : (
-          <ol className="ch-timeline" aria-label="Cihaz hareketleri">
-            {events.map((ev, i) => {
-              const cancelledRef = (ev.kind === "purchase" || ev.kind === "sale") && ev.ref_status === "cancelled";
-              const isCancelEvent = ev.kind === "purchase_cancel" || ev.kind === "sale_cancel";
-              const day = ev.date ? formatDay(ev.date) : formatDay(ev.at.slice(0, 10));
-              const href = openRefHref(ev.ref_type === "purchase" ? "purchase" : "sale", ev.ref_id);
-              return (
-                <li key={ev.seq} className={`ch-ev ch-ev-${ev.kind}${cancelledRef ? " ch-ev-old" : ""}`}>
-                  <div className="ch-ev-top">
-                    <b>{eventTitle(ev, events.slice(0, i))}</b>
-                    <span className="sk-muted">{day}</span>
-                  </div>
-                  <div className="ch-ev-body">
-                    {ev.counterparty || ev.source || ev.buyer_kind ? (
-                      <span>
-                        {ev.kind === "sale" || ev.kind === "sale_cancel" ? "Kime" : "Kimden"}: {counterpartyKind(ev)}
-                        {counterpartyKind(ev) ? ", " : ""}
-                        <Counterparty ev={ev} />
-                      </span>
-                    ) : null}
-                    {ev.amount !== null ? (
-                      <span className={cancelledRef ? "ik-strike" : undefined}>
-                        {ev.kind === "sale" || ev.kind === "sale_cancel" ? "Satış fiyatı" : "Alış tutarı"}: {formatTL(ev.amount)}
-                        {ev.payment_method ? `, ${paymentLabel(ev.payment_method)}` : ""}
-                      </span>
-                    ) : null}
-                    {ev.kind === "sale" && ev.profit !== null ? (
-                      <span className={cancelledRef ? "ik-strike" : undefined}>Kâr: {formatTLSigned(ev.profit)}</span>
-                    ) : null}
-                    {isCancelEvent && ev.cancel_reason ? <span>Gerekçe: {ev.cancel_reason}</span> : null}
-                    {cancelledRef ? <span className="ik-badge">Sonradan iptal edildi</span> : null}
-                    <span className="sk-muted">
-                      {ev.by ? `${ev.by}, ` : ""}
-                      <Link prefetch={false} href={href}>
-                        İşlemi aç
-                      </Link>
-                    </span>
-                  </div>
-                </li>
-              );
+            ) : null}
+            {attrs.map(([k, v]) => {
+              const text = attrText(defByKey.get(k), v);
+              return text ? (
+                <div key={k}>
+                  <dt>{defByKey.get(k)?.label ?? k}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ) : null;
             })}
-          </ol>
-        )}
-      </Card>
+            <div>
+              <dt>Son alış maliyeti</dt>
+              <dd>{formatTL(unit.cost)}</dd>
+            </div>
+            {unit.status === "sold" && activeSales.length > 0 ? (
+              <div>
+                <dt>Toplam kâr</dt>
+                <dd>{formatTLSigned(totalProfit)}</dd>
+              </div>
+            ) : null}
+            {sourceEv ? (
+              <div className="ch-wide">
+                <dt>Kaynak</dt>
+                <dd>
+                  {counterpartyKind(sourceEv) ? `${counterpartyKind(sourceEv)}, ` : ""}
+                  <Counterparty ev={sourceEv} />
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+        </aside>
+
+        <section className="stk-pane stk-fill" aria-label="Zaman çizelgesi">
+          <h2 className="stk-pane-title">Zaman çizelgesi</h2>
+          <div className="stk-scroll">
+            {events.length === 0 ? (
+              <p className="stk-empty">Bu cihaz için kayıtlı alış ya da satış yok.</p>
+            ) : (
+              <ol className="ch-timeline" aria-label="Cihaz hareketleri">
+                {events.map((ev, i) => {
+                  const cancelledRef = (ev.kind === "purchase" || ev.kind === "sale") && ev.ref_status === "cancelled";
+                  const isCancelEvent = ev.kind === "purchase_cancel" || ev.kind === "sale_cancel";
+                  const day = ev.date ? formatDay(ev.date) : formatDay(ev.at.slice(0, 10));
+                  const href = openRefHref(ev.ref_type === "purchase" ? "purchase" : "sale", ev.ref_id);
+                  return (
+                    <li key={ev.seq} className={`ch-ev ch-ev-${ev.kind}${cancelledRef ? " ch-ev-old" : ""}`}>
+                      <div className="ch-ev-top">
+                        <b>{eventTitle(ev, events.slice(0, i))}</b>
+                        <span className="ch-muted">{day}</span>
+                      </div>
+                      <div className="ch-ev-body">
+                        {ev.counterparty || ev.source || ev.buyer_kind ? (
+                          <span>
+                            {ev.kind === "sale" || ev.kind === "sale_cancel" ? "Kime" : "Kimden"}: {counterpartyKind(ev)}
+                            {counterpartyKind(ev) ? ", " : ""}
+                            <Counterparty ev={ev} />
+                          </span>
+                        ) : null}
+                        {ev.amount !== null ? (
+                          <span className={cancelledRef ? "ik-strike" : undefined}>
+                            {ev.kind === "sale" || ev.kind === "sale_cancel" ? "Satış fiyatı" : "Alış tutarı"}: {formatTL(ev.amount)}
+                            {ev.payment_method ? `, ${paymentLabel(ev.payment_method)}` : ""}
+                          </span>
+                        ) : null}
+                        {ev.kind === "sale" && ev.profit !== null ? (
+                          <span className={cancelledRef ? "ik-strike" : undefined}>Kâr: {formatTLSigned(ev.profit)}</span>
+                        ) : null}
+                        {isCancelEvent && ev.cancel_reason ? <span>Gerekçe: {ev.cancel_reason}</span> : null}
+                        {cancelledRef ? <span className="ik-badge">Sonradan iptal edildi</span> : null}
+                        <span className="ch-muted">
+                          {ev.by ? `${ev.by}, ` : ""}
+                          <Link prefetch={false} href={href}>
+                            İşlemi aç
+                          </Link>
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </div>
+        </section>
+      </div>
     </>
   );
 }
