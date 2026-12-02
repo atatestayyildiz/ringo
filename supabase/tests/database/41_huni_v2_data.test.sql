@@ -3,7 +3,7 @@
 -- log_call 'not_interested' yeni davranışı (Kayıp sinyali korunur), _archive_eligible, rapor hunisi.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(46);
+select plan(55);
 
 insert into auth.users (instance_id, id, aud, role, email) values
   ('00000000-0000-0000-0000-000000000000', '20000000-0000-4000-8000-00000000f301', 'authenticated', 'authenticated', 'hv2b-mgr@test.test'),
@@ -59,6 +59,7 @@ create temp table meta_before as
 
 -- Yetkiler
 select ok(not has_function_privilege('authenticated', 'public._huni_v2_migrate()', 'EXECUTE'), 'authenticated taşıma fonksiyonunu çağıramaz');
+select ok(not has_function_privilege('service_role', 'public._huni_v2_migrate()', 'EXECUTE'), 'service_role taşıma fonksiyonunu çağıramaz');
 select ok(not has_function_privilege('anon', 'public._huni_v2_migrate()', 'EXECUTE'), 'anon taşıma fonksiyonunu çağıramaz');
 select ok(not has_function_privilege('authenticated', 'public._meta_signal(text, text, text)', 'EXECUTE'), 'authenticated _meta_signal(3) çağıramaz');
 select ok(has_function_privilege('authenticated', 'public.log_call(uuid, text, text, timestamptz, date, time)', 'EXECUTE'), 'authenticated log_call çağırır');
@@ -172,6 +173,40 @@ select is((select jsonb_build_object('thinking', r -> 'totals' -> 'thinking', 'd
            from public._report_range('10000000-0000-4000-8000-00000000f301', null, public.tr_today(), public.tr_today()) r),
           '{"thinking":1,"declined":0,"completed":0,"not_interested":1}'::jsonb,
           'rapor: taşıma olayları sayılmaz, telefonda ilgilenmiyor sayılır, thinking/declined alanları');
+
+-- log_call 'not_interested': açık aşamadaki müşteri huniden çıkar, kapanmış aşama kalır
+insert into public.customers (id, tenant_id, full_name, phone, call_status, pipeline_stage, appointment_day, appointment_time, consent, assigned_to) values
+  ('40000000-0000-4000-8000-00000000f331', '10000000-0000-4000-8000-00000000f301', 'Kurgu Randevu Hayır', '05327785031', 'pending', null, null, null, true, '30000000-0000-4000-8000-00000000f301'),
+  ('40000000-0000-4000-8000-00000000f332', '10000000-0000-4000-8000-00000000f301', 'Kurgu Düşünen Hayır', '05327785032', 'pending', 'thinking', null, null, true, '30000000-0000-4000-8000-00000000f301'),
+  ('40000000-0000-4000-8000-00000000f333', '10000000-0000-4000-8000-00000000f301', 'Kurgu Tamam Hayır', '05327785033', 'pending', 'completed', null, null, true, '30000000-0000-4000-8000-00000000f301');
+update public.customers set pipeline_stage = 'appointment', appointment_day = public.tr_today() + 1, appointment_time = '14:00'
+where id = '40000000-0000-4000-8000-00000000f331';
+insert into public.meta_leads (tenant_id, leadgen_id, form_id, created_time, result) values
+  ('10000000-0000-4000-8000-00000000f301', '930000000000331', 'fhv2b', now() - interval '1 hour', 'invalid'),
+  ('10000000-0000-4000-8000-00000000f301', '930000000000332', 'fhv2b', now() - interval '1 hour', 'invalid'),
+  ('10000000-0000-4000-8000-00000000f301', '930000000000333', 'fhv2b', now() - interval '1 hour', 'invalid');
+update public.meta_leads set result = 'inserted', customer_id = ('40000000-0000-4000-8000-00000000f' || right(leadgen_id, 3))::uuid
+where leadgen_id in ('930000000000331', '930000000000332', '930000000000333');
+
+select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-00000000f301","role":"authenticated"}', true);
+set local role authenticated;
+select lives_ok($$select public.log_call('40000000-0000-4000-8000-00000000f331', 'not_interested', 'x')$$, 'randevulu müşteri: ilgilenmiyor');
+select lives_ok($$select public.log_call('40000000-0000-4000-8000-00000000f332', 'not_interested', 'x')$$, 'düşünecek müşteri: ilgilenmiyor');
+select lives_ok($$select public.log_call('40000000-0000-4000-8000-00000000f333', 'not_interested', 'x')$$, 'tamamlanmış müşteri: ilgilenmiyor');
+reset role;
+
+select ok((select pipeline_stage is null and appointment_day is null and appointment_time is null and call_status = 'done'
+           from public.customers where id = '40000000-0000-4000-8000-00000000f331'),
+          'appointment aşamalı: aşama null, randevu alanları temiz, arama kapalı');
+select ok((select pipeline_stage is null from public.customers where id = '40000000-0000-4000-8000-00000000f332'),
+          'thinking aşamalı: aşama null');
+select is((select pipeline_stage from public.customers where id = '40000000-0000-4000-8000-00000000f333'),
+          'completed', 'kapanmış aşama (completed) değişmez');
+select ok(exists (select 1 from public.meta_feedback_events where leadgen_id = '930000000000331' and signal = 'not_interested')
+          and exists (select 1 from public.meta_feedback_events where leadgen_id = '930000000000332' and signal = 'not_interested'),
+          'açık aşamadan çıkan müşteriler için Kayıp sinyali kuyruğa düşer');
+select ok(not exists (select 1 from public.meta_feedback_events where leadgen_id = '930000000000333' and signal = 'not_interested'),
+          'kapanmış aşamalı müşteri için Kayıp sinyali yok');
 
 select * from finish();
 rollback;

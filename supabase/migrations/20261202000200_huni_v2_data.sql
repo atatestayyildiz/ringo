@@ -5,12 +5,20 @@
 --  * Bağımlılıklar birlikte uyarlanır: _archive_eligible, Meta sinyali (son arama sonucu yolu), rapor hunisi.
 --  * set_pipeline_stage eski anahtarları kabul etmeye devam eder (sıkılaştırma 4. adımda).
 
+-- Kilit sırası (deadlock önlemi): log_call/set_pipeline_stage önce customers, sonra pipeline_events yazar.
+-- Bu migration da aynı sırayı izler. customers SHARE ROW EXCLUSIVE, taşıma fonksiyonunun
+-- "alter table customers disable trigger" kilidiyle aynı seviyedir (aynı işlemde yükseltme gerekmez).
+begin;
+set local lock_timeout = '5s';
+lock table public.customers in share row exclusive mode;
+lock table public.pipeline_events in access exclusive mode;
+
 -- ---------------------------------------------------------------------------
 -- pipeline_events.migrated: sistem taşıma olayı. Geri izleme için yazılır; rapor sayımlarına girmez
 -- (taşıma günü raporunda ~200 "Düşünecek" ve taşıyan yöneticinin "İşlem tamam" primi görünmesin).
 -- ---------------------------------------------------------------------------
 alter table public.pipeline_events
-  add column migrated boolean not null default false;
+  add column if not exists migrated boolean not null default false;
 
 -- ---------------------------------------------------------------------------
 -- log_call: gövde 20261005000500_appointment_time.sql ile aynı. Değişen yalnız 'not_interested' dalı:
@@ -99,6 +107,13 @@ begin
     when 'not_interested' then
       -- Huni v2: huniye sokmaz, yalnız aramayı kapatır
       c.call_status := 'done';
+      -- Açık huni aşamasındaki (randevu, düşünecek) müşteri huniden çıkar; kapanmışlar (completed, rejected,
+      -- declined) aynen kalır. Meta Kayıp sinyali 3 parametreli _meta_signal ile bu yolda da üretilir.
+      if c.pipeline_stage in ('appointment', 'thinking') then
+        c.pipeline_stage := null;
+        c.appointment_day := null;
+        c.appointment_time := null;
+      end if;
     when 'disqualified', 'wrong_number' then
       c.call_status := 'disqualified';
     when 'callback' then
@@ -598,7 +613,10 @@ begin
 end;
 $$;
 
-revoke execute on function public._huni_v2_migrate() from public, anon, authenticated;
+-- Kalıcı kalır ama yalnız sahibi (postgres) çağırabilir; uygulama rollerine kapalı.
+revoke execute on function public._huni_v2_migrate() from public, anon, authenticated, service_role;
 
 -- Taşımayı çalıştır
 select public._huni_v2_migrate();
+
+commit;
