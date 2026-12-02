@@ -1,5 +1,17 @@
-ringo.bireyiletisim.com, srv2231524.hstgr.cloud {
+(ringo_ortak) {
 	encode zstd gzip
 	header -Server
 	reverse_proxy app:3000
+}
+
+# Geçiş sertifikası: DNS-01 ile acme.sh'tan alındı (2026-12-02), bitiş ~2027-03-02.
+# Let's Encrypt'in eski Vercel kaydı önbelleği boşalınca (geçişten 1 gün sonra) bu "tls" satırını sil:
+# Caddy sertifikayı kendisi alıp yeniler.
+ringo.bireyiletisim.com {
+	tls /acme/ringo.bireyiletisim.com_ecc/fullchain.cer /acme/ringo.bireyiletisim.com_ecc/ringo.bireyiletisim.com.key
+	import ringo_ortak
+}
+
+srv2231524.hstgr.cloud {
+	import ringo_ortak
 }
