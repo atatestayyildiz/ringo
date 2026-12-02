@@ -11,6 +11,7 @@ import {
 } from "@/components/raporlar/range";
 import {
   OUTCOME_NAME,
+  funnelRows,
   isEmptyReport,
   normalizeIntake,
   normalizeReport,
@@ -110,16 +111,9 @@ export default async function Page({
   );
   const showIntake = intake !== null;
 
-  const funnel: [string, string, number][] = t
-    ? [
-        ["Randevu", "Dükkana gelecek", t.appointments],
-        ["Geldi", "Dükkana gelen", t.visited],
-        ["Başvuru", "Başvuru alınan", t.applied],
-        ["Onay", "Onaylanan", t.approved],
-        ["Tamam", "İşlemi biten", t.completed],
-      ]
-    : [];
-  const funnelMax = Math.max(1, ...funnel.map((f) => f[2]));
+  const funnel = t ? funnelRows(t) : [];
+  const thinkingRow = funnel.find((f) => f.key === "thinking");
+  const funnelMax = Math.max(1, ...funnel.map((f) => f.value));
   const outcomeMax = Math.max(
     1,
     ...(report?.by_outcome.map((o) => o.count) ?? [1]),
@@ -401,13 +395,13 @@ export default async function Page({
             </div>
           </div>
           <div className={s.kpi}>
-            <small>Geldi</small>
+            <small>Düşünecek</small>
             <b>
-              <CountUp value={t.visited} />
+              <CountUp value={t.thinking} />
             </b>
             <div>
-              <em>{pct(report.rates.visit_rate)} randevudan</em>
-              <Meter rate={report.rates.visit_rate} />
+              <em>{pct(thinkingRow?.share ?? 0)} sonuçlanan müşteriden</em>
+              <Meter rate={thinkingRow?.share ?? 0} />
             </div>
           </div>
           <div className={`${s.kpi} ${s.kpiLast}`}>
@@ -423,23 +417,27 @@ export default async function Page({
           <Card className={s.cFunnel}>
             <h2>Huni</h2>
             <div className={s.funnel}>
-              {funnel.map(([label, sub, val]) => (
-                <div className={s.f} key={label}>
+              {funnel.map((f) => (
+                <div className={s.f} key={f.key}>
                   <div>
-                    {label}
-                    <small>{sub}</small>
+                    {f.label}
+                    <small>
+                      {f.hint}
+                      {f.share !== null ? `, ${pct(f.share)}` : ""}
+                    </small>
                   </div>
                   <div className={s.track} aria-hidden="true">
-                    <i style={{ width: `${(val / funnelMax) * 100}%` }} />
+                    <i style={{ width: `${(f.value / funnelMax) * 100}%` }} />
                   </div>
-                  <b>{val}</b>
+                  <b>{f.value}</b>
                 </div>
               ))}
             </div>
             <p className={s.sub}>
-              Randevudan gelene {pct(ratio(t.visited, t.appointments))},
-              başvurudan onaya {pct(ratio(t.approved, t.applied))}. Reddedilen{" "}
-              {t.rejected}, ilgilenmeyen {t.not_interested}.
+              Aşamalar sıralı değil, müşterinin son sonucudur. Dükkana gelecek
+              satırı randevu verilen arama sayısını gösterir; aynı müşteri birden
+              fazla sayılabilir. Diğer satırlar farklı müşteri sayısıdır, yüzde
+              bu dört satırın toplamındaki paydır.
             </p>
           </Card>
 
