@@ -245,14 +245,14 @@ isOneToOne: false
                   ]
                 },"messenger_messages": {
                   Row: {
-                    "body": string | null,"created_at": string,"direction": string,"error": string | null,"id": string,"mid": string | null,"sender_member_id": string | null,"source": string | null,"status": string,"tenant_id": string,"thread_id": string
+                    "body": string | null,"created_at": string,"direction": string,"error": string | null,"id": string,"mid": string | null,"pending_since": string,"sender_member_id": string | null,"source": string | null,"status": string,"tenant_id": string,"thread_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "body"?: string | null,"created_at"?: string,"direction": string,"error"?: string | null,"id"?: string,"mid"?: string | null,"sender_member_id"?: string | null,"source"?: string | null,"status"?: string,"tenant_id": string,"thread_id": string
+                    "body"?: string | null,"created_at"?: string,"direction": string,"error"?: string | null,"id"?: string,"mid"?: string | null,"pending_since"?: string,"sender_member_id"?: string | null,"source"?: string | null,"status"?: string,"tenant_id": string,"thread_id": string
                   }
                   Update: {
-                    "body"?: string | null,"created_at"?: string,"direction"?: string,"error"?: string | null,"id"?: string,"mid"?: string | null,"sender_member_id"?: string | null,"source"?: string | null,"status"?: string,"tenant_id"?: string,"thread_id"?: string
+                    "body"?: string | null,"created_at"?: string,"direction"?: string,"error"?: string | null,"id"?: string,"mid"?: string | null,"pending_since"?: string,"sender_member_id"?: string | null,"source"?: string | null,"status"?: string,"tenant_id"?: string,"thread_id"?: string
                   }
                   Relationships: [
                     {
@@ -491,6 +491,362 @@ isOneToOne: false
       referencedColumns: ["tenant_id","id"]
     }
                   ]
+                },"stock_categories": {
+                  Row: {
+                    "created_at": string,"id": string,"is_active": boolean,"name": string,"name_norm": string | null,"sort": number,"tenant_id": string,"tracking": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"is_active"?: boolean,"name": string,"name_norm"?: never,"sort"?: number,"tenant_id": string,"tracking": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"name_norm"?: never,"sort"?: number,"tenant_id"?: string,"tracking"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_categories_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_categories_tenant_id_updated_by_fkey"
+      columns: ["tenant_id","updated_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_category_fields": {
+                  Row: {
+                    "category_id": string,"created_at": string,"id": string,"is_active": boolean,"key": string,"label": string,"label_norm": string | null,"level": string,"options": (string)[],"required": boolean,"sort": number,"tenant_id": string,"type": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"key": string,"label": string,"label_norm"?: never,"level": string,"options"?: (string)[],"required"?: boolean,"sort"?: number,"tenant_id": string,"type": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "category_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"key"?: string,"label"?: string,"label_norm"?: never,"level"?: string,"options"?: (string)[],"required"?: boolean,"sort"?: number,"tenant_id"?: string,"type"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_category_fields_tenant_id_category_id_fkey"
+      columns: ["tenant_id","category_id"]
+isOneToOne: false
+      referencedRelation: "stock_categories"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_category_fields_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_category_fields_tenant_id_updated_by_fkey"
+      columns: ["tenant_id","updated_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_movements": {
+                  Row: {
+                    "created_at": string,"created_by": string,"id": number,"kind": string,"product_id": string,"qty_delta": number,"ref_id": string,"ref_type": string,"tenant_id": string,"unit_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"id"?: never,"kind": string,"product_id": string,"qty_delta": number,"ref_id": string,"ref_type": string,"tenant_id": string,"unit_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"id"?: never,"kind"?: string,"product_id"?: string,"qty_delta"?: number,"ref_id"?: string,"ref_type"?: string,"tenant_id"?: string,"unit_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_movements_tenant_id_created_by_fkey"
+      columns: ["tenant_id","created_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_movements_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_movements_tenant_id_product_id_fkey"
+      columns: ["tenant_id","product_id"]
+isOneToOne: false
+      referencedRelation: "stock_products"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_movements_tenant_id_unit_id_fkey"
+      columns: ["tenant_id","unit_id"]
+isOneToOne: false
+      referencedRelation: "stock_units"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_parties": {
+                  Row: {
+                    "created_at": string,"id": string,"is_active": boolean,"kind": string,"name": string,"name_norm": string | null,"note": string | null,"phone": string | null,"tenant_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"is_active"?: boolean,"kind": string,"name": string,"name_norm"?: never,"note"?: string | null,"phone"?: string | null,"tenant_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"is_active"?: boolean,"kind"?: string,"name"?: string,"name_norm"?: never,"note"?: string | null,"phone"?: string | null,"tenant_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_parties_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_parties_tenant_id_updated_by_fkey"
+      columns: ["tenant_id","updated_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_products": {
+                  Row: {
+                    "attrs": NonNullable<Json>,"avg_cost": number,"brand": string,"brand_norm": string | null,"category_id": string,"created_at": string,"id": string,"is_active": boolean,"model": string,"model_norm": string | null,"qty_on_hand": number,"search_norm": string | null,"tenant_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attrs"?: NonNullable<Json>,"avg_cost"?: number,"brand": string,"brand_norm"?: never,"category_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"model": string,"model_norm"?: never,"qty_on_hand"?: number,"search_norm"?: never,"tenant_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "attrs"?: NonNullable<Json>,"avg_cost"?: number,"brand"?: string,"brand_norm"?: never,"category_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"model"?: string,"model_norm"?: never,"qty_on_hand"?: number,"search_norm"?: never,"tenant_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_products_tenant_id_category_id_fkey"
+      columns: ["tenant_id","category_id"]
+isOneToOne: false
+      referencedRelation: "stock_categories"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_products_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_products_tenant_id_updated_by_fkey"
+      columns: ["tenant_id","updated_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_purchase_lines": {
+                  Row: {
+                    "id": string,"position": number,"prev_avg_cost": number | null,"prev_qty": number | null,"prev_unit": Json | null,"product_id": string,"purchase_id": string,"qty": number,"tenant_id": string,"unit_cost": number,"unit_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"position": number,"prev_avg_cost"?: number | null,"prev_qty"?: number | null,"prev_unit"?: Json | null,"product_id": string,"purchase_id": string,"qty": number,"tenant_id": string,"unit_cost": number,"unit_id"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"position"?: number,"prev_avg_cost"?: number | null,"prev_qty"?: number | null,"prev_unit"?: Json | null,"product_id"?: string,"purchase_id"?: string,"qty"?: number,"tenant_id"?: string,"unit_cost"?: number,"unit_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_purchase_lines_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_purchase_lines_tenant_id_product_id_fkey"
+      columns: ["tenant_id","product_id"]
+isOneToOne: false
+      referencedRelation: "stock_products"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_purchase_lines_tenant_id_purchase_id_fkey"
+      columns: ["tenant_id","purchase_id"]
+isOneToOne: false
+      referencedRelation: "stock_purchases"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_purchase_lines_tenant_id_unit_id_fkey"
+      columns: ["tenant_id","unit_id"]
+isOneToOne: false
+      referencedRelation: "stock_units"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_purchases": {
+                  Row: {
+                    "cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"created_at": string,"created_by": string,"customer_id": string | null,"customer_name": string | null,"customer_phone": string | null,"id": string,"installment_months": number | null,"installment_total": number | null,"note": string | null,"operator": string | null,"party_id": string | null,"payment_method": string,"purchased_on": string,"source": string,"status": string,"tenant_id": string,"total": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by": string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone"?: string | null,"id"?: string,"installment_months"?: number | null,"installment_total"?: number | null,"note"?: string | null,"operator"?: string | null,"party_id"?: string | null,"payment_method": string,"purchased_on"?: string,"source": string,"status"?: string,"tenant_id": string,"total"?: number
+                  }
+                  Update: {
+                    "cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone"?: string | null,"id"?: string,"installment_months"?: number | null,"installment_total"?: number | null,"note"?: string | null,"operator"?: string | null,"party_id"?: string | null,"payment_method"?: string,"purchased_on"?: string,"source"?: string,"status"?: string,"tenant_id"?: string,"total"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_purchases_tenant_id_cancelled_by_fkey"
+      columns: ["tenant_id","cancelled_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_purchases_tenant_id_created_by_fkey"
+      columns: ["tenant_id","created_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_purchases_tenant_id_customer_id_fkey"
+      columns: ["tenant_id","customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_purchases_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_purchases_tenant_id_party_id_fkey"
+      columns: ["tenant_id","party_id"]
+isOneToOne: false
+      referencedRelation: "stock_parties"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_sale_lines": {
+                  Row: {
+                    "id": string,"position": number,"product_id": string,"purchase_id": string | null,"qty": number,"sale_id": string,"tenant_id": string,"unit_cost": number,"unit_id": string | null,"unit_price": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"position": number,"product_id": string,"purchase_id"?: string | null,"qty": number,"sale_id": string,"tenant_id": string,"unit_cost": number,"unit_id"?: string | null,"unit_price": number
+                  }
+                  Update: {
+                    "id"?: string,"position"?: number,"product_id"?: string,"purchase_id"?: string | null,"qty"?: number,"sale_id"?: string,"tenant_id"?: string,"unit_cost"?: number,"unit_id"?: string | null,"unit_price"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_sale_lines_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_sale_lines_tenant_id_product_id_fkey"
+      columns: ["tenant_id","product_id"]
+isOneToOne: false
+      referencedRelation: "stock_products"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_sale_lines_tenant_id_purchase_id_fkey"
+      columns: ["tenant_id","purchase_id"]
+isOneToOne: false
+      referencedRelation: "stock_purchases"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_sale_lines_tenant_id_sale_id_fkey"
+      columns: ["tenant_id","sale_id"]
+isOneToOne: false
+      referencedRelation: "stock_sales"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_sale_lines_tenant_id_unit_id_fkey"
+      columns: ["tenant_id","unit_id"]
+isOneToOne: false
+      referencedRelation: "stock_units"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_sales": {
+                  Row: {
+                    "buyer_kind": string,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"created_at": string,"created_by": string,"customer_id": string | null,"customer_name": string | null,"customer_phone": string | null,"id": string,"note": string | null,"party_id": string | null,"payment_method": string,"retail_name": string | null,"retail_phone": string | null,"sold_on": string,"status": string,"tenant_id": string,"total": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "buyer_kind": string,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by": string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone"?: string | null,"id"?: string,"note"?: string | null,"party_id"?: string | null,"payment_method": string,"retail_name"?: string | null,"retail_phone"?: string | null,"sold_on"?: string,"status"?: string,"tenant_id": string,"total"?: number
+                  }
+                  Update: {
+                    "buyer_kind"?: string,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone"?: string | null,"id"?: string,"note"?: string | null,"party_id"?: string | null,"payment_method"?: string,"retail_name"?: string | null,"retail_phone"?: string | null,"sold_on"?: string,"status"?: string,"tenant_id"?: string,"total"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_sales_tenant_id_cancelled_by_fkey"
+      columns: ["tenant_id","cancelled_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_sales_tenant_id_created_by_fkey"
+      columns: ["tenant_id","created_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_sales_tenant_id_customer_id_fkey"
+      columns: ["tenant_id","customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_sales_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_sales_tenant_id_party_id_fkey"
+      columns: ["tenant_id","party_id"]
+isOneToOne: false
+      referencedRelation: "stock_parties"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"stock_units": {
+                  Row: {
+                    "attrs": NonNullable<Json>,"cost": number,"created_at": string,"id": string,"last_purchase_id": string | null,"product_id": string,"serial": string,"serial2": string | null,"status": string,"tenant_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attrs"?: NonNullable<Json>,"cost"?: number,"created_at"?: string,"id"?: string,"last_purchase_id"?: string | null,"product_id": string,"serial": string,"serial2"?: string | null,"status"?: string,"tenant_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "attrs"?: NonNullable<Json>,"cost"?: number,"created_at"?: string,"id"?: string,"last_purchase_id"?: string | null,"product_id"?: string,"serial"?: string,"serial2"?: string | null,"status"?: string,"tenant_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_units_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_units_tenant_id_last_purchase_id_fkey"
+      columns: ["tenant_id","last_purchase_id"]
+isOneToOne: false
+      referencedRelation: "stock_purchases"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "stock_units_tenant_id_product_id_fkey"
+      columns: ["tenant_id","product_id"]
+isOneToOne: false
+      referencedRelation: "stock_products"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
                 },"tenant_settings": {
                   Row: {
                     "appointment_lead_minutes": number,"birthday_notice_days": number,"brand_color": string,"brand_name": string,"claim_limit": number,"distribution_hour": number,"distribution_minute": number,"distribution_mode": string,"logo_url": string | null,"max_attempts": number,"max_rounds": number,"missed_daily_cap": number,"pool_wait_days": number,"push_enabled": boolean,"summary_hour": number,"summary_minute": number,"tenant_id": string
@@ -717,6 +1073,66 @@ isOneToOne: true
                            },
 "_scheduled_distribution_at":
 { Args: { "p_now": string }; Returns: number
+                           },
+"_stock_amount":
+{ Args: { "p": Json,"p_label": string,"p_positive": boolean }; Returns: number
+                           },
+"_stock_check_serial":
+{ Args: { "p_prefix": string,"p_serial": string,"p_serial2": string,"p_tracking": string }; Returns: undefined
+                           },
+"_stock_code":
+{ Args: { "p": string }; Returns: string
+                           },
+"_stock_date":
+{ Args: { "p": string,"p_label": string }; Returns: string
+                           },
+"_stock_imei_valid":
+{ Args: { "p": string }; Returns: boolean
+                           },
+"_stock_int":
+{ Args: { "p": Json,"p_label": string,"p_max": number,"p_min": number }; Returns: number
+                           },
+"_stock_lock":
+{ Args: { "p_tenant": string }; Returns: undefined
+                           },
+"_stock_member":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "absent_on": string | null,
+"accent_color": string | null,
+"auto_lock_minutes": number,
+"auto_lock_minutes_mobile": number,
+"created_at": string | null,
+"full_name": string,
+"id": string,
+"is_active": boolean,
+"locked_at": string | null,
+"notify_appointment": boolean,
+"notify_callback": boolean,
+"notify_messenger": boolean,
+"notify_morning": boolean,
+"notify_summary": boolean,
+"permissions": NonNullable<Json>,
+"pin_failed": number,
+"pin_hash": string | null,
+"pin_length": number,
+"role": string,
+"tenant_id": string,
+"user_id": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "members"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"_stock_norm":
+{ Args: { "p": string }; Returns: string
+                           },
+"_stock_uuid":
+{ Args: { "p": string }; Returns: string
+                           },
+"_stock_validate_attrs":
+{ Args: { "p_attrs": Json,"p_category": string,"p_level": string }; Returns: Json
                            },
 "add_customer_note":
 { Args: { "p_customer": string,"p_note": string }; Returns: {
@@ -986,6 +1402,7 @@ isOneToOne: true
 "error": string | null,
 "id": string,
 "mid": string | null,
+"pending_since": string,
 "sender_member_id": string | null,
 "source": string | null,
 "status": string,
@@ -1324,6 +1741,66 @@ isOneToOne: true
                            },
 "set_push_settings":
 { Args: { "p_enabled": boolean | null,"p_lead": number | null }; Returns: undefined
+                           },
+"stock_cancel_purchase":
+{ Args: { "p_id": string,"p_reason": string }; Returns: Json
+                           },
+"stock_cancel_sale":
+{ Args: { "p_id": string,"p_reason": string }; Returns: Json
+                           },
+"stock_create_purchase":
+{ Args: { "p_header": Json,"p_lines": Json }; Returns: Json
+                           },
+"stock_create_sale":
+{ Args: { "p_header": Json,"p_lines": Json }; Returns: Json
+                           },
+"stock_customer_history":
+{ Args: { "p_customer": string }; Returns: Json
+                           },
+"stock_list_stock":
+{ Args: { "p_category"?: string,"p_limit"?: number,"p_offset"?: number }; Returns: Json
+                           },
+"stock_list_transactions":
+{ Args: { "p_from"?: string,"p_kind"?: string,"p_limit"?: number,"p_offset"?: number,"p_status"?: string,"p_to"?: string }; Returns: Json
+                           },
+"stock_party_history":
+{ Args: { "p_party": string }; Returns: Json
+                           },
+"stock_purchase_detail":
+{ Args: { "p_id": string }; Returns: Json
+                           },
+"stock_reorder_categories":
+{ Args: { "p_ids": (string)[] }; Returns: undefined
+                           },
+"stock_reorder_fields":
+{ Args: { "p_category": string,"p_ids": (string)[] }; Returns: undefined
+                           },
+"stock_report":
+{ Args: { "p_from": string,"p_to": string }; Returns: Json
+                           },
+"stock_sale_detail":
+{ Args: { "p_id": string }; Returns: Json
+                           },
+"stock_save_category":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"stock_save_field":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"stock_save_party":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"stock_save_product":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"stock_search":
+{ Args: { "p_limit"?: number,"p_q": string }; Returns: Json
+                           },
+"stock_summary":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"stock_unit_history":
+{ Args: { "p_unit": string }; Returns: Json
                            },
 "take_from_pool":
 { Args: { "p_customer": string }; Returns: {
