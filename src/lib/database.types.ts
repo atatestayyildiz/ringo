@@ -1092,6 +1092,9 @@ isOneToOne: true
 "_stock_int":
 { Args: { "p": Json,"p_label": string,"p_max": number,"p_min": number }; Returns: number
                            },
+"_stock_items_summary":
+{ Args: { "p_items": Json }; Returns: string
+                           },
 "_stock_lock":
 { Args: { "p_tenant": string }; Returns: undefined
                            },
@@ -1127,6 +1130,9 @@ isOneToOne: true
       } },
 "_stock_norm":
 { Args: { "p": string }; Returns: string
+                           },
+"_stock_tx_items":
+{ Args: { "p_id": string,"p_kind": string }; Returns: Json
                            },
 "_stock_uuid":
 { Args: { "p": string }; Returns: string
