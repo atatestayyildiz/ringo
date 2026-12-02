@@ -32,7 +32,6 @@ import { formatDate, formatPhone } from "@/lib/format";
 import { ChangeAppointmentDialog } from "./AppointmentDialog";
 import { createClient } from "@/lib/supabase/client";
 import {
-  LEGACY_STAGES,
   MAIN_STAGES,
   memberName,
   shareOf,
@@ -86,7 +85,6 @@ export function FunnelBoard({
   const router = useRouter();
   const toast = useToast();
   const reduced = useReducedMotion();
-  const [foldOpen, setFoldOpen] = useState(false);
   // İyimser taşıma: yalnız aynı sunucu verisi (customers) için geçerli; yenilenince düşer.
   const [moved, setMoved] = useState<{ base: Customer[]; map: Record<string, string> }>({
     base: customers,
@@ -194,7 +192,7 @@ export function FunnelBoard({
     onDragCancel: ({ active }) => `${nameOf(active.id)} taşıma iptal edildi.`,
   };
 
-  const grandTotal = [...MAIN_STAGES, ...LEGACY_STAGES].reduce((n, s) => n + countOf(s), 0);
+  const grandTotal = MAIN_STAGES.reduce((n, s) => n + countOf(s), 0);
 
   if (grandTotal === 0 && day) {
     return (
@@ -218,7 +216,6 @@ export function FunnelBoard({
   }
 
   const mainTotal = MAIN_STAGES.reduce((n, s) => n + countOf(s), 0);
-  const legacyCount = LEGACY_STAGES.reduce((n, s) => n + countOf(s), 0);
 
   return (
     <DndContext
@@ -272,49 +269,6 @@ export function FunnelBoard({
           );
         })}
       </div>
-
-      {legacyCount > 0 ? (
-        <div style={{ marginTop: 14 }}>
-          <button
-            type="button"
-            className="mu-fold-toggle"
-            aria-expanded={foldOpen}
-            aria-controls="mu-fold"
-            onClick={() => setFoldOpen((o) => !o)}
-          >
-            <span>
-              Eski aşamalar:{" "}
-              {LEGACY_STAGES.filter((s) => countOf(s) > 0)
-                .map((s) => `${STAGE_LABEL[s]} ${countOf(s)}`)
-                .join(", ")}
-            </span>
-            <span aria-hidden="true">{foldOpen ? "Gizle" : "Göster"}</span>
-          </button>
-          {foldOpen ? (
-            <div id="mu-fold" className="mu-fold-body">
-              {LEGACY_STAGES.filter((s) => countOf(s) > 0).map((stage) => (
-                <Column key={stage} stage={stage}>
-                  <div className="mu-col-head">
-                    <b>{STAGE_LABEL[stage]}</b>
-                    <span className="count">{countOf(stage)}</span>
-                  </div>
-                  <Cards
-                    stage={stage}
-                    total={countOf(stage)}
-                    list={by(stage)}
-                    members={members}
-                    busy={pending}
-                    activeId={activeId}
-                    openId={openId}
-                    onToggle={toggleOpen}
-                    onMove={onMenu}
-                  />
-                </Column>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
 
       <ChangeAppointmentDialog
         open={apptFor !== null}

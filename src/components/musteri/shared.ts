@@ -45,7 +45,7 @@ export const STAGE_LABEL: Record<string, string> = {
   declined: "Kabul etmedi",
   thinking: "Düşünecek",
   completed: "İşlem tamam",
-  // Eski anahtarlar: veri taşınana kadar yalnız gösterilir
+  // Eski anahtarlar: yalnız geçmiş olay kayıtları (pipeline_events) için; artık aşama değildir
   visited: "Geldi",
   applied: "Başvuru",
   approved: "Onaylandı",
@@ -54,16 +54,6 @@ export const STAGE_LABEL: Record<string, string> = {
 
 /** Huninin ana aşamaları (sıralı). Taşıma hedefi yalnız bunlardır. */
 export const MAIN_STAGES = ["appointment", "rejected", "declined", "thinking", "completed"] as const;
-/** Geçiş süresince yalnız gösterilen eski aşamalar; hedef olarak sunulmaz. */
-export const LEGACY_STAGES = ["visited", "applied", "approved", "not_interested"] as const;
-/** Süzgeçte görünen tüm aşamalar. */
-export const FILTER_STAGES = [...MAIN_STAGES, ...LEGACY_STAGES] as const;
-
-/** Süzgeçte gösterilen etiket; eski aşamalara " (eski)" eklenir. */
-export function filterStageLabel(s: string): string {
-  const base = STAGE_LABEL[s] ?? s;
-  return (LEGACY_STAGES as readonly string[]).includes(s) ? `${base} (eski)` : base;
-}
 
 /** Sütun adedinin toplama oranı, yüzde olarak yuvarlanmış; toplam 0 ise 0. */
 export function shareOf(n: number, total: number): number {
