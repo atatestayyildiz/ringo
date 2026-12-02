@@ -1,88 +1,82 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { formatDay, formatTL, sourceLabel } from "@/lib/stok/format";
 import type { StockItem } from "./types";
 import "./liste.css";
 
-/** Stoktakiler: IMEI/seri takipli cihaz satırları ve adetli ürünler. Cihaz satırı cihaz geçmişine bağlanır. */
-export function StockList({ items }: { items: StockItem[] }) {
+const tr = (v: string) => v.toLocaleLowerCase("tr").trim();
+
+/** Stoktakiler tablosu: IMEI/seri takipli cihaz satırları ve adetli ürünler. Satır cihaz geçmişine bağlanır. */
+export function StockList({ items, q }: { items: StockItem[]; q: string }) {
+  const router = useRouter();
+  const term = tr(q);
+  const shown = term
+    ? items.filter((it) =>
+        tr(
+          `${it.brand} ${it.model} ${it.serial ?? ""} ${it.serial2 ?? ""} ${it.category} ${sourceLabel(it.source, it.source_name)}`,
+        ).includes(term),
+      )
+    : items;
+
+  if (shown.length === 0) return <div className="stk-empty">Aramaya uyan kayıt yok. Enter ile tüm kayıtlarda ara.</div>;
+
   return (
-    <>
-      <div className="sk-colhead" aria-hidden="true">
-        <span>Ürün</span>
-        <span>IMEI / seri</span>
-        <span>Kategori</span>
-        <span>Maliyet</span>
-        <span>Alış tarihi</span>
-        <span>Kaynak</span>
-      </div>
-      <ul className="sk-list" aria-label="Stoktaki ürünler">
-        {items.map((it) => {
-          const key = it.kind === "unit" ? (it.unit_id ?? it.product_id) : `q-${it.product_id}`;
-          const inner =
-            it.kind === "unit" ? (
-              <>
-                <span className="sk-main">
-                  <b>
-                    {it.brand} {it.model}
-                  </b>
-                </span>
-                <span className="sk-cell sk-mono">
-                  <small>IMEI / seri</small>
-                  {it.serial}
-                </span>
-                <span className="sk-cell">
-                  <small>Kategori</small>
-                  {it.category}
-                </span>
-                <span className="sk-cell">
-                  <small>Maliyet</small>
-                  {formatTL(it.cost)}
-                </span>
-                <span className="sk-cell">
-                  <small>Alış tarihi</small>
-                  {formatDay(it.purchased_on) || "-"}
-                </span>
-                <span className="sk-cell">
-                  <small>Kaynak</small>
-                  {sourceLabel(it.source, it.source_name) || "-"}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="sk-main">
-                  <b>
-                    {it.brand} {it.model}
-                  </b>
-                </span>
-                <span className="sk-cell">
-                  <small>Adet</small>
-                  {it.qty} adet
-                </span>
-                <span className="sk-cell">
-                  <small>Kategori</small>
-                  {it.category}
-                </span>
-                <span className="sk-cell">
-                  <small>Ortalama maliyet</small>
-                  {formatTL(it.avg_cost)}
-                </span>
-                <span className="sk-cell" />
-                <span className="sk-cell" />
-              </>
-            );
+    <table className="stk-table sl-table" aria-label="Stoktaki ürünler">
+      <thead>
+        <tr>
+          <th>Ürün</th>
+          <th>IMEI / seri</th>
+          <th className="sl-hide-m">Kategori</th>
+          <th className="sl-hide-m">Kaynak</th>
+          <th className="sl-hide-m">Alış tarihi</th>
+          <th className="num">Maliyet</th>
+          <th aria-label="İşlem" />
+        </tr>
+      </thead>
+      <tbody>
+        {shown.map((it) => {
+          const unit = it.kind === "unit" && it.unit_id;
+          const key = unit ? it.unit_id! : `q-${it.product_id}`;
+          const name = `${it.brand} ${it.model}`;
           return (
-            <li key={key}>
-              {it.kind === "unit" && it.unit_id ? (
-                <Link prefetch={false} href={`/stok/cihaz/${it.unit_id}`} className="sk-row">
-                  {inner}
-                </Link>
-              ) : (
-                <div className="sk-row sk-row-static">{inner}</div>
-              )}
-            </li>
+            <tr
+              key={key}
+              data-clickable={unit ? "true" : undefined}
+              onClick={unit ? () => router.push(`/stok/cihaz/${it.unit_id}`) : undefined}
+            >
+              <td className="sl-name">
+                {unit ? (
+                  <Link prefetch={false} href={`/stok/cihaz/${it.unit_id}`} onClick={(e) => e.stopPropagation()}>
+                    {name}
+                  </Link>
+                ) : (
+                  <b>{name}</b>
+                )}
+              </td>
+              <td className="sl-mono">{it.kind === "unit" ? it.serial : `${it.qty} adet`}</td>
+              <td className="sl-hide-m">{it.category}</td>
+              <td className="sl-hide-m">{it.kind === "unit" ? sourceLabel(it.source, it.source_name) || "-" : "-"}</td>
+              <td className="sl-hide-m">{it.kind === "unit" ? formatDay(it.purchased_on) || "-" : "-"}</td>
+              <td className="num">{formatTL(it.kind === "unit" ? it.cost : it.avg_cost)}</td>
+              <td className="num">
+                {unit ? (
+                  <Link
+                    prefetch={false}
+                    className="sl-sell"
+                    href={`/stok/satis?cihaz=${it.unit_id}`}
+                    aria-label={`${name} sat`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    Sat
+                  </Link>
+                ) : null}
+              </td>
+            </tr>
           );
         })}
-      </ul>
-    </>
+      </tbody>
+    </table>
   );
 }

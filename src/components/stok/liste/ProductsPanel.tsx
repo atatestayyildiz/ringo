@@ -28,28 +28,27 @@ export function ProductsPanel({
   categories,
   fields,
   defaultCategoryId,
+  q,
+  brandF,
+  statusF,
 }: {
   products: ProductRow[];
   categories: CategoryRow[];
   fields: FieldDef[];
   defaultCategoryId: string;
+  q: string;
+  brandF: string;
+  statusF: "" | "active" | "passive";
 }) {
   const toast = useToast();
   const [pending, start] = useTransition();
   const [draft, setDraft] = useState<Draft | null>(null);
   const [formError, setFormError] = useState<string | undefined>();
   const [attrErrors, setAttrErrors] = useState<Record<string, string>>({});
-  const [q, setQ] = useState("");
-  const [brandF, setBrandF] = useState("");
-  const [statusF, setStatusF] = useState<"" | "active" | "passive">("");
   const [pageNo, setPageNo] = useState(1);
   const [toDelete, setToDelete] = useState<ProductRow | null>(null);
   const [deleteError, setDeleteError] = useState<string | undefined>();
 
-  const brands = useMemo(
-    () => [...new Set(products.map((p) => p.brand))].sort((a, b) => a.localeCompare(b, "tr")),
-    [products],
-  );
   const filtered = useMemo(() => {
     const term = tr(q);
     return products.filter(
@@ -62,7 +61,6 @@ export function ProductsPanel({
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const curPage = Math.min(pageNo, pageCount);
   const shown = filtered.slice((curPage - 1) * PAGE_SIZE, curPage * PAGE_SIZE);
-  const resetPage = () => setPageNo(1);
 
   const confirmDelete = () => {
     if (!toDelete) return;
@@ -141,121 +139,91 @@ export function ProductsPanel({
     : activeCats;
 
   return (
-    <div className="sk-products">
-      <div className="sk-toolbar">
-        <p className="sk-muted">Marka ve model kartları. Alış ve satışta bu kartlardan seçilir.</p>
-        <Button variant="brand" onClick={openNew} disabled={activeCats.length === 0}>
+    <div className="sl-products">
+      <div className="sl-bar">
+        <p className="sl-count">
+          <b>{filtered.length}</b> kart <span>Alış ve satışta bu kartlardan seçilir.</span>
+        </p>
+        <Button variant="brand" size="sm" onClick={openNew} disabled={activeCats.length === 0}>
           Stok kartı ekle
         </Button>
       </div>
 
       {products.length === 0 ? (
-        <div className="sk-empty-line">Henüz stok kartı yok.</div>
+        <div className="stk-empty">Henüz stok kartı yok.</div>
+      ) : filtered.length === 0 ? (
+        <div className="stk-empty">Süzgece uyan stok kartı yok.</div>
       ) : (
         <>
-          <div className="sk-filters">
-            <input
-              className="input sk-filter-q"
-              type="search"
-              value={q}
-              placeholder="Marka veya model ara"
-              aria-label="Marka veya model ara"
-              onChange={(e) => {
-                setQ(e.target.value);
-                resetPage();
-              }}
-            />
-            <select
-              className="input"
-              value={brandF}
-              aria-label="Marka süzgeci"
-              onChange={(e) => {
-                setBrandF(e.target.value);
-                resetPage();
-              }}
-            >
-              <option value="">Tüm markalar</option>
-              {brands.map((b) => (
-                <option key={b} value={b}>
-                  {b}
-                </option>
-              ))}
-            </select>
-            <select
-              className="input"
-              value={statusF}
-              aria-label="Durum süzgeci"
-              onChange={(e) => {
-                setStatusF(e.target.value as "" | "active" | "passive");
-                resetPage();
-              }}
-            >
-              <option value="">Aktif ve pasif</option>
-              <option value="active">Yalnız aktif</option>
-              <option value="passive">Yalnız pasif</option>
-            </select>
-          </div>
-
-          {filtered.length === 0 ? (
-            <div className="sk-empty-line">Süzgece uyan stok kartı yok.</div>
-          ) : (
-            <>
-              <div className="sk-colhead sk-colhead-p" aria-hidden="true">
-                <span>Marka ve model</span>
-                <span>Kategori</span>
-                <span>Durum</span>
-                <span />
-              </div>
-              <ul className="sk-list" aria-label="Stok kartları">
+          <div className="stk-scroll">
+            <table className="stk-table sl-table" aria-label="Stok kartları">
+              <thead>
+                <tr>
+                  <th>Marka</th>
+                  <th>Model</th>
+                  <th className="sl-hide-m">Kategori</th>
+                  <th>Durum</th>
+                  <th aria-label="İşlem" />
+                </tr>
+              </thead>
+              <tbody>
                 {shown.map((p) => (
-                  <li key={p.id} className="sk-li-p">
-                    <button type="button" className="sk-row sk-row-p" onClick={() => openEdit(p)}>
-                      <span className="sk-main">
-                        <b>
-                          {p.brand} {p.model}
-                        </b>
+                  <tr key={p.id} data-clickable="true" onClick={() => openEdit(p)}>
+                    <td className="sl-name">
+                      <b>{p.brand}</b>
+                    </td>
+                    <td>{p.model}</td>
+                    <td className="sl-hide-m">{catName.get(p.category_id) ?? "-"}</td>
+                    <td>
+                      <span className="st" data-s={p.is_active ? "done" : "wait"}>
+                        {p.is_active ? "Aktif" : "Pasif"}
                       </span>
-                      <span className="sk-cell">
-                        <small>Kategori</small>
-                        {catName.get(p.category_id) ?? "-"}
-                      </span>
-                      <span className="sk-cell">
-                        <span className="st" data-s={p.is_active ? "done" : "wait"}>
-                          {p.is_active ? "Aktif" : "Pasif"}
-                        </span>
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-soft btn-sm sk-del"
-                      aria-label={`${p.brand} ${p.model} kartını sil`}
-                      onClick={() => {
-                        setDeleteError(undefined);
-                        setToDelete(p);
-                      }}
-                    >
-                      Sil
-                    </button>
-                  </li>
+                    </td>
+                    <td className="num sl-acts">
+                      <button
+                        type="button"
+                        className="btn btn-soft btn-sm"
+                        aria-label={`${p.brand} ${p.model} kartını düzenle`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openEdit(p);
+                        }}
+                      >
+                        Düzenle
+                      </button>{" "}
+                      <button
+                        type="button"
+                        className="btn btn-soft btn-sm sk-del"
+                        aria-label={`${p.brand} ${p.model} kartını sil`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setDeleteError(undefined);
+                          setToDelete(p);
+                        }}
+                      >
+                        Sil
+                      </button>
+                    </td>
+                  </tr>
                 ))}
-              </ul>
-              <nav className="sk-pager" aria-label="Kart sayfaları">
-                <span>
-                  {filtered.length} kart, sayfa {curPage} / {pageCount}
-                </span>
-                {pageCount > 1 ? (
-                  <span className="sk-pager-links">
-                    <Button variant="soft" size="sm" disabled={curPage <= 1} onClick={() => setPageNo(curPage - 1)}>
-                      Önceki
-                    </Button>
-                    <Button variant="soft" size="sm" disabled={curPage >= pageCount} onClick={() => setPageNo(curPage + 1)}>
-                      Sonraki
-                    </Button>
-                  </span>
-                ) : null}
-              </nav>
-            </>
-          )}
+              </tbody>
+            </table>
+          </div>
+          <nav className="sl-pager" aria-label="Kart sayfaları">
+            <span>
+              {filtered.length} kart, sayfa {curPage} / {pageCount}
+            </span>
+            {pageCount > 1 ? (
+              <span className="sl-pager-links">
+                <Button variant="soft" size="sm" disabled={curPage <= 1} onClick={() => setPageNo(curPage - 1)}>
+                  Önceki
+                </Button>
+                <Button variant="soft" size="sm" disabled={curPage >= pageCount} onClick={() => setPageNo(curPage + 1)}>
+                  Sonraki
+                </Button>
+              </span>
+            ) : null}
+          </nav>
         </>
       )}
 

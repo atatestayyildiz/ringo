@@ -70,7 +70,7 @@ test("yönetici: sayı kartları, stoktaki cihaz, bağlantılar", async ({ page 
   await expect(page.getByRole("heading", { name: "Stok", exact: true })).toBeVisible();
 
   for (const label of ["Stoktaki cihaz", "Stok değeri", "Bu ay kâr"]) {
-    await expect(page.locator(".sk-stat", { has: page.getByText(label, { exact: true }) })).toBeVisible();
+    await expect(page.locator(".stk-kpi", { has: page.getByText(label, { exact: true }) })).toBeVisible();
   }
   const main = page.getByRole("main");
   await expect(main.getByRole("link", { name: "Alış yap" }).first()).toHaveAttribute("href", "/stok/alis");
@@ -83,16 +83,27 @@ test("yönetici: sayı kartları, stoktaki cihaz, bağlantılar", async ({ page 
   await expect(form).toHaveAttribute("action", "/stok/sorgu");
 
   // Stoktakiler: kurgusal cihaz, IMEI, maliyet, kaynak adı
-  const row = page.getByRole("list", { name: "Stoktaki ürünler" }).getByRole("link", { name: new RegExp(imei) });
+  const row = page.getByRole("table", { name: "Stoktaki ürünler" }).getByRole("row", { name: new RegExp(imei) });
   await expect(row).toBeVisible();
   await expect(row).toContainText(`${brand} Seri A`);
   await expect(row).toContainText("4.321 TL");
   await expect(row).toContainText(partyName);
-  await expect(row).toHaveAttribute("href", /\/stok\/cihaz\/[0-9a-f-]{36}$/);
+  await expect(row.getByRole("link", { name: `${brand} Seri A`, exact: true })).toHaveAttribute("href", /\/stok\/cihaz\/[0-9a-f-]{36}$/);
+  await expect(row.getByRole("link", { name: `${brand} Seri A sat` })).toHaveAttribute("href", /\/stok\/satis\?cihaz=[0-9a-f-]{36}$/);
+
+  // Yerel arama: IMEI ile anında süzer
+  const local = page.getByRole("searchbox", { name: "IMEI, ad veya telefon ara" });
+  await local.fill(imei);
+  await expect(page.getByRole("table", { name: "Stoktaki ürünler" }).getByRole("row")).toHaveCount(2);
+  await local.fill("");
+
+  // Masaüstünde sayfa dikey kaymaz, liste kendi içinde kayar
+  const fits = await page.evaluate(() => (document.scrollingElement?.scrollHeight ?? 0) <= window.innerHeight + 2);
+  expect(fits).toBe(true);
 
   // Kategori hapı süzer
   const pills = page.getByRole("navigation", { name: "Kategori süzgeci" });
-  await expect(pills.getByRole("link", { name: "Tümü" })).toHaveAttribute("aria-current", "true");
+  await expect(pills.getByRole("link", { name: /^Tümü/ })).toHaveAttribute("aria-current", "true");
 });
 
 test("yönetici: stok kartı ekler ve listede görür", async ({ page }) => {
@@ -105,10 +116,10 @@ test("yönetici: stok kartı ekler ve listede görür", async ({ page }) => {
   await dialog.getByLabel("Model").fill("X1");
   await dialog.getByRole("button", { name: "Kaydet" }).click();
   await expect(dialog).toBeHidden();
-  const list = page.getByRole("list", { name: "Stok kartları" });
+  const list = page.getByRole("table", { name: "Stok kartları" });
   // Liste kalabalık ve sayfalı: önce arama ile daralt
-  await page.getByRole("searchbox", { name: "Marka veya model ara" }).fill(`Deneme Marka ${tag}`);
-  await expect(list.getByText(`Deneme Marka ${tag} X1`)).toBeVisible();
+  await page.getByRole("searchbox", { name: "IMEI, ad veya telefon ara" }).fill(`Deneme Marka ${tag}`);
+  await expect(list.getByRole("row", { name: new RegExp(`Deneme Marka ${tag} X1`) }).first()).toBeVisible();
 
   // Aynı kart ikinci kez eklenemez: Türkçe mesaj, ham hata yok
   await page.getByRole("button", { name: "Stok kartı ekle" }).click();
@@ -120,22 +131,23 @@ test("yönetici: stok kartı ekler ve listede görür", async ({ page }) => {
   await again.getByRole("button", { name: "Vazgeç" }).click();
 
   // Düzenle: pasife al
-  await list.locator("button.sk-row-p", { hasText: `Deneme Marka ${tag} X1` }).click();
+  await list.getByRole("row", { name: new RegExp(`Deneme Marka ${tag} X1`) }).click();
   const edit = page.getByRole("dialog", { name: "Stok kartını düzenle" });
   await edit.getByRole("switch", { name: "Aktif" }).uncheck({ force: true });
   await edit.getByRole("button", { name: "Kaydet" }).click();
   await expect(edit).toBeHidden();
-  await expect(list.locator("button.sk-row-p", { hasText: "Pasif" })).toBeVisible();
+  await expect(list.getByRole("row", { name: new RegExp(`Deneme Marka ${tag} X1`) })).toContainText("Pasif");
 });
 
 test("yönetici: stok kartı arama süzgeci Türkçe büyük-küçük duyarsız çalışır", async ({ page }) => {
   await loginOk(page, "yonetici");
   await page.goto("/stok?sekme=kartlar");
-  const list = page.getByRole("list", { name: "Stok kartları" });
-  const search = page.getByRole("searchbox", { name: "Marka veya model ara" });
+  const list = page.getByRole("table", { name: "Stok kartları" });
+  const search = page.getByRole("searchbox", { name: "IMEI, ad veya telefon ara" });
   await search.fill(brand.toLocaleUpperCase("tr"));
-  await expect(list.getByRole("listitem")).toHaveCount(1);
-  await expect(list).toContainText(`${brand} Seri A`);
+  await expect(list.locator("tbody tr")).toHaveCount(1);
+  await expect(list).toContainText(brand);
+  await expect(list).toContainText("Seri A");
   await search.fill(`yok-${tag}-yok`);
   await expect(page.getByText("Süzgece uyan stok kartı yok.")).toBeVisible();
 });
@@ -147,8 +159,8 @@ test("yönetici: kullanılmamış kartı siler", async ({ page }) => {
   expect(made.error).toBeNull();
   await loginOk(page, "yonetici");
   await page.goto("/stok?sekme=kartlar");
-  await page.getByRole("searchbox", { name: "Marka veya model ara" }).fill(delBrand);
-  const list = page.getByRole("list", { name: "Stok kartları" });
+  await page.getByRole("searchbox", { name: "IMEI, ad veya telefon ara" }).fill(delBrand);
+  const list = page.getByRole("table", { name: "Stok kartları" });
   await list.getByRole("button", { name: `${delBrand} S1 kartını sil` }).click();
   const dialog = page.getByRole("dialog", { name: "Stok kartını sil" });
   await expect(dialog).toContainText(`${delBrand} S1 kartı silinsin mi? Bu işlem geri alınamaz.`);
@@ -160,14 +172,14 @@ test("yönetici: kullanılmamış kartı siler", async ({ page }) => {
 test("yönetici: alışta kullanılmış kart silinemez, Türkçe mesaj görünür", async ({ page }) => {
   await loginOk(page, "yonetici");
   await page.goto("/stok?sekme=kartlar");
-  await page.getByRole("searchbox", { name: "Marka veya model ara" }).fill(brand);
-  const list = page.getByRole("list", { name: "Stok kartları" });
+  await page.getByRole("searchbox", { name: "IMEI, ad veya telefon ara" }).fill(brand);
+  const list = page.getByRole("table", { name: "Stok kartları" });
   await list.getByRole("button", { name: `${brand} Seri A kartını sil` }).click();
   const dialog = page.getByRole("dialog", { name: "Stok kartını sil" });
   await dialog.getByRole("button", { name: "Sil", exact: true }).click();
   await expect(dialog.getByRole("alert")).toContainText("silinemez");
   await dialog.getByRole("button", { name: "Vazgeç" }).click();
-  await expect(list).toContainText(`${brand} Seri A`);
+  await expect(list).toContainText(brand);
 });
 
 test("çalışan: /stok 404", async ({ page }) => {
