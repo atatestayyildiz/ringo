@@ -152,8 +152,8 @@ test("yönetici: IMEI yazarak cihaz satar (perakende), listeden düşer", async 
   await expect(page).toHaveURL(/\/stok$/);
 
   // Satılan cihaz stok listesinde yok
-  const list = page.getByRole("list", { name: "Stoktaki ürünler" });
-  await expect(list.getByRole("link", { name: new RegExp(imeiOpen) })).toBeVisible();
+  const list = page.getByRole("table", { name: "Stoktaki ürünler" });
+  await expect(list.getByRole("row", { name: new RegExp(imeiOpen) })).toBeVisible();
   await expect(page.getByText(imeiSold)).toHaveCount(0);
 });
 

@@ -239,7 +239,7 @@
     grid-template-columns: 400px minmax(0, 1fr);
   }
   .rp-ws .rp-fill {
-    height: calc(100vh - var(--stk-top) - 150px);
+    height: calc(100vh - var(--stk-top) - 172px);
     min-height: 300px;
   }
   .rp-left {
