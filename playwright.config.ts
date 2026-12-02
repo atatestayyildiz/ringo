@@ -4,6 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 // ortak veritabanında dağıtım ve ayar testleri birbirini etkilemesin.
 export default defineConfig({
   testDir: "./e2e",
+  globalSetup: "./e2e/global-setup.ts",
   workers: 1,
   fullyParallel: false,
   outputDir: "e2e/.output",
