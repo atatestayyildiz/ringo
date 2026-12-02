@@ -6,11 +6,13 @@ import { MadeBy } from "@/components/shell/MadeBy";
 import { MainNav, type NavKey } from "@/components/shell/MainNav";
 import { MobileMenu } from "@/components/shell/MobileMenu";
 import { UserMenu } from "@/components/shell/UserMenu";
+import { messengerNav, untyped } from "@/components/mesajlar/data";
 import { ToastProvider } from "@/components/ui";
 import { navKeys } from "@/lib/access";
 import { memberAccent } from "@/lib/accent";
 import { DEFAULT_LOGO, isAllowedLogoUrl } from "@/lib/brand-logo";
 import { getSessionContext } from "@/lib/session";
+import { createClient } from "@/lib/supabase/server";
 import { signOutAction } from "./actions";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -23,6 +25,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // Raporlar herkese (kapsam DB'de), Yönetim yönetici veya view_team, Ayarlar yönetici
   const visible: NavKey[] = navKeys(member);
 
+  // Mesajlar yalnız bayrak açıksa menüde; rozet okunmamış toplamı
+  const messenger = await messengerNav(untyped(await createClient()));
+  if (messenger.enabled) visible.push("mesajlar");
+  const badges = { mesajlar: messenger.unread };
+
   const brandName = settings.brand_name;
   const logoUrl = settings.logo_url && isAllowedLogoUrl(settings.logo_url, process.env.NEXT_PUBLIC_SUPABASE_URL) ? settings.logo_url : DEFAULT_LOGO;
   const mark = (brandName.trim()[0] ?? "M").toLocaleUpperCase("tr");
@@ -33,7 +40,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       {brandCss ? <style>{`:root{--brand:${brandCss}}`}</style> : null}
       <header className="top">
         <div className="top-in">
-          <MobileMenu visible={visible} signOutAction={signOutAction} />
+          <MobileMenu visible={visible} badges={badges} signOutAction={signOutAction} />
           <Link prefetch={false} href="/bugun" className="logo" style={{ textDecoration: "none" }}>
             <span className="logo-mark" aria-hidden="true">
               {logoUrl ? (
@@ -45,7 +52,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </span>
             <span className="logo-name">{brandName}</span>
           </Link>
-          <MainNav visible={visible} />
+          <MainNav visible={visible} badges={badges} />
           <div className="tools">
             <span className="ringo-tag" title="Ringo">
               {/* eslint-disable-next-line @next/next/no-img-element */}

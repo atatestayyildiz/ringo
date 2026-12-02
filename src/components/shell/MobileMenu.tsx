@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { IconLogout, IconX } from "@/components/icons";
 import { useLock } from "@/components/lock/useLock";
+import { UnreadBadge } from "@/components/mesajlar/UnreadBadge";
 import { IconLock } from "./IconLock";
-import { NAV_ITEMS, useNavRefresh, type NavKey } from "./MainNav";
+import { NAV_ITEMS, NavBadge, useNavRefresh, type NavKey } from "./MainNav";
 import { SignOutDialog } from "./SignOutButton";
 
 const FOCUSABLE = "a[href],button:not([disabled])";
@@ -31,9 +32,11 @@ function IconUser() {
 /** Mobil (1180px ve altı) yazılı menü çekmecesi. Masaüstünde CSS ile gizli. */
 export function MobileMenu({
   visible,
+  badges,
   signOutAction,
 }: {
   visible: NavKey[];
+  badges?: Partial<Record<NavKey, number>>;
   signOutAction: () => void | Promise<void>;
 }) {
   const path = usePathname();
@@ -130,6 +133,7 @@ export function MobileMenu({
                   >
                     <Icon />
                     <span>{label}</span>
+                    {key === "mesajlar" ? <UnreadBadge initial={badges?.[key] ?? 0} /> : <NavBadge count={badges?.[key]} />}
                   </Link>
                 );
               })}

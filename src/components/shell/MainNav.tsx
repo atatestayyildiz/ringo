@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   IconChart,
+  IconChat,
   IconFunnel,
   IconGear,
   IconHome,
@@ -11,6 +12,8 @@ import {
   IconUsers,
   type IconProps,
 } from "@/components/icons";
+import "@/components/mesajlar/nav-badge.css";
+import { UnreadBadge } from "@/components/mesajlar/UnreadBadge";
 
 export function IconReport(props: IconProps) {
   return (
@@ -20,13 +23,14 @@ export function IconReport(props: IconProps) {
   );
 }
 
-export type NavKey = "bugun" | "musteriler" | "havuz" | "huni" | "yonetim" | "raporlar" | "ayarlar";
+export type NavKey = "bugun" | "musteriler" | "havuz" | "huni" | "mesajlar" | "yonetim" | "raporlar" | "ayarlar";
 
 export const NAV_ITEMS: { key: NavKey; href: string; label: string; Icon: (p: IconProps) => React.ReactElement }[] = [
   { key: "bugun", href: "/bugun", label: "Bugün", Icon: IconHome },
   { key: "musteriler", href: "/musteriler", label: "Müşteriler", Icon: IconUsers },
   { key: "havuz", href: "/havuz", label: "Havuz", Icon: IconPool },
   { key: "huni", href: "/huni", label: "Huni", Icon: IconFunnel },
+  { key: "mesajlar", href: "/mesajlar", label: "Mesajlar", Icon: IconChat },
   { key: "yonetim", href: "/yonetim", label: "Yönetim", Icon: IconChart },
   { key: "raporlar", href: "/raporlar", label: "Raporlar", Icon: IconReport },
   { key: "ayarlar", href: "/ayarlar", label: "Ayarlar", Icon: IconGear },
@@ -43,7 +47,17 @@ export function useNavRefresh() {
   };
 }
 
-export function MainNav({ visible }: { visible: NavKey[] }) {
+/** Okunmamış sayısı rozeti (yalnız Mesajlar). */
+export function NavBadge({ count }: { count?: number }) {
+  if (!count || count <= 0) return null;
+  return (
+    <span className="nav-badge" aria-label={`${count} okunmamış`}>
+      {count > 99 ? "99+" : count}
+    </span>
+  );
+}
+
+export function MainNav({ visible, badges }: { visible: NavKey[]; badges?: Partial<Record<NavKey, number>> }) {
   const path = usePathname();
   const refreshIfCurrent = useNavRefresh();
   return (
@@ -54,6 +68,7 @@ export function MainNav({ visible }: { visible: NavKey[] }) {
           <Link prefetch={false} key={key} href={href} aria-current={active ? "page" : undefined} aria-label={label} onClick={() => refreshIfCurrent(href)}>
             <Icon />
             <span>{label}</span>
+            {key === "mesajlar" ? <UnreadBadge initial={badges?.[key] ?? 0} /> : <NavBadge count={badges?.[key]} />}
           </Link>
         );
       })}

@@ -1,0 +1,32 @@
+/* Menüdeki Mesajlar öğesinin okunmamış rozeti */
+.nav a,
+.drawer-nav a {
+  position: relative;
+}
+.nav-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.nav a .nav-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+.drawer-nav a .nav-badge {
+  margin-left: auto;
+}
+@media (min-width: 1181px) {
+  .nav a .nav-badge {
+    position: static;
+    margin-left: 6px;
+  }
+}
