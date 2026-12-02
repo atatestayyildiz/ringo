@@ -1,0 +1,224 @@
+/* Satış formu: bugun.html dili, ss- öneki. */
+
+.ss-form {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  padding-bottom: 24px;
+}
+.ss-card {
+  display: grid;
+  gap: 14px;
+}
+.ss-h {
+  font-size: 16px;
+  font-weight: 650;
+  margin: 0;
+}
+.ss-add {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.ss-add .field {
+  flex: 1;
+  min-width: 0;
+}
+.ss-msg {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.ss-empty {
+  margin: 0;
+  padding: 12px 4px;
+  color: var(--ink-3);
+  font-size: 14px;
+  list-style: none;
+}
+.ss-suggest,
+.ss-pick,
+.ss-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ss-pick-tall {
+  max-height: 46vh;
+  overflow-y: auto;
+}
+.ss-sug,
+.ss-opt {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ss-sug:hover,
+.ss-opt:hover {
+  background: var(--line);
+}
+.ss-opt[aria-pressed="true"] {
+  background: var(--brand);
+  color: #fff;
+}
+.ss-opt[aria-pressed="true"] small {
+  color: inherit;
+}
+.ss-opt:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ss-sug b,
+.ss-opt b {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.ss-sug small,
+.ss-opt small,
+.ss-line-name small,
+.ss-chosen small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.ss-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.ss-line {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+.ss-line-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+.ss-line-name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ss-line-name b {
+  font-size: 15px;
+  font-weight: 650;
+}
+.ss-x {
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.ss-x:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+.ss-line-fields {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 12px;
+}
+.ss-line-fields:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+.ss-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.ss-warn {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b45309;
+}
+.ss-buyer {
+  display: grid;
+  gap: 12px;
+}
+.ss-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ss-span {
+  grid-column: 1 / -1;
+}
+.ss-chosen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.ss-chosen div {
+  display: grid;
+}
+.ss-picker {
+  display: grid;
+  gap: 12px;
+}
+.ss-bar {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.ss-sum {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.ss-sum b {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.ss-neg b {
+  color: #b91c1c;
+}
+.ss-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+@media (max-width: 560px) {
+  .ss-grid2 {
+    grid-template-columns: 1fr;
+  }
+  .ss-add {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ss-actions .btn {
+    flex: 1;
+  }
+}
