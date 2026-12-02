@@ -4,12 +4,10 @@ export type ReportTotals = {
   customers_called: number;
   reached: number;
   appointments: number;
-  visited: number;
-  applied: number;
-  approved: number;
   completed: number;
   rejected: number;
-  not_interested: number;
+  declined: number;
+  thinking: number;
   disqualified: number;
   pooled: number;
   unreachable: number;
@@ -62,7 +60,7 @@ export type Report = {
   scope: ReportScope;
   member_id: string | null;
   totals: ReportTotals;
-  rates: { reach_rate: number; appointment_rate: number; visit_rate: number; close_rate: number };
+  rates: { reach_rate: number; appointment_rate: number; close_rate: number };
   by_member: { member_id: string; full_name: string; attempts: number; customers_called: number; reached: number; appointments: number; completed: number }[];
   by_day: { day: string; attempts: number; reached: number; appointments: number }[];
   by_outcome: { outcome: string; count: number }[];
@@ -100,7 +98,38 @@ export function ratio(n: number, d: number): number {
 
 export function isEmptyReport(r: Report): boolean {
   const t = r.totals;
-  return t.attempts === 0 && t.visited === 0 && t.applied === 0 && t.approved === 0 && t.completed === 0 && t.new_customers === 0 && t.assigned === 0;
+  return (
+    t.attempts === 0 &&
+    t.appointments === 0 &&
+    t.rejected === 0 &&
+    t.declined === 0 &&
+    t.thinking === 0 &&
+    t.completed === 0 &&
+    t.new_customers === 0 &&
+    t.assigned === 0
+  );
+}
+
+export type FunnelRow = {
+  key: "appointment" | "rejected" | "declined" | "thinking" | "completed";
+  label: string;
+  hint: string;
+  value: number;
+  /** Dört müşteri aşamasının toplamındaki pay (0-1). Randevu satırı arama kaydı sayar, payı yok. */
+  share: number | null;
+};
+
+/** Huni v2: 5 sonuç aşaması, sıralı değil. Randevu = arama kaydı; diğerleri farklı müşteri. */
+export function funnelRows(t: ReportTotals): FunnelRow[] {
+  const customerTotal = t.rejected + t.declined + t.thinking + t.completed;
+  const share = (v: number) => ratio(v, customerTotal);
+  return [
+    { key: "appointment", label: "Dükkana gelecek", hint: "randevu verilen arama sayısı", value: t.appointments, share: null },
+    { key: "rejected", label: "Her yer olumsuz", hint: "farklı müşteri", value: t.rejected, share: share(t.rejected) },
+    { key: "declined", label: "Kabul etmedi", hint: "farklı müşteri", value: t.declined, share: share(t.declined) },
+    { key: "thinking", label: "Düşünecek", hint: "farklı müşteri", value: t.thinking, share: share(t.thinking) },
+    { key: "completed", label: "İşlem tamam", hint: "farklı müşteri", value: t.completed, share: share(t.completed) },
+  ];
 }
 
 /** Dönen Json'u güvenli biçimde Report'a çevirir; eksik alanlar boş/0. */
@@ -117,12 +146,10 @@ export function normalizeReport(raw: unknown): Report {
       customers_called: n(t.customers_called),
       reached: n(t.reached),
       appointments: n(t.appointments),
-      visited: n(t.visited),
-      applied: n(t.applied),
-      approved: n(t.approved),
       completed: n(t.completed),
       rejected: n(t.rejected),
-      not_interested: n(t.not_interested),
+      declined: n(t.declined),
+      thinking: n(t.thinking),
       disqualified: n(t.disqualified),
       pooled: n(t.pooled),
       unreachable: n(t.unreachable),
@@ -132,7 +159,6 @@ export function normalizeReport(raw: unknown): Report {
     rates: {
       reach_rate: n(o.rates?.reach_rate),
       appointment_rate: n(o.rates?.appointment_rate),
-      visit_rate: n(o.rates?.visit_rate),
       close_rate: n(o.rates?.close_rate),
     },
     by_member: o.by_member ?? [],
