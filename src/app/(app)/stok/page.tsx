@@ -61,20 +61,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           </ButtonLink>
         </div>
       </div>
-      <div className="sk-links">
-        <ButtonLink href="/stok/islemler" variant="soft" size="sm">
-          İşlemler
-        </ButtonLink>
-        <ButtonLink href="/stok/rapor" variant="soft" size="sm">
-          Rapor
-        </ButtonLink>
-        <ButtonLink href="/stok/ayarlar" variant="soft" size="sm">
-          Ayarlar
-        </ButtonLink>
-        <ButtonLink href="/stok/cariler" variant="soft" size="sm">
-          Cariler
-        </ButtonLink>
-      </div>
     </>
   );
 
