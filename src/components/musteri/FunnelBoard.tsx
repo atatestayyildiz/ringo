@@ -42,6 +42,8 @@ import {
 } from "./shared";
 import "./musteri.css";
 import { toUserMessage } from "@/lib/errors";
+import Link from "next/link";
+import { adjustCounts, stageLimit, type StageCounts } from "./funnel-counts";
 
 const APPT_OPTION = "__appointment";
 /** Sütunda bir seferde gösterilen kart sayısı */
@@ -70,10 +72,13 @@ function useReducedMotion() {
 
 export function FunnelBoard({
   customers,
+  counts: serverCounts,
   members,
   day = null,
 }: {
   customers: Customer[];
+  /** Aşama başına gerçek adet (DB sayımı); yüklenen satır sayısından büyük olabilir */
+  counts: StageCounts;
   /** Randevu günü süzgeci (YYYY-MM-DD); null ise tüm huni */
   day?: string | null;
   members: MemberLite[];
@@ -114,6 +119,8 @@ export function FunnelBoard({
     }
     return [...first, ...rest];
   })();
+  const counts = adjustCounts(serverCounts, customers, overrides);
+  const countOf = (stage: string) => counts[stage] ?? 0;
   const by = (stage: string) => {
     const list = effective.filter((c) => c.pipeline_stage === stage);
     return stage === "appointment" ? list.sort(compareAppointments) : list;
@@ -187,7 +194,9 @@ export function FunnelBoard({
     onDragCancel: ({ active }) => `${nameOf(active.id)} taşıma iptal edildi.`,
   };
 
-  if (customers.length === 0 && day) {
+  const grandTotal = [...MAIN_STAGES, ...LEGACY_STAGES].reduce((n, s) => n + countOf(s), 0);
+
+  if (grandTotal === 0 && day) {
     return (
       <Card>
         <EmptyState title="Bu günde randevu yok" icon={<IconFunnel />}>
@@ -197,7 +206,7 @@ export function FunnelBoard({
     );
   }
 
-  if (customers.length === 0) {
+  if (grandTotal === 0) {
     return (
       <Card>
         <EmptyState title="Huni boş" icon={<IconFunnel />}>
@@ -208,8 +217,8 @@ export function FunnelBoard({
     );
   }
 
-  const mainTotal = MAIN_STAGES.reduce((n, s) => n + by(s).length, 0);
-  const legacyCount = LEGACY_STAGES.reduce((n, s) => n + by(s).length, 0);
+  const mainTotal = MAIN_STAGES.reduce((n, s) => n + countOf(s), 0);
+  const legacyCount = LEGACY_STAGES.reduce((n, s) => n + countOf(s), 0);
 
   return (
     <DndContext
@@ -238,17 +247,19 @@ export function FunnelBoard({
             <Column key={stage} stage={stage} role="listitem">
               <div className="mu-col-head">
                 <b>{STAGE_LABEL[stage]}</b>
-                <span className="count">{list.length}</span>
+                <span className="count">{countOf(stage)}</span>
               </div>
               {mainTotal > 0 ? (
                 <div
                   className="mu-conv"
                   title="Bu sütundaki müşterilerin, ana sütunlardaki toplama oranı"
                 >
-                  {`Toplamın %${shareOf(list.length, mainTotal)}`}
+                  {`Toplamın %${shareOf(countOf(stage), mainTotal)}`}
                 </div>
               ) : null}
               <Cards
+                stage={stage}
+                total={countOf(stage)}
                 list={list}
                 members={members}
                 busy={pending}
@@ -273,21 +284,23 @@ export function FunnelBoard({
           >
             <span>
               Eski aşamalar:{" "}
-              {LEGACY_STAGES.filter((s) => by(s).length > 0)
-                .map((s) => `${STAGE_LABEL[s]} ${by(s).length}`)
+              {LEGACY_STAGES.filter((s) => countOf(s) > 0)
+                .map((s) => `${STAGE_LABEL[s]} ${countOf(s)}`)
                 .join(", ")}
             </span>
             <span aria-hidden="true">{foldOpen ? "Gizle" : "Göster"}</span>
           </button>
           {foldOpen ? (
             <div id="mu-fold" className="mu-fold-body">
-              {LEGACY_STAGES.filter((s) => by(s).length > 0).map((stage) => (
+              {LEGACY_STAGES.filter((s) => countOf(s) > 0).map((stage) => (
                 <Column key={stage} stage={stage}>
                   <div className="mu-col-head">
                     <b>{STAGE_LABEL[stage]}</b>
-                    <span className="count">{by(stage).length}</span>
+                    <span className="count">{countOf(stage)}</span>
                   </div>
                   <Cards
+                    stage={stage}
+                    total={countOf(stage)}
                     list={by(stage)}
                     members={members}
                     busy={pending}
@@ -349,6 +362,8 @@ function Column({
 }
 
 function Cards({
+  stage,
+  total,
   list,
   members,
   busy,
@@ -357,6 +372,9 @@ function Cards({
   onToggle,
   onMove,
 }: {
+  stage: string;
+  /** Aşamadaki gerçek adet; list'ten büyükse sütun sonuna not eklenir */
+  total: number;
   list: Customer[];
   members: MemberLite[];
   busy: Record<string, true>;
@@ -419,6 +437,12 @@ function Cards({
         >
           Daha fazla göster ({rest} kaldı)
         </button>
+      ) : null}
+      {rest === 0 && !term && total > list.length ? (
+        <p className="mu-col-note">
+          Son {stageLimit(stage)} kayıt gösteriliyor.{" "}
+          <Link href={`/musteriler?asama=${stage}`}>Tamamı Müşteriler listesinde.</Link>
+        </p>
       ) : null}
       </div>
     </>

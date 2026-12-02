@@ -639,6 +639,20 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.mu-col-note {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-3);
+  text-align: center;
+  flex: 0 0 auto;
+}
+.mu-col-note a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+}
 .mu-empty-col {
   font-size: 13px;
   color: var(--ink-3);
