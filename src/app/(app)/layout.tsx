@@ -73,23 +73,23 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <header className="top">
         <div className="top-in">
           <MobileMenu visible={visible} badges={badges} signOutAction={signOutAction} />
-          <Link prefetch={false} href="/bugun" className="logo" style={{ textDecoration: "none" }}>
+          {/* Ürün kimliği solda (kenar menüdeki gibi); mağaza simgesi sağda */}
+          <Link prefetch={false} href="/bugun" className="logo" style={{ textDecoration: "none" }} aria-label="Ringo, Bugün sayfası">
             <span className="logo-mark" aria-hidden="true">
-              {logoUrl ? (
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ringo-logo.png" alt="" />
+            </span>
+            <span className="logo-name">Ringo</span>
+          </Link>
+          <MainNav visible={visible} badges={badges} />
+          <div className="tools">
+            <span className="store-tag" title={brandName} aria-label={brandName} role="img">
+              {logoUrl !== DEFAULT_LOGO ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={logoUrl} alt="" />
               ) : (
                 mark
               )}
-            </span>
-            <span className="logo-name">{brandName}</span>
-          </Link>
-          <MainNav visible={visible} badges={badges} />
-          <div className="tools">
-            <span className="ringo-tag" title="Ringo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/ringo-64.png" alt="" aria-hidden="true" width={22} height={22} />
-              <span>Ringo</span>
             </span>
             <UserMenu name={member.full_name} roleLabel={isManager ? "Yönetici" : "Çalışan"} signOutAction={signOutAction} />
           </div>

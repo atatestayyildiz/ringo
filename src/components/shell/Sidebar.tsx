@@ -8,6 +8,7 @@ import "@/components/mesajlar/nav-badge.css";
 import { MadeBy } from "./MadeBy";
 import { NAV_ITEMS, NavBadge, useNavRefresh, type NavKey } from "./MainNav";
 import { UserMenu } from "./UserMenu";
+import { DEFAULT_LOGO } from "@/lib/brand-logo";
 import s from "./Sidebar.module.css";
 
 const GROUPS: { title: string; keys: NavKey[] }[] = [
@@ -79,17 +80,27 @@ export function Sidebar({
 
   return (
     <aside className={s.side} aria-label="Kenar menü">
-      <Link prefetch={false} href="/bugun" className={s.brand} title={brandName}>
+      {/* Ürün kimliği üstte: Ringo. Mağaza (kiracı) markası hemen altında kendi kartında. */}
+      <Link prefetch={false} href="/bugun" className={s.brand} title="Ringo" aria-label="Ringo, Bugün sayfası">
         <span className={s.mark} aria-hidden="true">
-          {logoUrl ? (
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/ringo-logo.png" alt="" />
+        </span>
+        <span className={`${s.brandName} sb-text`}>Ringo</span>
+      </Link>
+
+      <div className={s.store} title={brandName}>
+        <span className={s.storeMark} aria-hidden="true">
+          {/* Mağaza logosu yoksa varsayılan Ringo logosu gelir; üstteki Ringo ile çakışmasın diye baş harf */}
+          {logoUrl && logoUrl !== DEFAULT_LOGO ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logoUrl} alt="" />
           ) : (
             mark
           )}
         </span>
-        <span className={`${s.brandName} sb-text`}>{brandName}</span>
-      </Link>
+        <span className={`${s.storeName} sb-text`}>{brandName}</span>
+      </div>
 
       <nav className={s.nav} aria-label="Ana menü">
         {GROUPS.map((g) => {

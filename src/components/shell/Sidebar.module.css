@@ -24,8 +24,9 @@
     padding: 0 6px;
     min-height: 40px;
     color: var(--ink);
-    font-weight: 700;
-    font-size: 16px;
+    font-weight: 800;
+    font-size: 21px;
+    letter-spacing: -0.02em;
     line-height: 1.2;
     text-decoration: none;
     flex: none;
@@ -55,6 +56,49 @@
   .brandName {
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+  /* mağaza kartı: Ringo başlığının altında, daha küçük */
+  .store {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: -4px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 650;
+    line-height: 1.2;
+    flex: none;
+  }
+  .storeMark {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .storeMark:has(img) {
+    background: transparent;
+  }
+  .storeMark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .storeName {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .nav {
     flex: 1 1 auto;
@@ -173,9 +217,13 @@
   :global(html[data-side="c"]) .side :global(.sb-text) {
     display: none;
   }
-  :global(html[data-side="c"]) .brand {
+  :global(html[data-side="c"]) .brand,
+  :global(html[data-side="c"]) .store {
     justify-content: center;
     padding: 0;
+  }
+  :global(html[data-side="c"]) .store {
+    background: transparent;
   }
   :global(html[data-side="c"]) .link,
   :global(html[data-side="c"]) .collapse {
