@@ -2,6 +2,7 @@
 
 import { WhatsAppGlyph } from "@/components/icons/WhatsAppGlyph";
 import { OperatorLogo } from "@/components/ui/OperatorLogo";
+import { CustomerStokBlock } from "@/components/stok/musteri/CustomerStokBlock";
 import { appointmentBadge } from "@/lib/appointment";
 import { ChangeAppointmentDialog } from "./AppointmentDialog";
 import { useEffect, useState } from "react";
@@ -221,6 +222,13 @@ function Body({
           </div>
         ) : null}
       </section>
+
+      {/* Stok yalnız yönetici (spec-stok karar 1); veri action'da da yönetici kontrolüyle gelir */}
+      {viewer.isManager ? (
+        <section className="mu-sec">
+          <CustomerStokBlock customerId={c.id} />
+        </section>
+      ) : null}
 
       <section className="mu-sec">
         <h3>Huni aşaması</h3>
