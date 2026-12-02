@@ -9,6 +9,10 @@
 # Caddy sertifikayı kendisi alıp yeniler.
 ringo.bireyiletisim.com {
 	tls /acme/ringo.bireyiletisim.com_ecc/fullchain.cer /acme/ringo.bireyiletisim.com_ecc/ringo.bireyiletisim.com.key
+	handle /.well-known/acme-challenge/* {
+		root * /acme-web
+		file_server
+	}
 	import ringo_ortak
 }
 
