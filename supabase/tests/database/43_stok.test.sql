@@ -591,8 +591,8 @@ select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000
 set local role authenticated;
 select is(public.delete_all_customers(1), 1, 'tümünü sil stoğa bağlı müşteride başarılı');
 reset role;
-select is((select count(*)::int from public.stock_purchases where customer_id is not null)
-          + (select count(*)::int from public.stock_sales where customer_id is not null), 0, 'tüm müşteri bağları boşaldı');
+select is((select count(*)::int from public.stock_purchases where customer_id is not null and tenant_id = '10000000-0000-4000-8000-0000000000d1')
+          + (select count(*)::int from public.stock_sales where customer_id is not null and tenant_id = '10000000-0000-4000-8000-0000000000d1'), 0, 'tüm müşteri bağları boşaldı');
 select is((select customer_name from public.stock_purchases where id = current_setting('t.p7')::uuid) || '|'
           || (select customer_name from public.stock_sales where id = current_setting('t.s6')::uuid),
           'Kurgu Alıcı Üç|Kurgu Alıcı Üç', 'tümünü silde alış ve satış kopyası kalır');
