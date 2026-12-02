@@ -1,6 +1,6 @@
 ﻿# Stok ve satış
 
-Durum: taslak (2026-12-02), kullanıcı onayı bekliyor. Onaydan önce kod yazılmaz.
+Durum: kullanıcı onayladı (2026-12-02). Sıradaki: uygulama planı (writing-plans), sonra şerit 1.
 
 ## Amaç
 Mağaza, elinden geçen her cihazın izini Ringo'da tutar: ne geldi, kimden ve hangi yolla geldi, kaça alındı, kime kaça satıldı, ne kâr bıraktı. İsimden, telefondan ya da IMEI'den geriye doğru sorgulanır.
