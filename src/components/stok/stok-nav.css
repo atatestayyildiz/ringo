@@ -31,3 +31,38 @@
   background: var(--ink);
   color: var(--on-ink);
 }
+
+/* "Diğer" yalnız dar ekranda; geniş ekranda tüm sekmeler görünür */
+.sk-nav-more-btn {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+}
+.sk-nav-more-btn[data-active="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+@media (max-width: 760px) {
+  .sk-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    width: 100%;
+    overflow: visible;
+  }
+  .sk-nav-item {
+    padding: 0 4px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .sk-nav a.sk-nav-more-item {
+    display: none;
+  }
+  .sk-nav-more-btn {
+    display: inline-flex;
+  }
+}

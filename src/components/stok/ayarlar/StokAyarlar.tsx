@@ -8,6 +8,7 @@ import {
   saveFieldAction,
 } from "@/app/(app)/stok/ayarlar/actions";
 import { StokHead } from "@/components/stok/StokHead";
+import { MoveMenu } from "./MoveMenu";
 import { Button, Chip, EmptyState, Input, Select, Switch, Textarea, useToast } from "@/components/ui";
 import {
   FIELD_LEVEL_LABEL,
@@ -230,6 +231,13 @@ export function StokAyarlar({
                         ↓
                       </button>
                     </span>
+                    <MoveMenu
+                      name={c.name}
+                      canUp={!pending && i !== 0}
+                      canDown={!pending && i !== categories.length - 1}
+                      onUp={() => moveCategory(i, -1)}
+                      onDown={() => moveCategory(i, 1)}
+                    />
                   </li>
                 ))}
               </ul>
@@ -258,7 +266,7 @@ export function StokAyarlar({
                 <EmptyState title="Ek alan yok">Bu kategori yalnız marka ve model ile çalışıyor.</EmptyState>
               ) : (
                 <div className="stk-scroll">
-                  <table className="stk-table" aria-label={`${selected.name} alanları`}>
+                  <table className="stk-table ay-fields" aria-label={`${selected.name} alanları`}>
                     <thead>
                       <tr>
                         <th>Ad</th>
@@ -296,6 +304,13 @@ export function StokAyarlar({
                                 ↓
                               </button>
                             </span>
+                            <MoveMenu
+                              name={f.label}
+                              canUp={!pending && i !== 0}
+                              canDown={!pending && i !== catFields.length - 1}
+                              onUp={() => moveField(i, -1)}
+                              onDown={() => moveField(i, 1)}
+                            />
                           </td>
                         </tr>
                       ))}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { BottomSheet } from "@/components/shell/BottomSheet";
 import { EmptyState } from "@/components/ui";
 import type { FieldDef } from "@/lib/stok/attrs";
 import { ProductsPanel } from "./ProductsPanel";
@@ -37,6 +38,7 @@ type Props = {
 /** Stok ana çalışma alanı: sol bölme (arama, görünüm, kategori, süzgeç) + ana tablo bölmesi. */
 export function StokWorkspace(p: Props) {
   const [q, setQ] = useState("");
+  const [catSheet, setCatSheet] = useState(false);
   const [brandF, setBrandF] = useState("");
   const [statusF, setStatusF] = useState<"" | "active" | "passive">("");
   const brands = useMemo(
@@ -44,6 +46,7 @@ export function StokWorkspace(p: Props) {
     [p.products],
   );
   const isStok = p.tab === "stok";
+  const curCat = p.catLinks.find((c) => c.id === p.kat);
 
   return (
     <div className="stk-ws-side sl-ws">
@@ -72,6 +75,44 @@ export function StokWorkspace(p: Props) {
             Stok kartları
           </Link>
         </div>
+
+        {/* mobil: çok sayıda kategori hapı yerine tek süzgeç düğmesi + alt sayfa */}
+        <button
+          type="button"
+          className="sl-catbtn"
+          aria-haspopup="dialog"
+          aria-expanded={catSheet}
+          onClick={() => setCatSheet(true)}
+        >
+          <span>Kategori</span>
+          <b>{curCat ? curCat.name : "Tümü"}</b>
+          {p.kat !== "" ? <i className="sl-catbtn-badge">1</i> : null}
+        </button>
+        <BottomSheet open={catSheet} onClose={() => setCatSheet(false)} title="Kategori">
+          <Link
+            prefetch={false}
+            href={p.allHref}
+            className="bsheet-item"
+            aria-current={p.kat === "" ? "true" : undefined}
+            onClick={() => setCatSheet(false)}
+          >
+            Tümü
+            {p.allCount !== null ? <em>{p.allCount}</em> : null}
+          </Link>
+          {p.catLinks.map((c) => (
+            <Link
+              key={c.id}
+              prefetch={false}
+              href={c.href}
+              className="bsheet-item"
+              aria-current={p.kat === c.id ? "true" : undefined}
+              onClick={() => setCatSheet(false)}
+            >
+              {c.name}
+              {c.count !== null ? <em>{c.count}</em> : null}
+            </Link>
+          ))}
+        </BottomSheet>
 
         <div className="stk-scroll sl-cats-wrap">
           <nav className="sl-cats" aria-label="Kategori süzgeci">

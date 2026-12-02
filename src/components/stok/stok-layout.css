@@ -191,3 +191,375 @@
     font-size: 13px;
   }
 }
+
+/* ---------- mobil (<=760px): tablolar kart listesi, dokunma hedefleri >= 44px, alt sayfa süzgeçleri ----------
+ * Masaüstü ve tablet (761px+) davranışı değişmez. Kart: birincil bilgi büyük, ikincil küçük ve gri; kartın kendisi tıklanır
+ * (stretched link / satır tıklaması), ek eylem ya "⋯" menüsünde ya da tek bir hap düğmedir. */
+.sl-catbtn,
+.ay-more {
+  display: none;
+}
+@media (max-width: 760px) {
+  .stk-shell .stk-table:is(.sl-units, .sl-cards, .ay-fields, .rp-lines, .cr-table) {
+    display: block;
+    font-size: 14px;
+    min-width: 0;
+  }
+  .stk-shell .stk-table:is(.sl-units, .sl-cards, .ay-fields, .rp-lines, .cr-table) thead {
+    display: none;
+  }
+  .stk-shell .stk-table:is(.sl-units, .sl-cards, .ay-fields, .rp-lines, .cr-table) tbody {
+    display: grid;
+    gap: 10px;
+  }
+  .stk-shell .stk-table:is(.sl-units, .sl-cards, .ay-fields, .rp-lines, .cr-table) tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 14px 16px;
+    background: var(--surface-2);
+    border-radius: 18px;
+    min-height: 64px;
+  }
+  .stk-shell .stk-table:is(.sl-units, .sl-cards, .ay-fields, .rp-lines, .cr-table) td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    text-align: left;
+    background: none !important;
+  }
+  /* stretched link: kartın tamamı bağlantı */
+  .stk-shell .sl-units td:first-child a::after,
+  .stk-shell .cr-name::after,
+  .stk-shell .rp-dev a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+  }
+  .stk-shell .sl-units td:first-child a,
+  .stk-shell .rp-dev a,
+  .stk-shell .cr-name {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* Stoktakiler: ad + maliyet / IMEI + "Sat" */
+  .stk-shell .sl-units td:nth-child(1) {
+    grid-area: 1 / 1;
+    font-size: 16px;
+    font-weight: 650;
+  }
+  .stk-shell .sl-units td:nth-child(2) {
+    grid-area: 2 / 1;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .stk-shell .sl-units td:nth-child(6) {
+    grid-area: 1 / 2;
+    text-align: right;
+    font-size: 16px;
+    font-weight: 650;
+  }
+  .stk-shell .sl-units td:nth-child(7) {
+    grid-area: 2 / 2;
+    text-align: right;
+    position: relative;
+    z-index: 1;
+  }
+  .stk-shell .sl-units td:nth-child(3),
+  .stk-shell .sl-units td:nth-child(4),
+  .stk-shell .sl-units td:nth-child(5),
+  .stk-shell .sl-cards td:nth-child(3) {
+    display: none;
+  }
+  .stk-shell .sl-units td:nth-child(7):empty {
+    display: none;
+  }
+  .stk-shell .sl-sell {
+    background: var(--ink);
+    color: var(--on-ink);
+    padding: 0 22px;
+    margin-top: 6px;
+  }
+
+  /* Stok kartları: marka + model / durum + Sil (düzenleme için karta dokun) */
+  .stk-shell .sl-cards td:nth-child(1) {
+    grid-area: 1 / 1;
+    font-size: 16px;
+  }
+  .stk-shell .sl-cards td:nth-child(2) {
+    grid-area: 2 / 1;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .stk-shell .sl-cards td:nth-child(4) {
+    grid-area: 1 / 2;
+    text-align: right;
+  }
+  .stk-shell .sl-cards td:nth-child(5) {
+    grid-area: 2 / 2;
+    text-align: right;
+  }
+  .stk-shell .sl-cards td:nth-child(5) .btn:not(.sk-del) {
+    display: none;
+  }
+  .stk-shell .sl-cards td:nth-child(5) .sk-del {
+    background: none;
+    box-shadow: none;
+    padding: 0 6px;
+  }
+
+  /* Ayarlar ek alanlar: ad + "⋯" / tür, seviye, zorunlu, durum rozetleri */
+  .stk-shell .ay-fields tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stk-shell .ay-fields td:nth-child(1) {
+    order: 1;
+    flex: 1 1 calc(100% - 56px);
+    font-size: 16px;
+  }
+  .stk-shell .ay-fields td:nth-child(6) {
+    order: 2;
+    flex: none;
+  }
+  .stk-shell .ay-fields td:nth-child(n + 2):nth-child(-n + 5) {
+    order: 3;
+    flex: none;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    background: var(--surface) !important;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .stk-shell .ay-fields td:nth-child(4)::before {
+    content: "Zorunlu: ";
+  }
+  .stk-shell .ay-fields .ay-link {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .stk-shell .ay-move {
+    display: none;
+  }
+  .ay-more {
+    display: block;
+    position: relative;
+    flex: none;
+  }
+  .ay-more > summary {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .ay-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ay-more-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 5;
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lift);
+  }
+  .ay-more-list button {
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ay-more-list button:disabled {
+    opacity: 0.4;
+  }
+
+  /* Rapor satış satırları: cihaz + satış / tarih + kâr */
+  .stk-shell .rp-lines td:nth-child(2) {
+    grid-area: 1 / 1;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .stk-shell .rp-lines td:nth-child(1) {
+    grid-area: 2 / 1;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .stk-shell .rp-lines td:nth-child(4) {
+    grid-area: 1 / 2;
+    text-align: right;
+    font-size: 16px;
+    font-weight: 650;
+  }
+  .stk-shell .rp-lines td:nth-child(5) {
+    grid-area: 2 / 2;
+    text-align: right;
+    font-size: 13px;
+  }
+  .stk-shell .rp-lines td:nth-child(5)::before {
+    content: "Kâr ";
+    color: var(--ink-2);
+  }
+  .stk-shell .rp-lines td:nth-child(3) {
+    display: none;
+  }
+
+  /* Cariler: ad + durum / tür + telefon / not */
+  .stk-shell .cr-table td:nth-child(1) {
+    grid-area: 1 / 1;
+    font-size: 16px;
+    font-weight: 650;
+  }
+  .stk-shell .cr-table td:nth-child(5) {
+    grid-area: 1 / 2;
+    text-align: right;
+  }
+  .stk-shell .cr-table td:nth-child(2) {
+    grid-area: 2 / 1;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .stk-shell .cr-table td:nth-child(3) {
+    grid-area: 2 / 2;
+    font-size: 13px;
+    color: var(--ink-2);
+    text-align: right;
+  }
+  .stk-shell .cr-table td:nth-child(4) {
+    grid-area: 3 / 1 / 4 / -1;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .stk-shell .cr-table .cr-note:empty {
+    display: none;
+  }
+  .stk-shell .cr-name {
+    display: block;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  /* kategori süzgeci: hapların yerine tek düğme + alt sayfa */
+  .sl-catbtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .sl-catbtn span {
+    color: var(--ink-2);
+  }
+  .sl-catbtn b {
+    margin-left: auto;
+    font-weight: 650;
+  }
+  .sl-catbtn-badge {
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 12px;
+    font-style: normal;
+  }
+  .stk-shell .sl-cats-wrap {
+    display: none;
+  }
+
+  /* dokunma hedefleri */
+  .stk-shell .rp-pill,
+  .stk-shell .ik-fpill,
+  .stk-shell .ik-pills .sk-pill,
+  .stk-shell .sl-seg a,
+  .stk-shell .sl-sell,
+  .stk-shell .ss-chips button,
+  .stk-shell .cr-seg button,
+  .stk-shell .al-op,
+  .stk-shell .btn-sm {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stk-shell .al-seg button,
+  .stk-shell .ik-open {
+    min-height: 44px;
+  }
+  .stk-shell .ik-open small {
+    font-size: 12px;
+  }
+  .stk-shell .ik-fpill,
+  .stk-shell .ik-pills .sk-pill {
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  .stk-shell .al-chip {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .stk-shell .ss-x {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .stk-shell .ch-ev a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Alış: yüzen özet çubuğu, tam genişlik tek birincil düğme */
+  .stk-shell .al-form {
+    padding-bottom: 150px;
+  }
+  .stk-shell .al-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 24px;
+  }
+  .stk-shell .al-bar-total {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-right: 0;
+  }
+  .stk-shell .al-bar .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+}

@@ -23,7 +23,7 @@ export function StockList({ items, q }: { items: StockItem[]; q: string }) {
   if (shown.length === 0) return <div className="stk-empty">Aramaya uyan kayıt yok. Enter ile tüm kayıtlarda ara.</div>;
 
   return (
-    <table className="stk-table sl-table" aria-label="Stoktaki ürünler">
+    <table className="stk-table sl-table sl-units" aria-label="Stoktaki ürünler">
       <thead>
         <tr>
           <th>Ürün</th>

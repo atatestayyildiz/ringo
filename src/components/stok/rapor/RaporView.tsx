@@ -167,7 +167,7 @@ export function RaporView({ report }: { report: Report; period: Period }) {
             </div>
           ) : (
             <div className="stk-scroll rp-table-wrap">
-              <table className="stk-table" data-testid="rapor-satirlar">
+              <table className="stk-table rp-lines" data-testid="rapor-satirlar">
                 <thead>
                   <tr>
                     <th scope="col">Tarih</th>

@@ -156,7 +156,7 @@ export function ProductsPanel({
       ) : (
         <>
           <div className="stk-scroll">
-            <table className="stk-table sl-table" aria-label="Stok kartları">
+            <table className="stk-table sl-table sl-cards" aria-label="Stok kartları">
               <thead>
                 <tr>
                   <th>Marka</th>
