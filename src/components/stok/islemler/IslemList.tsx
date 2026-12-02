@@ -224,7 +224,7 @@ export function IslemList({
                       </span>
                       <span className="sk-cell">
                         <small>Kalem</small>
-                        {itemsLabel(it.line_count)}
+                        {itemsLabel(it.line_count, it.items_summary)}
                       </span>
                       <span className="sk-cell ik-amount">
                         <small>Tutar</small>

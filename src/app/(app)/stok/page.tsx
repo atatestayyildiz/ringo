@@ -5,7 +5,7 @@ import type { CategoryRow, ProductRow, StockItem, Summary } from "@/components/s
 import "@/components/stok/liste/liste.css";
 import { ButtonLink, Card, EmptyState } from "@/components/ui";
 import { loadErrorText } from "@/lib/errors";
-import { sourceLabel, formatTL, formatTLSigned } from "@/lib/stok/format";
+import { formatTL, formatTLSigned } from "@/lib/stok/format";
 import { requireStokManager } from "@/lib/stok/guard";
 import type { FieldDef } from "@/lib/stok/attrs";
 import { createClient } from "@/lib/supabase/server";
@@ -146,27 +146,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const total = Number(listData?.total ?? 0);
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-  // Kaynak: cihazın son alışı (hat ya da tedarikçi adı)
-  const sources: Record<string, string> = {};
-  const unitIds = items.filter((i) => i.kind === "unit" && i.unit_id).map((i) => i.unit_id as string);
-  if (unitIds.length) {
-    const { data: units } = await supabase.from("stock_units").select("id, last_purchase_id").in("id", unitIds);
-    const purchaseIds = [...new Set((units ?? []).map((u) => u.last_purchase_id).filter((x): x is string => !!x))];
-    const { data: purchases } = purchaseIds.length
-      ? await supabase.from("stock_purchases").select("id, source, party_id").in("id", purchaseIds)
-      : { data: [] };
-    const partyIds = [...new Set((purchases ?? []).map((p) => p.party_id).filter((x): x is string => !!x))];
-    const { data: parties } = partyIds.length
-      ? await supabase.from("stock_parties").select("id, name").in("id", partyIds)
-      : { data: [] };
-    const partyName = new Map((parties ?? []).map((p) => [p.id, p.name]));
-    const purchaseMap = new Map((purchases ?? []).map((p) => [p.id, p]));
-    for (const u of units ?? []) {
-      const p = u.last_purchase_id ? purchaseMap.get(u.last_purchase_id) : undefined;
-      if (p) sources[u.id] = sourceLabel(p.source, p.party_id ? partyName.get(p.party_id) : null);
-    }
-  }
-
   const loadFailed = tab === "stok" ? !listData : !productsRes || !!productsRes.error;
 
   return (
@@ -248,7 +227,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             </EmptyState>
           ) : (
             <>
-              <StockList items={items} sources={sources} />
+              <StockList items={items} />
               {pageCount > 1 ? (
                 <nav className="sk-pager" aria-label="Sayfalar">
                   <span>

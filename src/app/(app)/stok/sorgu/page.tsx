@@ -211,7 +211,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           <ul className="sk-list" aria-label="Cariler">
             {r.parties.map((p) => (
               <li key={p.party_id}>
-                <Link prefetch={false} href={`/stok/cariler?q=${encodeURIComponent(p.name)}`} className="sq-row">
+                <Link prefetch={false} href={`/stok/cariler?acik=${p.party_id}`} className="sq-row">
                   <span className="sk-main">
                     <b>{p.name}</b>
                   </span>

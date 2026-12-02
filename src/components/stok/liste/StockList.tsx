@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { formatDay, formatTL } from "@/lib/stok/format";
+import { formatDay, formatTL, sourceLabel } from "@/lib/stok/format";
 import type { StockItem } from "./types";
 import "./liste.css";
 
 /** Stoktakiler: IMEI/seri takipli cihaz satırları ve adetli ürünler. Cihaz satırı cihaz geçmişine bağlanır. */
-export function StockList({ items, sources }: { items: StockItem[]; sources: Record<string, string> }) {
+export function StockList({ items }: { items: StockItem[] }) {
   return (
     <>
       <div className="sk-colhead" aria-hidden="true">
@@ -44,7 +44,7 @@ export function StockList({ items, sources }: { items: StockItem[]; sources: Rec
                 </span>
                 <span className="sk-cell">
                   <small>Kaynak</small>
-                  {(it.unit_id && sources[it.unit_id]) || "-"}
+                  {sourceLabel(it.source, it.source_name) || "-"}
                 </span>
               </>
             ) : (

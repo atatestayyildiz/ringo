@@ -41,12 +41,5 @@ export async function GET(req: NextRequest) {
     l.buyer ?? "",
   ]);
 
-  const { error: logError } = await supabase.rpc("log_export", {
-    p_kind: "stok-rapor",
-    p_rows: lines.length,
-    p_filters: { bas: period.from, bit: period.to },
-  });
-  if (logError) return NextResponse.json({ error: toUserMessage(logError) }, { status: 500 });
-
   return csvResponse(toCsv([header, ...body]), `stok-rapor-${period.from}-${period.to}.csv`);
 }

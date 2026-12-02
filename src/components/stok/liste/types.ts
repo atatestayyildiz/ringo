@@ -27,6 +27,8 @@ export type StockItem = {
   qty: number;
   avg_cost: number | null;
   purchased_on: string | null;
+  source: "line" | "supplier" | null;
+  source_name: string | null;
 };
 
 export type Summary = {

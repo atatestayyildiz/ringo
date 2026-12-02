@@ -13,6 +13,7 @@ export type TxItem = {
   payment_method: string;
   status: "active" | "cancelled";
   line_count: number;
+  items_summary?: string | null;
 };
 
 export type PartyRef = { id: string; kind: string; name: string; phone: string | null } | null;
@@ -97,8 +98,8 @@ export function subtypeLabel(kind: TxKind, subtype: string | null | undefined): 
   return "";
 }
 
-export function itemsLabel(n: number): string {
-  return `${n} kalem`;
+export function itemsLabel(n: number, summary?: string | null): string {
+  return summary?.trim() || `${n} kalem`;
 }
 
 /** "alis:<uuid>" / "satis:<uuid>" biçimindeki açma parametresi. */

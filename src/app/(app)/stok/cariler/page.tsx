@@ -17,11 +17,13 @@ function cleanTerm(s: string): string {
 }
 
 const LIMIT = 200;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function Page({ searchParams }: { searchParams: Promise<SP> }) {
   await requireStokManager();
   const sp = await searchParams;
   const q = cleanTerm(one(sp.q));
+  const acik = UUID.test(one(sp.acik)) ? one(sp.acik) : "";
   const supabase = await createClient();
 
   let query = supabase
@@ -54,6 +56,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 
   const rows = (data ?? []) as PartyRow[];
   const more = rows.length > LIMIT;
+  const shown = more ? rows.slice(0, LIMIT) : rows;
+  // Açılacak cari aramada ya da ilk 200'de yoksa ayrıca okunur ve listenin başına eklenir
+  if (acik && !shown.some((p) => p.id === acik)) {
+    const { data: one1 } = await supabase
+      .from("stock_parties")
+      .select("id, kind, name, phone, note, is_active")
+      .eq("id", acik)
+      .maybeSingle();
+    if (one1) shown.unshift(one1 as PartyRow);
+  }
 
   return (
     <>
@@ -66,7 +78,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           </Link>
         </p>
       </div>
-      <CariListe parties={more ? rows.slice(0, LIMIT) : rows} q={q} more={more} />
+      <CariListe parties={shown} q={q} more={more} openId={acik || undefined} />
     </>
   );
 }

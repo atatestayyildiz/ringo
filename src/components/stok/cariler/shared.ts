@@ -9,7 +9,15 @@ export type PartyRow = {
   is_active: boolean;
 };
 
-type Tx = { total: number; payment_method: string; status: string; line_count: number };
+export type HistoryItem = { brand: string; model: string; serial: string | null; qty: number | null; amount: number };
+type Tx = {
+  total: number;
+  payment_method: string;
+  status: string;
+  line_count: number;
+  items_summary: string | null;
+  items: HistoryItem[];
+};
 export type PartyHistory = {
   purchases: (Tx & { purchase_id: string; purchased_on: string })[];
   sales: (Tx & { sale_id: string; sold_on: string })[];

@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { partyHistoryAction, savePartyAction } from "@/app/(app)/stok/cariler/actions";
 import a from "@/components/ayarlar/ayarlar.module.css";
 import s from "@/components/profil/profil.module.css";
 import { Button, Card, Chip, EmptyState, Input, Modal, Select, Sheet, Switch, Textarea, useToast } from "@/components/ui";
-import { formatDay, formatTl, KIND_LABEL, PAYMENT_LABEL, type PartyHistory, type PartyRow } from "./shared";
+import { formatDay, formatTl, KIND_LABEL, PAYMENT_LABEL, type HistoryItem, type PartyHistory, type PartyRow } from "./shared";
 
 const FAILED = "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.";
 
@@ -18,8 +18,18 @@ function HistoryList({
 }: {
   title: string;
   empty: string;
-  items: { key: string; day: string; total: number; payment: string; count: number; status: string }[];
+  items: {
+    key: string;
+    day: string;
+    total: number;
+    payment: string;
+    count: number;
+    status: string;
+    summary: string | null;
+    lines: HistoryItem[];
+  }[];
 }) {
+  const [openId, setOpenId] = useState<string | null>(null);
   return (
     <section style={{ marginTop: 18 }}>
       <h3 style={{ fontSize: 15, fontWeight: 650, marginBottom: 8 }}>{title}</h3>
@@ -36,11 +46,36 @@ function HistoryList({
                     {it.status === "cancelled" ? <Chip className={a.off}>İptal</Chip> : null}
                   </b>
                   <small>
-                    {it.count} kalem, {PAYMENT_LABEL[it.payment] ?? it.payment}
+                    {it.summary || `${it.count} kalem`}, {PAYMENT_LABEL[it.payment] ?? it.payment}
                   </small>
                 </div>
                 <b style={{ textDecoration: it.status === "cancelled" ? "line-through" : undefined }}>{formatTl(it.total)}</b>
               </div>
+              {it.lines.length > 0 ? (
+                <div style={{ marginTop: 6 }}>
+                  <Button
+                    size="sm"
+                    variant="soft"
+                    aria-expanded={openId === it.key}
+                    onClick={() => setOpenId(openId === it.key ? null : it.key)}
+                  >
+                    {openId === it.key ? "Kalemleri gizle" : "Kalemleri göster"}
+                  </Button>
+                  {openId === it.key ? (
+                    <ul aria-label="Kalemler" style={{ listStyle: "none", padding: 0, margin: "8px 0 0" }}>
+                      {it.lines.map((l, i) => (
+                        <li key={i} className={s.sub} style={{ display: "flex", justifyContent: "space-between", gap: 12, margin: "4px 0" }}>
+                          <span>
+                            {l.brand} {l.model}
+                            {l.serial ? `, ${l.serial}` : l.qty ? `, ${l.qty} adet` : ""}
+                          </span>
+                          <span>{formatTl(l.amount)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -50,7 +85,7 @@ function HistoryList({
 }
 
 /** /stok/cariler: liste, arama, ekle/düzenle ve cari ayrıntısı (aldıkları ve sattıkları). */
-export function CariListe({ parties, q, more }: { parties: PartyRow[]; q: string; more: boolean }) {
+export function CariListe({ parties, q, more, openId }: { parties: PartyRow[]; q: string; more: boolean; openId?: string }) {
   const toast = useToast();
   const [pending, start] = useTransition();
   const [form, setForm] = useState<Form | null>(null);
@@ -58,6 +93,7 @@ export function CariListe({ parties, q, more }: { parties: PartyRow[]; q: string
   const [detail, setDetail] = useState<PartyRow | null>(null);
   const [history, setHistory] = useState<PartyHistory | null>(null);
   const [historyError, setHistoryError] = useState<string | undefined>();
+  const autoOpened = useRef(false);
 
   const openForm = (p: PartyRow | null) => {
     setFormError(undefined);
@@ -83,6 +119,15 @@ export function CariListe({ parties, q, more }: { parties: PartyRow[]; q: string
       else setHistoryError(res.error);
     });
   };
+
+  // ?acik=<id>: ilgili carinin ayrıntısı sayfa açılınca bir kez açılır
+  useEffect(() => {
+    if (autoOpened.current || !openId) return;
+    const p = parties.find((x) => x.id === openId);
+    if (!p) return;
+    autoOpened.current = true;
+    queueMicrotask(() => openDetail(p));
+  }, [openId, parties]);
 
   const save = () => {
     if (!form) return;
@@ -192,6 +237,8 @@ export function CariListe({ parties, q, more }: { parties: PartyRow[]; q: string
                     payment: x.payment_method,
                     count: x.line_count,
                     status: x.status,
+                    summary: x.items_summary,
+                    lines: x.items ?? [],
                   }))}
                 />
                 <HistoryList
@@ -204,6 +251,8 @@ export function CariListe({ parties, q, more }: { parties: PartyRow[]; q: string
                     payment: x.payment_method,
                     count: x.line_count,
                     status: x.status,
+                    summary: x.items_summary,
+                    lines: x.items ?? [],
                   }))}
                 />
               </>
