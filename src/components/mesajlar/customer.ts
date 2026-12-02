@@ -63,6 +63,10 @@ export function mapAddCustomerError(
     const id = e.details && UUID.test(e.details.trim()) ? e.details.trim() : undefined;
     return { message: "Bu telefon zaten kayıtlı.", existingCustomerId: id };
   }
+  if (e?.code === "23505" && e.hint === "messenger_customer_hidden") {
+    // Müşteri bu kullanıcıya görünmez: kimlik verilmez, bağlama önerilmez.
+    return { message: "Bu telefon başka bir çalışanın müşterisi. Yöneticinize danışın." };
+  }
   return { message: toUserMessage(e) };
 }
 

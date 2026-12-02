@@ -2,7 +2,7 @@
 -- idempotent ingest, echo, okunmamış, gönderim akışı, müşteri ekle + randevu, bağla, hazır cevap yetkisi.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(88);
+select plan(92);
 
 insert into auth.users (instance_id, id, aud, role, email) values
   ('00000000-0000-0000-0000-000000000000', '20000000-0000-4000-8000-0000000000a1', 'authenticated', 'authenticated', 'ms-mgr@test.test'),
@@ -214,6 +214,13 @@ select is((select count(*)::int from public.messenger_messages where body = 'İk
 select set_config('t.msg3', (public.messenger_prepare_send(current_setting('t.th1')::uuid, 'Üçüncü')->>'message_id'), true);
 select is((public.messenger_complete_send(current_setting('t.msg3')::uuid, null, false, 'Graph hata')).status, 'failed', 'başarısız gönderim failed');
 select is(public.messenger_retry_send(current_setting('t.msg3')::uuid)->>'text', 'Üçüncü', 'yeniden dene pending yapar ve metni döner');
+select throws_ok($$select public.messenger_retry_send(current_setting('t.msg3')::uuid)$$,
+          '22023', 'Yalnız gönderilemeyen ya da takılı kalan mesaj yeniden denenebilir.', 'yeni pending yeniden denenemez');
+reset role;
+update public.messenger_messages set pending_since = now() - interval '3 minutes' where id = current_setting('t.msg3')::uuid;
+select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000000a2","role":"authenticated"}', true);
+set local role authenticated;
+select is(public.messenger_retry_send(current_setting('t.msg3')::uuid)->>'text', 'Üçüncü', '2 dakikadan eski pending yeniden denenebilir');
 -- okundu
 select is((select unread_count from public.messenger_threads where id = current_setting('t.th1')::uuid), 3, 'okunmadan önce sayaç');
 select lives_ok($$select public.messenger_mark_read(current_setting('t.th1')::uuid)$$, 'okundu işaretlenir');
@@ -252,8 +259,29 @@ select is((public.messenger_add_customer(current_setting('t.th2')::uuid, 'Kurgu 
           null, 'günü belli değil: gün boş kalır');
 select throws_ok($$select public.messenger_add_customer(current_setting('t.th3')::uuid, 'Kurgu Üç', '05329990004', public.tr_today() - 1, null)$$,
           '22023', 'Randevu günü bugünden önce olamaz.', 'geçmiş gün reddedilir');
-select throws_ok($$select public.messenger_add_customer(current_setting('t.th3')::uuid, 'Kurgu Üç', '0532 999 00 01', null, null)$$,
-          '23505', 'Bu telefon numarası kayıtlı bir müşteriye ait. Mevcut müşteriye bağlayın.', 'telefon çakışması anlaşılır hata verir');
+-- Telefon çakışması: görünmeyen müşteri için id verilmez (ajan, view_all_customers yok, müşteri atanmamış)
+create function pg_temp.add_err(p_thread uuid) returns text language plpgsql as $f$
+begin
+  perform public.messenger_add_customer(p_thread, 'Kurgu Üç', '0532 999 00 01', null, null);
+  return 'hata yok';
+exception when others then
+  declare v_hint text; v_detail text;
+  begin
+    get stacked diagnostics v_hint = pg_exception_hint, v_detail = pg_exception_detail;
+    return sqlstate || '|' || coalesce(v_hint, '') || '|' || coalesce(v_detail, '');
+  end;
+end $f$;
+select is(pg_temp.add_err(current_setting('t.th3')::uuid), '23505|messenger_customer_hidden|',
+          'görünmeyen müşterinin telefonunda kimlik verilmez');
+select throws_ok($$select public.messenger_link_customer(current_setting('t.th3')::uuid, '40000000-0000-4000-8000-0000000000a1')$$,
+          '42501', 'Müşteri bulunamadı.', 'görünmeyen müşteriye bağlanamaz');
+reset role;
+update public.members set permissions = permissions || '{"view_all_customers": true}'::jsonb
+where id = '30000000-0000-4000-8000-0000000000a2';
+select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000000a2","role":"authenticated"}', true);
+set local role authenticated;
+select is(pg_temp.add_err(current_setting('t.th3')::uuid), '23505|messenger_customer_exists|40000000-0000-4000-8000-0000000000a1',
+          'görünen müşterinin telefonunda kimlik verilir');
 select throws_ok($$select public.messenger_add_customer(current_setting('t.th3')::uuid, 'Kurgu Üç', '123', null, null)$$,
           '22023', 'Telefon numarası geçersiz.', 'geçersiz telefon reddedilir');
 select throws_ok($$select public.messenger_add_customer(current_setting('t.th1')::uuid, 'Kurgu Tekrar', '05329990005', null, null)$$,
@@ -262,6 +290,7 @@ select is((public.messenger_link_customer(current_setting('t.th3')::uuid, '40000
           '40000000-0000-4000-8000-0000000000a1'::uuid, 'mevcut müşteriye bağlanır');
 select is((public.messenger_unlink_customer(current_setting('t.th3')::uuid)).customer_id, null, 'bağlantı kaldırılır');
 reset role;
+update public.members set permissions = permissions - 'view_all_customers' where id = '30000000-0000-4000-8000-0000000000a2';
 select is((select count(*)::int from public.customers where phone = '05329990004'), 0, 'reddedilen ekleme müşteri bırakmaz');
 
 -- ---------------------------------------------------------------------------

@@ -71,6 +71,38 @@ describe("parseMessaging", () => {
     expect(events).toEqual([]);
     expect(ignored).toBe(5);
   });
+  it("gerçekçi mid biçimleri kabul edilir (noktalı, iki noktalı, dolarlı, uzun m_)", () => {
+    const mids = [
+      "mid.1457764197618:41d102a3e1ae206a38",
+      "mid.$cAAJdkrCd2ORnva8ErFhjGm0X_Q_c",
+      `m_${"AbC123-_xyz".repeat(20)}`,
+    ];
+    const { events, ignored, invalid } = parseMessaging({ messaging: mids.map((mid) => inbound({ mid })) });
+    expect(events.map((e) => e.mid)).toEqual(mids);
+    expect(ignored).toBe(0);
+    expect(invalid).toEqual([]);
+  });
+  it("echo + metadata + ekli mesaj gerçekçi kimliklerle ayrışır", () => {
+    const { events } = parseMessaging({
+      messaging: [
+        echo({ mid: "mid.$cAAJdkrCd2ORnva8ErFhjGm0X_Q_c", metadata: RINGO, app_id: 263902037430900 }),
+        inbound({
+          mid: "mid.1457764197618:41d102a3e1ae206a38",
+          text: undefined,
+          attachments: [{ type: "image", payload: { url: "https://scontent.xx.fbcdn.net/v/t1.15752-9/a.jpg?_nc_cat=1&oh=abc" } }],
+        }),
+      ],
+    });
+    expect(events[0]).toMatchObject({ direction: "out", ringoMessage: RINGO });
+    expect(events[1]).toMatchObject({ direction: "in", text: null });
+    expect(events[1].attachments).toEqual([{ kind: "image", url: "https://scontent.xx.fbcdn.net/v/t1.15752-9/a.jpg?_nc_cat=1&oh=abc" }]);
+  });
+  it("boş ya da 512 karakterden uzun mid atlanır ve nedeni raporlanır", () => {
+    const { events, ignored, invalid } = parseMessaging({ messaging: [inbound({ mid: "   " }), inbound({ mid: "m".repeat(513) }), inbound({ mid: "m".repeat(512) })] });
+    expect(events).toHaveLength(1);
+    expect(ignored).toBe(2);
+    expect(invalid).toEqual(["mid", "mid"]);
+  });
   it("medya adresi yalnız https ve Meta alan adlarından", () => {
     expect(isAllowedMediaUrl("https://scontent.xx.fbcdn.net/a.jpg")).toBe(true);
     expect(isAllowedMediaUrl("http://scontent.xx.fbcdn.net/a.jpg")).toBe(false);
@@ -257,6 +289,75 @@ describe("webhook: Messenger olayları", () => {
     const r3 = await run(f3, [inbound()]).res;
     expect(r3.status).toBe(500);
     expect(JSON.stringify(await r3.json())).not.toContain("ham");
+  });
+
+  it("Meta'nın gerçek mid'i ile mesaj yok sayılmaz, ingest edilir", async () => {
+    const f = fakeAdmin();
+    const r = await run(f, [inbound({ mid: "mid.$cAAJdkrCd2ORnva8ErFhjGm0X_Q_c" })]).res;
+    expect(r.status).toBe(200);
+    expect(f.calls.find((c) => c.fn === "_messenger_ingest")?.args.p_mid).toBe("mid.$cAAJdkrCd2ORnva8ErFhjGm0X_Q_c");
+  });
+
+  it("uyumsuz mid atlanır ama sunucu loguna yazılır", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const f = fakeAdmin();
+    const r = await run(f, [inbound({ mid: "m".repeat(600) })]).res;
+    expect(r.status).toBe(200);
+    expect(f.calls).toHaveLength(0);
+    expect(spy.mock.calls.flat().join(" ")).toContain("uyumsuz");
+    spy.mockRestore();
+  });
+
+  it("kalıcı DB hatası (22/23) olayı atlar: 200, permanent sayacı; geçici hata (40001) 500", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const [code, status] of [["22023", 200], ["23505", 200], ["40001", 500], ["57014", 500], ["XX000", 500]] as const) {
+      const f = fakeAdmin();
+      const orig = f.admin.rpc.bind(f.admin);
+      f.admin.rpc = async (fn, args) => (fn === "_messenger_ingest" ? { data: null, error: { code, message: "ham" } } : orig(fn, args));
+      const r = await run(f, [inbound()]).res;
+      expect(r.status).toBe(status);
+      if (status === 200) expect(await r.json()).toMatchObject({ ok: true, permanent: 1 });
+    }
+    spy.mockRestore();
+  });
+
+  it("Messenger ham hata fırlatsa da aynı istekteki leadgen işlenir", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const tenantRpc = vi.fn().mockResolvedValue({ data: null, error: null });
+    const admin = {
+      rpc: (fn: string) => {
+        if (fn === "_messenger_ingest") throw new Error("ağ");
+        return tenantRpc(fn);
+      },
+      from: () => ({}),
+    };
+    const r = await processWebhookRequest(
+      post({ object: "page", entry: [{ id: PAGE, messaging: [inbound()], changes: [{ field: "leadgen", value: { leadgen_id: "1", page_id: PAGE } }] }] }),
+      { appSecret: SECRET, verifyToken: "v", graph: {} as Graph, getAdmin: () => admin as never, messenger: { graph: null, sendPush: null } },
+    );
+    expect(tenantRpc).toHaveBeenCalledWith("meta_tenant_for_page");
+    expect(r.status).toBe(500);
+    spy.mockRestore();
+  });
+
+  it("görsel indirme hata verirse mesaj düşmez: ek yalnız tür olarak kaydedilir", async () => {
+    const f = fakeAdmin();
+    const fetchImpl = vi.fn().mockRejectedValue(new Error("ağ"));
+    const att = [{ type: "image", payload: { url: "https://scontent.xx.fbcdn.net/a.jpg" } }];
+    const r = await run(f, [inbound({ attachments: att })], { fetchImpl: fetchImpl as never }).res;
+    expect(r.status).toBe(200);
+    expect(f.calls.find((c) => c.fn === "_messenger_add_attachment")?.args).toMatchObject({ p_kind: "image", p_storage_path: null });
+  });
+
+  it("süre bütçesi dolduysa kalan olay işlenmez ve 500 döner", async () => {
+    const f = fakeAdmin();
+    const { handleMessagingEntry, emptyCounts } = await import("./handle");
+    const counts = emptyCounts();
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    await handleMessagingEntry(f.admin, { graph: null, sendPush: null }, { messaging: [inbound()] }, counts, Date.now() - 1);
+    spy.mockRestore();
+    expect(counts.failed).toBe(1);
+    expect(f.calls).toHaveLength(0);
   });
 
   it("bilinmeyen sayfa: 200, yazma yok", async () => {

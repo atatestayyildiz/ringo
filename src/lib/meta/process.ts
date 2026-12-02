@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
 import { safeEqual } from "@/lib/push/auth";
-import { emptyCounts, handleMessagingEntry, type MessengerDeps } from "@/lib/messenger/handle";
+import { emptyCounts, handleMessagingEntry, MESSAGE_BUDGET_MS, type MessengerDeps } from "@/lib/messenger/handle";
 import { asMessengerDb } from "@/lib/messenger/rpc";
 import { describeError, isPermanentGraphError, type Graph } from "./graph";
 import { DB_ERROR_TEXT, DbError, ingestLead, questionTypes, recordStatus } from "./ingest";
@@ -67,9 +67,16 @@ export async function processWebhookRequest(req: Request, deps: MetaDeps): Promi
   let failed = 0;
 
   const msgCounts = emptyCounts();
+  const messageDeadline = Date.now() + MESSAGE_BUDGET_MS;
   for (const entry of body.entry) {
     if (deps.messenger && Array.isArray(entry?.messaging)) {
-      await handleMessagingEntry(asMessengerDb(admin), deps.messenger, entry, msgCounts);
+      // Messenger hatası leadgen işlemesini durdurmaz; beklenmeyen hata geçici sayılır (500, Meta yeniden dener).
+      try {
+        await handleMessagingEntry(asMessengerDb(admin), deps.messenger, entry, msgCounts, messageDeadline);
+      } catch (e) {
+        msgCounts.failed++;
+        console.error("[messenger] entry işlenemedi:", e instanceof Error ? e.name : "hata");
+      }
     }
     for (const ch of entry?.changes ?? []) {
       if (ch?.field !== "leadgen") continue;

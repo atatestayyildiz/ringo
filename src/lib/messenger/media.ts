@@ -11,12 +11,12 @@ const TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg",
  */
 export async function storeImage(
   db: MessengerDb,
-  p: { tenantId: string; threadId: string; messageId: string; position: number; url: string | null },
+  p: { tenantId: string; threadId: string; messageId: string; position: number; url: string | null; timeoutMs?: number },
   fetchImpl: typeof fetch = fetch,
 ): Promise<string | null> {
   if (!isAllowedMediaUrl(p.url)) return null;
   try {
-    const res = await fetchImpl(p.url, { redirect: "error", signal: AbortSignal.timeout(10_000), cache: "no-store" });
+    const res = await fetchImpl(p.url, { redirect: "error", signal: AbortSignal.timeout(p.timeoutMs ?? 10_000), cache: "no-store" });
     if (!res.ok) return null;
     const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
     const ext = TYPES[type];

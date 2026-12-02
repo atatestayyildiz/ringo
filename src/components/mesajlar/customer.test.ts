@@ -68,6 +68,11 @@ describe("mapAddCustomerError", () => {
     expect(r.existingCustomerId).toBeUndefined();
     expect(r.message).toBe("Bu telefon zaten kayıtlı.");
   });
+  it("müşteri çağırana görünmüyorsa kimlik yok, 'başka çalışanın müşterisi' mesajı", () => {
+    const r = mapAddCustomerError({ code: "23505", message: "ham", hint: "messenger_customer_hidden", details: ID });
+    expect(r).toEqual({ message: "Bu telefon başka bir çalışanın müşterisi. Yöneticinize danışın." });
+    expect(r.existingCustomerId).toBeUndefined();
+  });
   it("iş kuralı hatası olduğu gibi, ham hata genel metne çevrilir", () => {
     expect(mapAddCustomerError({ code: "22023", message: "Geçmiş bir gün seçilemez." }).message).toBe("Geçmiş bir gün seçilemez.");
     const raw = mapAddCustomerError({ code: "XX000", message: "relation foo does not exist" }).message;

@@ -5,6 +5,8 @@ import { processVerifyRequest, processWebhookRequest } from "@/lib/meta/process"
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
+// Lead (Graph) + Messenger (ad sorgusu, görsel indirme; bütçe 8 sn) tek istekte çalışır.
+export const maxDuration = 30;
 
 export function GET(req: Request) {
   return processVerifyRequest(req, { verifyToken: process.env.META_VERIFY_TOKEN });

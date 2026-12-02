@@ -13,9 +13,34 @@ export type MessengerDeps = {
   fetchImpl?: typeof fetch;
 };
 
-export type MessagingCounts = { messageIn: number; messageEcho: number; ignored: number; unknownPage: number; failed: number };
+/** failed: geçici hata (500 ile yeniden denenir). permanent: kalıcı veri hatası (loglanıp atlanır, 200). */
+export type MessagingCounts = {
+  messageIn: number;
+  messageEcho: number;
+  ignored: number;
+  unknownPage: number;
+  failed: number;
+  permanent: number;
+};
+
+/** Mesaj işleme için toplam süre bütçesi (ms). Aşılırsa kalan olaylar geçici hata sayılır, Meta yeniden dener (işlem idempotent). */
+export const MESSAGE_BUDGET_MS = 8_000;
+
+/** SQLSTATE 22xxx (veri) ve 23xxx (kısıt) sınıfı: aynı olay tekrar denense de aynı hatayı verir. */
+class DbStepError extends Error {
+  constructor(
+    step: string,
+    readonly code: string | null,
+  ) {
+    super(step);
+    this.name = "DbStepError";
+  }
+}
+export const isPermanentDbError = (e: unknown): boolean => e instanceof DbStepError && e.code !== null && /^(22|23)/.test(e.code);
 
 type IngestResult = { result?: string; tenant_id?: string; thread_id?: string; message_id?: string; notify?: boolean };
+
+const MIN_DOWNLOAD_MS = 1_000;
 
 const log = (what: string, e: unknown) => console.error(`[messenger] ${what}:`, e instanceof Error ? e.name : "hata");
 
@@ -33,7 +58,7 @@ async function resolveName(db: MessengerDb, deps: MessengerDeps, ev: MessagingEv
 }
 
 /** Tek olay. Fırlatırsa çağıran 500 döner (Meta yeniden dener; mid idempotent). */
-async function handleEvent(db: MessengerDb, deps: MessengerDeps, ev: MessagingEvent, counts: MessagingCounts) {
+async function handleEvent(db: MessengerDb, deps: MessengerDeps, ev: MessagingEvent, counts: MessagingCounts, deadline: number) {
   const name = await resolveName(db, deps, ev);
   const kinds = ev.attachments.map((a) => a.kind);
   const res = await db.rpc("_messenger_ingest", {
@@ -48,7 +73,7 @@ async function handleEvent(db: MessengerDb, deps: MessengerDeps, ev: MessagingEv
     p_ringo_message: ev.ringoMessage as string,
     p_count_unread: true,
   });
-  if (res.error) throw new Error("ingest");
+  if (res.error) throw new DbStepError("ingest", res.error.code ?? null);
   const r = (res.data ?? {}) as IngestResult;
   if (r.result === "unknown_page" || !r.tenant_id || !r.thread_id || !r.message_id) {
     counts.unknownPage++;
@@ -56,18 +81,28 @@ async function handleEvent(db: MessengerDb, deps: MessengerDeps, ev: MessagingEv
   }
 
   // Duplicate dahil: önceki deneme ekleri yarıda bırakmış olabilir; ek kaydı idempotent.
+  // İndirme hatası mesajı düşürmez: yol null kalır, ek yalnız tür olarak kaydedilir.
   for (const [position, a] of ev.attachments.entries()) {
-    const path =
-      a.kind === "image"
-        ? await storeImage(db, { tenantId: r.tenant_id, threadId: r.thread_id, messageId: r.message_id, position, url: a.url }, deps.fetchImpl)
-        : null;
+    const remaining = deadline - Date.now();
+    let path: string | null = null;
+    if (a.kind === "image" && remaining >= MIN_DOWNLOAD_MS) {
+      try {
+        path = await storeImage(
+          db,
+          { tenantId: r.tenant_id, threadId: r.thread_id, messageId: r.message_id, position, url: a.url, timeoutMs: Math.min(10_000, remaining) },
+          deps.fetchImpl,
+        );
+      } catch (e) {
+        log("ek indirilemedi", e);
+      }
+    }
     const add = await db.rpc("_messenger_add_attachment", {
       p_message: r.message_id,
       p_position: position,
       p_kind: a.kind,
       p_storage_path: path as string,
     });
-    if (add.error) throw new Error("attachment");
+    if (add.error) throw new DbStepError("attachment", add.error.code ?? null);
   }
 
   if (r.notify && deps.sendPush) {
@@ -86,19 +121,37 @@ async function threadName(db: MessengerDb, ev: MessagingEvent): Promise<string |
 }
 
 /** entry.messaging olaylarını işler. `failed` > 0 ise çağıran 500 dönmelidir. */
-export async function handleMessagingEntry(db: MessengerDb, deps: MessengerDeps, entry: unknown, counts: MessagingCounts): Promise<void> {
-  const { events, ignored } = parseMessaging(entry);
+export async function handleMessagingEntry(
+  db: MessengerDb,
+  deps: MessengerDeps,
+  entry: unknown,
+  counts: MessagingCounts,
+  deadline: number = Date.now() + MESSAGE_BUDGET_MS,
+): Promise<void> {
+  const { events, ignored, invalid } = parseMessaging(entry);
   counts.ignored += ignored;
+  if (invalid.length > 0) console.error(`[messenger] uyumsuz alan yüzünden ${invalid.length} olay yok sayıldı:`, invalid.join(","));
   for (const ev of events) {
+    if (Date.now() >= deadline) {
+      // Bütçe doldu: olay işlenmedi, Meta yeniden dener (mid idempotent).
+      counts.failed++;
+      log("süre bütçesi doldu", new Error("budget"));
+      continue;
+    }
     try {
-      await handleEvent(db, deps, ev, counts);
+      await handleEvent(db, deps, ev, counts, deadline);
       if (ev.direction === "in") counts.messageIn++;
       else counts.messageEcho++;
     } catch (e) {
-      counts.failed++;
-      log("olay işlenemedi", e);
+      if (isPermanentDbError(e)) {
+        counts.permanent++;
+        console.error("[messenger] olay atlandı (kalıcı hata):", (e as DbStepError).message, (e as DbStepError).code);
+      } else {
+        counts.failed++;
+        log("olay işlenemedi", e);
+      }
     }
   }
 }
 
-export const emptyCounts = (): MessagingCounts => ({ messageIn: 0, messageEcho: 0, ignored: 0, unknownPage: 0, failed: 0 });
+export const emptyCounts = (): MessagingCounts => ({ messageIn: 0, messageEcho: 0, ignored: 0, unknownPage: 0, failed: 0, permanent: 0 });

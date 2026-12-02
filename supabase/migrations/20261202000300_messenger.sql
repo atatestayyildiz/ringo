@@ -150,11 +150,13 @@ grant execute on function public.set_feature_flag(text, text, uuid[]) to authent
 -- ---------------------------------------------------------------------------
 -- 2. Müşteri kaynağı: 'messenger'
 -- ---------------------------------------------------------------------------
+-- DROP/ADD CONSTRAINT tablo üzerinde ACCESS EXCLUSIVE kilit alır ve işlem sonuna dek tutar; NOT VALID + VALIDATE
+-- bu kilidi kısaltmaz (aynı işlemde). Tablo küçük (birkaç bin satır), tek taramalı ADD yeterli; bekleme
+-- lock_timeout (5 sn) ile sınırlı, kilit alınamazsa migration başarısız olur ve yeniden denenir.
 alter table public.customers drop constraint customers_source_check;
 alter table public.customers
   add constraint customers_source_check
-  check (source in ('manual', 'import', 'meta_api', 'messenger')) not valid;
-alter table public.customers validate constraint customers_source_check;
+  check (source in ('manual', 'import', 'meta_api', 'messenger'));
 
 -- Kişisel Messenger bildirim tercihi (spec karar 6)
 alter table public.members add column notify_messenger boolean not null default true;
@@ -199,6 +201,8 @@ create table public.messenger_messages (
   status text not null default 'sent' check (status in ('pending', 'sent', 'failed')),
   error text check (error is null or length(error) <= 500),
   created_at timestamptz not null default now(),
+  -- 'pending' durumuna son geçiş (prepare_send, retry_send): takılı kalan gönderimi ayırt etmek için
+  pending_since timestamptz not null default now(),
   unique (tenant_id, id),
   foreign key (tenant_id, thread_id) references public.messenger_threads (tenant_id, id) on delete cascade,
   foreign key (tenant_id, sender_member_id) references public.members (tenant_id, id),
@@ -455,7 +459,7 @@ $$;
 revoke execute on function public.messenger_complete_send(uuid, text, boolean, text) from public, anon;
 grant execute on function public.messenger_complete_send(uuid, text, boolean, text) to authenticated;
 
--- Gönderilemeyen kendi mesajını yeniden 'pending' yapar (24 saat kontrolü yeniden). Dönüş prepare_send ile aynı.
+-- Gönderilemeyen (ya da 2 dakikadan uzun süre pending kalan) kendi mesajını yeniden 'pending' yapar (24 saat kontrolü yeniden). Dönüş prepare_send ile aynı.
 create or replace function public.messenger_retry_send(p_message uuid)
 returns jsonb
 language plpgsql
@@ -473,8 +477,12 @@ begin
   if not found then
     raise exception 'Mesaj bulunamadı.' using errcode = '42501';
   end if;
-  if r.status <> 'failed' then
-    raise exception 'Yalnız gönderilemeyen mesaj yeniden denenebilir.' using errcode = '22023';
+  -- 'failed' ya da 2 dakikadan uzun süredir 'pending' (istemci/sunucu sonucu yazamadan düşmüş) olanlar denenir.
+  -- Takılı pending gerçekte gönderilmiş olabilir: o zaman Meta'nın echo'su (Send API metadata'sındaki Ringo mesaj
+  -- kimliği) satırı mid ile eşler ve yeniden gönderim müşteriye ikinci kopya olarak ulaşabilir. Bu risk, mesajın
+  -- sonsuza dek "gönderiliyor" kalmasından daha küçük kabul edilir; arayüz bunu uyarı metniyle belirtir.
+  if not (r.status = 'failed' or (r.status = 'pending' and r.pending_since < now() - interval '2 minutes')) then
+    raise exception 'Yalnız gönderilemeyen ya da takılı kalan mesaj yeniden denenebilir.' using errcode = '22023';
   end if;
 
   select * into t from public.messenger_threads where id = r.thread_id and tenant_id = m.tenant_id;
@@ -483,7 +491,7 @@ begin
       using errcode = '22023', hint = 'messenger_window_closed';
   end if;
 
-  update public.messenger_messages set status = 'pending', error = null where id = r.id;
+  update public.messenger_messages set status = 'pending', error = null, pending_since = now() where id = r.id;
   return jsonb_build_object('message_id', r.id, 'page_id', t.page_id, 'psid', t.psid, 'text', r.body);
 end;
 $$;
@@ -493,7 +501,8 @@ grant execute on function public.messenger_retry_send(uuid) to authenticated;
 
 -- Müşteri olarak ekle + randevu (tek işlem). Müşteri kuralı _ingest_customer_row, aşama set_pipeline_stage,
 -- randevu günü/saati set_appointment ile; kural kopyalanmaz.
--- Telefon kayıtlıysa: errcode 23505, hint 'messenger_customer_exists', detail = mevcut müşteri id.
+-- Telefon kayıtlıysa: errcode 23505. Müşteri çağırana görünüyorsa hint 'messenger_customer_exists' ve detail =
+-- müşteri id; görünmüyorsa hint 'messenger_customer_hidden', id verilmez.
 create or replace function public.messenger_add_customer(
   p_thread uuid,
   p_full_name text,
@@ -512,6 +521,7 @@ declare
   v_res jsonb;
   v_id uuid;
   c public.customers;
+  ex public.customers;
 begin
   select * into t from public.messenger_threads
   where id = p_thread and tenant_id = m.tenant_id
@@ -533,8 +543,15 @@ begin
     when 'inserted' then
       v_id := (v_res ->> 'customer_id')::uuid;
     when 'duplicate', 'reopened' then
-      raise exception 'Bu telefon numarası kayıtlı bir müşteriye ait. Mevcut müşteriye bağlayın.'
-        using errcode = '23505', hint = 'messenger_customer_exists', detail = v_res ->> 'customer_id';
+      -- Müşteri kimliği yalnız çağıran o müşteriyi görebiliyorsa verilir (customers_select kuralı: _can_view).
+      select * into ex from public.customers
+      where id = (v_res ->> 'customer_id')::uuid and tenant_id = m.tenant_id;
+      if found and public._can_view(m, ex) then
+        raise exception 'Bu telefon numarası kayıtlı bir müşteriye ait. Mevcut müşteriye bağlayın.'
+          using errcode = '23505', hint = 'messenger_customer_exists', detail = ex.id::text;
+      end if;
+      raise exception 'Bu telefon numarası başka bir çalışanın müşterisine ait.'
+        using errcode = '23505', hint = 'messenger_customer_hidden';
     else
       raise exception '%.', coalesce(v_res ->> 'reason', 'Müşteri bilgisi geçersiz') using errcode = '22023';
   end case;
@@ -567,8 +584,11 @@ as $$
 declare
   m public.members := public._messenger_member();
   t public.messenger_threads;
+  c public.customers;
 begin
-  if not exists (select 1 from public.customers where id = p_customer and tenant_id = m.tenant_id) then
+  select * into c from public.customers where id = p_customer and tenant_id = m.tenant_id;
+  -- Görünürlük customers_select ile aynı kural (_can_view); görünmeyen müşteri "yok" gibi davranır.
+  if not found or not public._can_view(m, c) then
     raise exception 'Müşteri bulunamadı.' using errcode = '42501';
   end if;
 
