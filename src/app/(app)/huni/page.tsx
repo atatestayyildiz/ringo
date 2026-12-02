@@ -4,7 +4,6 @@ import { dayKey } from "@/lib/format";
 import { stageLimit } from "@/components/musteri/funnel-counts";
 import {
   CUSTOMER_COLUMNS,
-  LEGACY_STAGES,
   MAIN_STAGES,
   type Customer,
   type MemberLite,
@@ -55,7 +54,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ g
     return { rows, error };
   };
 
-  const allStages: string[] = [...MAIN_STAGES, ...LEGACY_STAGES];
+  const allStages: string[] = [...MAIN_STAGES];
   const [countResults, rowResults, { data: memberRows }] = await Promise.all([
     Promise.all(allStages.map(countStage)),
     Promise.all(allStages.map(loadStage)),

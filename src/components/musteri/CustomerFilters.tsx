@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button, SelectBase, STATUS_INFO } from "@/components/ui";
-import { DELETED_MEMBER_NAME, FILTER_STAGES, filterStageLabel, OPERATOR_LABEL, type MemberLite } from "./shared";
+import { DELETED_MEMBER_NAME, MAIN_STAGES, OPERATOR_LABEL, STAGE_LABEL, type MemberLite } from "./shared";
 import "./musteri.css";
 
 export function CustomerFilters({ members }: { members: MemberLite[] }) {
@@ -62,9 +62,9 @@ export function CustomerFilters({ members }: { members: MemberLite[] }) {
       <SelectBase aria-label="Huni aşaması" className={sel("asama") ? "is-set" : undefined} value={sel("asama")} onChange={(e) => push({ asama: e.target.value })}>
         <option value="">Tüm aşamalar</option>
         <option value="yok">Aşaması yok</option>
-        {FILTER_STAGES.map((s) => (
+        {MAIN_STAGES.map((s) => (
           <option key={s} value={s}>
-            {filterStageLabel(s)}
+            {STAGE_LABEL[s]}
           </option>
         ))}
       </SelectBase>
