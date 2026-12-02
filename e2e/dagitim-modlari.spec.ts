@@ -32,6 +32,8 @@ let admin: SupabaseClient;
 let tenantId = "";
 let snapshot: Snap[] = [];
 let rowsBefore = new Set<number | string>();
+/** beforeAll bugünkü atamaların anlık görüntüsünü aldı; alınmadıysa geri yükleme atama silmez. */
+let rowsReady = false;
 
 test.beforeAll(async () => {
   admin = adminClient();
@@ -54,6 +56,7 @@ test.beforeAll(async () => {
     .eq("day", todayIst());
   if (re) throw new Error("bugünkü atamalar okunamadı");
   rowsBefore = new Set((rows ?? []).map((r) => r.id));
+  rowsReady = true;
 
   // Demo kuyruğunu geçici olarak dışarıda tut (sonda geri yüklenir)
   const ids = snapshot.map((s) => s.id);
@@ -65,16 +68,25 @@ test.beforeAll(async () => {
 
 test.afterAll(async ({ browser }) => {
   test.setTimeout(120_000);
-  const { context, page } = await freshPage(browser);
+  // Demo kuyruğu ve bugünkü liste her durumda geri yüklenir: test müşterisi silme adımı hata verse de
+  // (önceden geri yükleme try/finally'den sonra kaldığı için atlanıyor, demo havuzu 2099'da kalıyordu).
   try {
-    await loginOk(page, "yonetici");
-    await deleteByTag(page, tag);
+    const { context, page } = await freshPage(browser);
+    try {
+      await loginOk(page, "yonetici");
+      await deleteByTag(page, tag);
+    } finally {
+      await context.close();
+    }
   } finally {
-    await context.close();
+    await restoreDemo();
   }
+});
 
+async function restoreDemo() {
+  if (!admin) return;
   // Bugünkü listeye test sırasında eklenen (test müşterisi olmayan) satırları kaldır
-  const { data: rows } = await admin
+  const { data: rows } = !rowsReady ? { data: [] } : await admin
     .from("daily_assignments")
     .select("id")
     .eq("tenant_id", tenantId)
@@ -95,7 +107,7 @@ test.afterAll(async ({ browser }) => {
       .eq("id", s.id);
     if (error) throw new Error(`demo müşterisi geri yüklenemedi: ${s.id}`);
   }
-});
+}
 
 function postDone(page: Page, path: string) {
   return page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).pathname === path);
