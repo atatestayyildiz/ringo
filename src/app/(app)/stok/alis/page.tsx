@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AlisForm } from "@/components/stok/alis/AlisForm";
 import type { AlisCategory, AlisCustomer, AlisParty, AlisProduct, FieldDef } from "@/components/stok/alis/shared";
 import { todayIstanbul } from "@/components/stok/alis/shared";
+import { StokHead } from "@/components/stok/StokHead";
 import { Card, EmptyState } from "@/components/ui";
 import { loadErrorText } from "@/lib/errors";
 import { requireStokManager } from "@/lib/stok/guard";
@@ -45,14 +46,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       : Promise.resolve(null),
   ]);
 
-  const head = (
-    <div className="page-head">
-      <h1>Alış yap</h1>
-      <p>
-        Cihazın nereden geldiğini seçin; kayıt tek seferde yapılır.
-      </p>
-    </div>
-  );
+  const head = <StokHead title="Alış yap" sub="Cihazın nereden geldiğini seçin; kayıt tek seferde yapılır." />;
 
   const failed = catRes.error || prodRes.error || fieldRes.error || partyRes.error;
   if (failed) {

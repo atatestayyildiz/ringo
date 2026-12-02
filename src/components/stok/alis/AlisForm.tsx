@@ -10,7 +10,7 @@ import {
   type PurchaseInput,
 } from "@/app/(app)/stok/alis/actions";
 import { OperatorLogo } from "@/components/ui/OperatorLogo";
-import { Button, Input, Segmented, Textarea, useToast } from "@/components/ui";
+import { Button, Input, Segmented, useToast } from "@/components/ui";
 import { formatTL } from "@/lib/stok/format";
 import { emptyLine, checkLine, lineCategory, lineOk, lineTotal, LineCard, type Line, type LineCtx } from "./LineCard";
 import { SearchPick } from "./SearchPick";
@@ -301,6 +301,7 @@ export function AlisForm({
   };
 
   const isLine = source === "line";
+  const anyZero = lines.some((l) => l.cost.trim() !== "" && parseAmount(l.cost) === 0);
 
   return (
     <form
@@ -311,159 +312,154 @@ export function AlisForm({
         submit();
       }}
     >
-      <section className="card al-card" aria-labelledby="al-kaynak">
-        <h2 id="al-kaynak" className="al-h">
-          Cihaz nereden geldi?
-        </h2>
-        <div className="al-sources" role="group" aria-label="Alış kaynağı">
-          <button type="button" className="al-source" aria-pressed={source === "line"} onClick={() => pickSource("line")}>
-            <b>Müşteri hattından</b>
-            <small>Ringo müşterisinin hattına çıkan telefon, verilen nakit maliyettir.</small>
-          </button>
-          <button
-            type="button"
-            className="al-source"
-            aria-pressed={source === "supplier"}
-            onClick={() => pickSource("supplier")}
-          >
-            <b>Tedarikçiden</b>
-            <small>Telefon, tablet, saat ya da aksesuar; nakit ya da kartla.</small>
-          </button>
-        </div>
-      </section>
+      <div className="stk-ws-3">
+        {/* SOL: kaynak + müşteri / tedarikçi */}
+        <section className="stk-pane stk-fill al-left" aria-labelledby="al-kaynak">
+          <h2 id="al-kaynak">Cihaz nereden geldi?</h2>
+          <div className="al-seg" role="group" aria-label="Alış kaynağı">
+            <button type="button" aria-pressed={source === "line"} onClick={() => pickSource("line")}>
+              <b>Müşteri hattından</b>
+              <small>Verilen nakit maliyettir</small>
+            </button>
+            <button type="button" aria-pressed={source === "supplier"} onClick={() => pickSource("supplier")}>
+              <b>Tedarikçiden</b>
+              <small>Nakit ya da kartla</small>
+            </button>
+          </div>
 
-      {source ? (
-        <>
-          <section className="card al-card" aria-labelledby="al-kisi">
-            <h2 id="al-kisi" className="al-h">
-              {isLine ? "Müşteri" : "Tedarikçi"}
-            </h2>
-            {isLine ? (
-              <SearchPick
-                label="Ringo müşterisi"
-                selected={customer ? { title: customer.full_name, sub: customer.phone } : null}
-                onClear={() => {
-                  setCustomer(null);
-                  setCustQ("");
-                }}
-                query={custQ}
-                onQuery={setCustQ}
-                items={custItems.map((c) => ({ id: c.id, title: c.full_name, sub: c.phone }))}
-                loading={custLoading}
-                placeholder="Ad ya da telefon yazın"
-                emptyText={custQ.trim().length < 2 ? "En az 2 karakter yazın." : "Müşteri bulunamadı."}
-                error={custError ?? (attempted ? headerProblems.customer : undefined)}
-                onPick={(id) => {
-                  const c = custItems.find((x) => x.id === id);
-                  if (c) {
-                    setCustomer(c);
-                    setCustError(undefined);
-                  }
-                }}
-              />
-            ) : (
-              <>
+          {source ? (
+            <div className="al-who stk-scroll">
+              <h2 id="al-kisi">{isLine ? "Müşteri" : "Tedarikçi"}</h2>
+              {isLine ? (
                 <SearchPick
-                  label="Cari"
-                  selected={party ? { title: party.name, sub: party.phone ?? undefined } : null}
+                  label="Ringo müşterisi"
+                  selected={customer ? { title: customer.full_name, sub: customer.phone } : null}
                   onClear={() => {
-                    setPartyId("");
-                    setPartyQ("");
+                    setCustomer(null);
+                    setCustQ("");
                   }}
-                  query={partyQ}
-                  onQuery={setPartyQ}
-                  items={partyItems}
-                  alwaysList
-                  placeholder="Cari adı ya da telefon ara"
-                  emptyText="Eşleşen cari yok."
-                  error={attempted ? headerProblems.party : undefined}
+                  query={custQ}
+                  onQuery={setCustQ}
+                  items={custItems.map((c) => ({ id: c.id, title: c.full_name, sub: c.phone }))}
+                  loading={custLoading}
+                  placeholder="Ad ya da telefon yazın"
+                  emptyText={custQ.trim().length < 2 ? "En az 2 karakter yazın." : "Müşteri bulunamadı."}
+                  error={custError ?? (attempted ? headerProblems.customer : undefined)}
                   onPick={(id) => {
-                    setPartyId(id);
-                    setPartyQ("");
+                    const c = custItems.find((x) => x.id === id);
+                    if (c) {
+                      setCustomer(c);
+                      setCustError(undefined);
+                    }
                   }}
-                  footer={
-                    <button
-                      type="button"
-                      className="btn btn-soft btn-sm"
-                      onClick={() => setQuick({ kind: "firm", name: partyQ.trim(), phone: "" })}
-                    >
-                      Yeni cari ekle
-                    </button>
-                  }
                 />
-                {quick && !party ? (
-                  <div className="al-quick" role="group" aria-label="Yeni cari">
-                    <Segmented
-                      label="Cari türü"
-                      value={quick.kind}
-                      onChange={(kind) => setQuick({ ...quick, kind })}
-                      options={[
-                        { value: "firm", label: "Firma" },
-                        { value: "person", label: "Kişi" },
-                      ]}
-                    />
-                    <Input
-                      label="Cari adı"
-                      value={quick.name}
-                      maxLength={120}
-                      onChange={(e) => setQuick({ ...quick, name: e.target.value, error: undefined })}
-                    />
-                    <Input
-                      label="Telefon (isteğe bağlı)"
-                      inputMode="tel"
-                      value={quick.phone}
-                      onChange={(e) => setQuick({ ...quick, phone: e.target.value, error: undefined })}
-                    />
-                    {quick.error ? (
-                      <div className="form-error" role="alert">
-                        {quick.error}
+              ) : (
+                <>
+                  <SearchPick
+                    label="Cari"
+                    selected={party ? { title: party.name, sub: party.phone ?? undefined } : null}
+                    onClear={() => {
+                      setPartyId("");
+                      setPartyQ("");
+                    }}
+                    query={partyQ}
+                    onQuery={setPartyQ}
+                    items={partyItems}
+                    alwaysList
+                    placeholder="Cari adı ya da telefon ara"
+                    emptyText="Eşleşen cari yok."
+                    error={attempted ? headerProblems.party : undefined}
+                    onPick={(id) => {
+                      setPartyId(id);
+                      setPartyQ("");
+                    }}
+                    footer={
+                      <button
+                        type="button"
+                        className="btn btn-soft btn-sm"
+                        onClick={() => setQuick({ kind: "firm", name: partyQ.trim(), phone: "" })}
+                      >
+                        Yeni cari ekle
+                      </button>
+                    }
+                  />
+                  {quick && !party ? (
+                    <div className="al-quick" role="group" aria-label="Yeni cari">
+                      <Segmented
+                        label="Cari türü"
+                        value={quick.kind}
+                        onChange={(kind) => setQuick({ ...quick, kind })}
+                        options={[
+                          { value: "firm", label: "Firma" },
+                          { value: "person", label: "Kişi" },
+                        ]}
+                      />
+                      <Input
+                        label="Cari adı"
+                        value={quick.name}
+                        maxLength={120}
+                        onChange={(e) => setQuick({ ...quick, name: e.target.value, error: undefined })}
+                      />
+                      <Input
+                        label="Telefon (isteğe bağlı)"
+                        inputMode="tel"
+                        value={quick.phone}
+                        onChange={(e) => setQuick({ ...quick, phone: e.target.value, error: undefined })}
+                      />
+                      {quick.error ? (
+                        <div className="form-error" role="alert">
+                          {quick.error}
+                        </div>
+                      ) : null}
+                      <div className="al-row">
+                        <Button variant="brand" size="sm" disabled={quickPending} onClick={addQuickParty}>
+                          Cariyi ekle
+                        </Button>
+                        <Button variant="soft" size="sm" disabled={quickPending} onClick={() => setQuick(null)}>
+                          Vazgeç
+                        </Button>
                       </div>
-                    ) : null}
-                    <div className="al-row">
-                      <Button variant="brand" size="sm" disabled={quickPending} onClick={addQuickParty}>
-                        Cariyi ekle
-                      </Button>
-                      <Button variant="soft" size="sm" disabled={quickPending} onClick={() => setQuick(null)}>
-                        Vazgeç
-                      </Button>
                     </div>
-                  </div>
-                ) : null}
-              </>
-            )}
-          </section>
-
-          <section className="card al-card" aria-labelledby="al-satir">
-            <h2 id="al-satir" className="al-h">
-              {isLine ? "Cihazlar" : "Ürünler"}
-            </h2>
-            <div className="al-lines">
-              {lines.map((l, i) => (
-                <LineCard
-                  key={l.key}
-                  line={l}
-                  index={i}
-                  ctx={ctx}
-                  attempted={attempted}
-                  serverError={serverErrors[l.key]}
-                  canRemove={lines.length > 1}
-                  onChange={(patch) => patchLine(l.key, patch)}
-                  onRemove={() => setLines((ls) => ls.filter((x) => x.key !== l.key))}
-                />
-              ))}
+                  ) : null}
+                </>
+              )}
             </div>
-            <Button variant="soft" onClick={() => setLines((ls) => [...ls, emptyLine(nextKey())])}>
-              {isLine ? "Cihaz ekle" : "Satır ekle"}
-            </Button>
-          </section>
+          ) : (
+            <p className="stk-empty">Önce cihazın nereden geldiğini seçin.</p>
+          )}
+        </section>
 
-          <section className="card al-card" aria-labelledby="al-odeme">
-            <h2 id="al-odeme" className="al-h">
-              Ödeme
-            </h2>
-            <div className="al-grid">
-              <div className="field">
-                <span className="lbl">Ödeme şekli</span>
+        {source ? (
+          <>
+            {/* ORTA: ürün satırları */}
+            <section className="stk-pane stk-fill al-mid" aria-labelledby="al-satir">
+              <h2 id="al-satir">{isLine ? "Cihazlar" : "Ürünler"}</h2>
+              <div className="al-lines stk-scroll">
+                {lines.map((l, i) => (
+                  <LineCard
+                    key={l.key}
+                    line={l}
+                    index={i}
+                    ctx={ctx}
+                    attempted={attempted}
+                    serverError={serverErrors[l.key]}
+                    canRemove={lines.length > 1}
+                    onChange={(patch) => patchLine(l.key, patch)}
+                    onRemove={() => setLines((ls) => ls.filter((x) => x.key !== l.key))}
+                  />
+                ))}
+              </div>
+              <div>
+                <Button variant="soft" onClick={() => setLines((ls) => [...ls, emptyLine(nextKey())])}>
+                  {isLine ? "Cihaz ekle" : "Satır ekle"}
+                </Button>
+              </div>
+            </section>
+
+            {/* SAĞ: ödeme + özet + kaydet */}
+            <section className="stk-pane stk-pane-sticky al-right" aria-labelledby="al-odeme">
+              <h2 id="al-odeme">Ödeme</h2>
+              <div className="al-pay">
                 <Segmented
                   label="Ödeme şekli"
                   value={payment}
@@ -473,83 +469,99 @@ export function AlisForm({
                     { value: "card", label: "Kart" },
                   ]}
                 />
+                <label className="al-f al-date">
+                  <span className="lbl">Tarih</span>
+                  <input
+                    className="input al-in"
+                    type="date"
+                    value={date}
+                    max={today}
+                    aria-invalid={attempted && headerProblems.date ? true : undefined}
+                    onChange={(e) => setDate(e.target.value)}
+                  />
+                  {attempted && headerProblems.date ? <span className="err">{headerProblems.date}</span> : null}
+                </label>
               </div>
-              <Input
-                label="Tarih"
-                type="date"
-                value={date}
-                max={today}
-                error={attempted ? headerProblems.date : undefined}
-                onChange={(e) => setDate(e.target.value)}
-              />
-            </div>
 
-            {isLine ? (
-              <div className="al-hat">
-                <div className="field">
-                  <span className="lbl">Operatör (isteğe bağlı)</span>
-                  <div className="al-ops" role="group" aria-label="Operatör">
-                    {OPERATORS.map((o) => (
-                      <button
-                        key={o.code}
-                        type="button"
-                        className="al-op"
-                        aria-pressed={operator === o.code}
-                        onClick={() => setOperator(operator === o.code ? "" : o.code)}
-                      >
-                        <OperatorLogo operator={o.code} />
-                      </button>
-                    ))}
+              {isLine ? (
+                <>
+                  <div className="field">
+                    <span className="lbl">Operatör (isteğe bağlı)</span>
+                    <div className="al-ops" role="group" aria-label="Operatör">
+                      {OPERATORS.map((o) => (
+                        <button
+                          key={o.code}
+                          type="button"
+                          className="al-op"
+                          aria-pressed={operator === o.code}
+                          onClick={() => setOperator(operator === o.code ? "" : o.code)}
+                        >
+                          <OperatorLogo operator={o.code} />
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div className="al-grid">
-                  <Input
-                    label="Taksit toplamı (TL, isteğe bağlı)"
-                    inputMode="decimal"
-                    value={instTotal}
-                    error={attempted ? headerProblems.instTotal : undefined}
-                    hint="Yalnız bilgi; kâra girmez."
-                    onChange={(e) => setInstTotal(e.target.value)}
-                  />
-                  <Input
-                    label="Taksit ayı (isteğe bağlı)"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={60}
-                    value={instMonths}
-                    error={attempted ? headerProblems.instMonths : undefined}
-                    onChange={(e) => setInstMonths(e.target.value)}
-                  />
-                </div>
-              </div>
-            ) : null}
+                  <div className="al-two">
+                    <label className="al-f">
+                      <span className="lbl">Taksit toplamı (TL, isteğe bağlı)</span>
+                      <input
+                        className="input al-in"
+                        inputMode="decimal"
+                        value={instTotal}
+                        aria-invalid={attempted && headerProblems.instTotal ? true : undefined}
+                        onChange={(e) => setInstTotal(e.target.value)}
+                      />
+                      {attempted && headerProblems.instTotal ? <span className="err">{headerProblems.instTotal}</span> : null}
+                    </label>
+                    <label className="al-f">
+                      <span className="lbl">Taksit ayı (isteğe bağlı)</span>
+                      <input
+                        className="input al-in"
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        max={60}
+                        value={instMonths}
+                        aria-invalid={attempted && headerProblems.instMonths ? true : undefined}
+                        onChange={(e) => setInstMonths(e.target.value)}
+                      />
+                      {attempted && headerProblems.instMonths ? <span className="err">{headerProblems.instMonths}</span> : null}
+                    </label>
+                  </div>
+                  <span className="al-hint">Taksit yalnız bilgi; kâra girmez.</span>
+                </>
+              ) : null}
 
-            <Textarea
-              label="Not (isteğe bağlı)"
-              rows={2}
-              maxLength={500}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            />
-          </section>
+              <label className="al-f">
+                <span className="lbl">Not (isteğe bağlı)</span>
+                <textarea
+                  className="input al-in al-note"
+                  rows={2}
+                  maxLength={500}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                />
+              </label>
 
-          <div className="al-bar" data-testid="al-bar">
-            <div className="al-bar-total">
-              <small>{deviceCount > 0 ? `${deviceCount} ürün` : "Toplam"}</small>
-              <b data-testid="al-total">{formatTL(total)}</b>
-            </div>
-            {formError ? (
-              <div className="form-error al-bar-err" role="alert">
-                {formError}
+              <div className="al-bar" data-testid="al-bar">
+                <div className="al-bar-total">
+                  <small>{deviceCount > 0 ? `${deviceCount} ürün` : "Toplam"}</small>
+                  <b data-testid="al-total">{formatTL(total)}</b>
+                </div>
+                {anyZero ? <span className="al-warn al-bar-zero">Bir kalemde tutar 0 TL.</span> : null}
+                {formError ? (
+                  <div className="form-error al-bar-err" role="alert">
+                    {formError}
+                  </div>
+                ) : null}
+                <Button type="submit" variant="brand" disabled={pending}>
+                  {pending ? "Kaydediliyor..." : "Alışı kaydet"}
+                </Button>
               </div>
-            ) : null}
-            <Button type="submit" variant="brand" disabled={pending}>
-              {pending ? "Kaydediliyor..." : "Alışı kaydet"}
-            </Button>
-          </div>
-        </>
-      ) : null}
+            </section>
+          </>
+        ) : null}
+      </div>
     </form>
   );
 }

@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { AttrFields } from "@/components/stok/AttrFields";
-import { Button, Input, Select } from "@/components/ui";
-import { missingRequired, type AttrValues } from "@/lib/stok/attrs";
+import { Input, Select } from "@/components/ui";
+import { fieldsFor, missingRequired, type AttrValues } from "@/lib/stok/attrs";
 import { formatTL } from "@/lib/stok/format";
 import { imeiWarning, serialWarning } from "@/lib/stok/imei";
 import { SearchPick } from "./SearchPick";
@@ -166,66 +166,125 @@ export function LineCard({
   const total = lineTotal(line, ctx);
   const no = index + 1;
 
+  const serialLabel = tracking === "imei" ? "IMEI" : "Seri numarası";
+  const hasUnitAttrs = !!cat && tracking !== "qty" && fieldsFor(catFields, "unit").length > 0;
+  const costLabel = isLine ? "Verilen nakit (TL)" : "Birim fiyat (TL)";
+
+  const delBtn = canRemove ? (
+    <button type="button" className="al-del" onClick={onRemove} aria-label={`Satır ${no} sil`} title="Satırı sil">
+      ×
+    </button>
+  ) : (
+    <span className="al-del-ph" />
+  );
+
   return (
     <fieldset className="al-line" aria-label={`Satır ${no}`} data-testid="al-line">
-      <div className="al-line-head">
-        <b>{isLine ? `Cihaz ${no}` : `Satır ${no}`}</b>
-        {canRemove ? (
-          <button type="button" className="al-remove" onClick={onRemove} aria-label={`Satır ${no} sil`}>
-            Kaldır
-          </button>
-        ) : null}
-      </div>
-
       {line.mode === "pick" ? (
-        <SearchPick
-          label="Stok kartı"
-          selected={picked ? { title: `${picked.brand} ${picked.model}`, sub: catName(picked.category_id) } : null}
-          onClear={() => onChange({ productId: "", serial: "", serial2: "", withSerial2: false, unitAttrs: {} })}
-          query={q}
-          onQuery={setQ}
-          items={results}
-          alwaysList
-          placeholder="Marka ya da model ara"
-          emptyText="Eşleşen kart yok."
-          error={check.fields.product}
-          onPick={(id) => {
-            setQ("");
-            onChange({ productId: id, serial: "", serial2: "", withSerial2: false, unitAttrs: {} });
-          }}
-          footer={
-            <button
-              type="button"
-              className="btn btn-soft btn-sm"
-              onClick={() => onChange({ mode: "new", productId: "", newCat: allowedCats[0]?.id ?? "" })}
-            >
-              Yeni kart
-            </button>
-          }
-        />
+        <div className="al-row1">
+          <div className="al-c-card">
+            <SearchPick
+              label="Stok kartı"
+              selected={picked ? { title: `${picked.brand} ${picked.model}`, sub: catName(picked.category_id) } : null}
+              onClear={() => onChange({ productId: "", serial: "", serial2: "", withSerial2: false, unitAttrs: {} })}
+              query={q}
+              onQuery={setQ}
+              items={results}
+              alwaysList
+              placeholder="Marka ya da model ara"
+              emptyText="Eşleşen kart yok."
+              error={check.fields.product}
+              onPick={(id) => {
+                setQ("");
+                onChange({ productId: id, serial: "", serial2: "", withSerial2: false, unitAttrs: {} });
+              }}
+              footer={
+                <button
+                  type="button"
+                  className="btn btn-soft btn-sm"
+                  onClick={() => onChange({ mode: "new", productId: "", newCat: allowedCats[0]?.id ?? "" })}
+                >
+                  Yeni kart
+                </button>
+              }
+            />
+          </div>
+          <div className="al-c-serial">
+            {cat && tracking !== "qty" ? (
+              <label className="al-f">
+                <span className="lbl">{serialLabel}</span>
+                <input
+                  className="input al-in"
+                  value={line.serial}
+                  inputMode={tracking === "imei" ? "numeric" : undefined}
+                  autoComplete="off"
+                  maxLength={40}
+                  aria-invalid={check.fields.serial ? true : undefined}
+                  onChange={(e) => onChange({ serial: e.target.value })}
+                />
+                {check.fields.serial ? <span className="err">{check.fields.serial}</span> : null}
+              </label>
+            ) : null}
+            {cat && tracking === "qty" ? (
+              <label className="al-f">
+                <span className="lbl">Adet</span>
+                <input
+                  className="input al-in"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  step={1}
+                  value={line.qty}
+                  aria-invalid={check.fields.qty ? true : undefined}
+                  onChange={(e) => onChange({ qty: e.target.value })}
+                />
+                {check.fields.qty ? <span className="err">{check.fields.qty}</span> : null}
+              </label>
+            ) : null}
+          </div>
+          <div className="al-c-cost">
+            <label className="al-f">
+              <span className="lbl">{costLabel}</span>
+              <input
+                className="input al-in"
+                inputMode="decimal"
+                autoComplete="off"
+                placeholder="0"
+                value={line.cost}
+                aria-invalid={check.fields.cost ? true : undefined}
+                onChange={(e) => onChange({ cost: e.target.value })}
+              />
+              {check.fields.cost ? <span className="err">{check.fields.cost}</span> : null}
+            </label>
+          </div>
+          {delBtn}
+        </div>
       ) : (
         <div className="al-newcard">
           <div className="al-newcard-head">
             <b>Yeni stok kartı</b>
-            <button type="button" className="al-remove" onClick={() => onChange({ mode: "pick" })}>
-              Kayıtlı karttan seç
-            </button>
+            <span className="al-newcard-actions">
+              <button type="button" className="al-remove" onClick={() => onChange({ mode: "pick" })}>
+                Kayıtlı karttan seç
+              </button>
+              {canRemove ? delBtn : null}
+            </span>
           </div>
-          <Select
-            label="Kategori"
-            value={line.newCat}
-            error={check.fields.cat}
-            onChange={(e) =>
-              onChange({ newCat: e.target.value, newAttrs: {}, unitAttrs: {}, serial: "", serial2: "", withSerial2: false })
-            }
-          >
-            {allowedCats.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </Select>
-          <div className="al-two">
+          <div className="al-newgrid">
+            <Select
+              label="Kategori"
+              value={line.newCat}
+              error={check.fields.cat}
+              onChange={(e) =>
+                onChange({ newCat: e.target.value, newAttrs: {}, unitAttrs: {}, serial: "", serial2: "", withSerial2: false })
+              }
+            >
+              {allowedCats.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </Select>
             <Input
               label="Marka"
               value={line.newBrand}
@@ -249,97 +308,100 @@ export function LineCard({
             errors={check.newAttr}
             onChange={(newAttrs) => onChange({ newAttrs })}
           />
+          <div className="al-newgrid">
+            {cat && tracking !== "qty" ? (
+              <Input
+                label={serialLabel}
+                value={line.serial}
+                inputMode={tracking === "imei" ? "numeric" : undefined}
+                autoComplete="off"
+                maxLength={40}
+                error={check.fields.serial}
+                onChange={(e) => onChange({ serial: e.target.value })}
+              />
+            ) : null}
+            {cat && tracking === "qty" ? (
+              <Input
+                label="Adet"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                step={1}
+                value={line.qty}
+                error={check.fields.qty}
+                onChange={(e) => onChange({ qty: e.target.value })}
+              />
+            ) : null}
+            <Input
+              label={costLabel}
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder="0"
+              value={line.cost}
+              error={check.fields.cost}
+              onChange={(e) => onChange({ cost: e.target.value })}
+            />
+          </div>
         </div>
       )}
 
-      {cat && tracking !== "qty" ? (
-        <>
-          <div>
-            <Input
-              label={tracking === "imei" ? "IMEI" : "Seri numarası"}
-              value={line.serial}
-              inputMode={tracking === "imei" ? "numeric" : undefined}
-              autoComplete="off"
-              maxLength={40}
-              error={check.fields.serial}
-              onChange={(e) => onChange({ serial: e.target.value })}
-            />
-            {imeiWarn && line.serial.trim() ? (
+      {imeiWarn && line.serial.trim() ? (
+        <span className="al-warn" role="status">
+          {imeiWarn}
+        </span>
+      ) : null}
+
+      {cat && tracking === "imei" ? (
+        line.withSerial2 ? (
+          <div className="al-row2">
+            <label className="al-f al-f-inline">
+              <span className="lbl">İkinci IMEI</span>
+              <input
+                className="input al-in"
+                value={line.serial2}
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={40}
+                aria-invalid={check.fields.serial2 ? true : undefined}
+                onChange={(e) => onChange({ serial2: e.target.value })}
+              />
+            </label>
+            <button type="button" className="al-remove" onClick={() => onChange({ withSerial2: false, serial2: "" })}>
+              {"İkinci IMEI'yi kaldır"}
+            </button>
+            {check.fields.serial2 ? <span className="al-err">{check.fields.serial2}</span> : null}
+            {imei2Warn && line.serial2.trim() ? (
               <span className="al-warn" role="status">
-                {imeiWarn}
+                {imei2Warn}
               </span>
             ) : null}
           </div>
-          {tracking === "imei" ? (
-            line.withSerial2 ? (
-              <div>
-                <Input
-                  label="İkinci IMEI"
-                  value={line.serial2}
-                  inputMode="numeric"
-                  autoComplete="off"
-                  maxLength={40}
-                  error={check.fields.serial2}
-                  onChange={(e) => onChange({ serial2: e.target.value })}
-                />
-                {imei2Warn && line.serial2.trim() ? (
-                  <span className="al-warn" role="status">
-                    {imei2Warn}
-                  </span>
-                ) : null}
-                <button type="button" className="al-remove" onClick={() => onChange({ withSerial2: false, serial2: "" })}>
-                  {"İkinci IMEI'yi kaldır"}
-                </button>
-              </div>
-            ) : (
-              <div>
-                <Button variant="soft" size="sm" onClick={() => onChange({ withSerial2: true })}>
-                  İkinci IMEI ekle
-                </Button>
-              </div>
-            )
-          ) : null}
-          <AttrFields
-            fields={catFields}
-            level="unit"
-            idPrefix={`u${line.key}`}
-            value={line.unitAttrs}
-            errors={check.unitAttr}
-            onChange={(unitAttrs) => onChange({ unitAttrs })}
-          />
-        </>
+        ) : (
+          <div className="al-row2">
+            <button type="button" className="al-chip" onClick={() => onChange({ withSerial2: true })}>
+              + İkinci IMEI ekle
+            </button>
+          </div>
+        )
       ) : null}
 
-      {cat && tracking === "qty" ? (
-        <Input
-          label="Adet"
-          type="number"
-          inputMode="numeric"
-          min={1}
-          step={1}
-          value={line.qty}
-          error={check.fields.qty}
-          onChange={(e) => onChange({ qty: e.target.value })}
+      {hasUnitAttrs ? (
+        <AttrFields
+          fields={catFields}
+          level="unit"
+          idPrefix={`u${line.key}`}
+          value={line.unitAttrs}
+          errors={check.unitAttr}
+          onChange={(unitAttrs) => onChange({ unitAttrs })}
         />
       ) : null}
 
-      <div>
-        <Input
-          label={isLine ? "Verilen nakit (TL)" : "Birim fiyat (TL)"}
-          inputMode="decimal"
-          autoComplete="off"
-          placeholder="0"
-          value={line.cost}
-          error={check.fields.cost}
-          onChange={(e) => onChange({ cost: e.target.value })}
-        />
-        {zero ? (
-          <span className="al-warn" role="status">
-            Tutar 0 TL. Takas ya da hediye ise sorun yok, yine de kaydedilir.
-          </span>
-        ) : null}
-        {tracking === "qty" && total > 0 ? <span className="al-sub">Satır toplamı: {formatTL(total)}</span> : null}
-      </div>
+      {zero ? (
+        <span className="al-warn" role="status">
+          Tutar 0 TL. Takas ya da hediye ise sorun yok, yine de kaydedilir.
+        </span>
+      ) : null}
+      {tracking === "qty" && total > 0 ? <span className="al-sub">Satır toplamı: {formatTL(total)}</span> : null}
 
       {serverError ? (
         <div className="form-error" role="alert">
