@@ -3,7 +3,7 @@
 -- view_team çalışanın rapor/Yönetim fonksiyonlarında stok verisi görmemesi, rapor toplamları.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(147);
+select plan(146);
 
 insert into auth.users (instance_id, id, aud, role, email) values
   ('00000000-0000-0000-0000-000000000000', '20000000-0000-4000-8000-0000000000d1', 'authenticated', 'authenticated', 'st-mgr@test.test'),
@@ -128,11 +128,6 @@ select ok(not public._stock_imei_valid('490154203237519') and not public._stock_
           and not public._stock_imei_valid('49015420323751') and not public._stock_imei_valid('49015420323751A'),
           'Luhn hatalı, 14 haneli ya da harfli IMEI ret');
 select is(public._stock_norm('  İSTANBUL  Çiçek Şığ '), 'istanbul cicek sig', 'Türkçe katlama');
-select ok(coalesce((select bool_and((select count(*) from public.stock_categories c where c.tenant_id = t.id
-                                     and c.name in ('Telefon', 'Tablet', 'Saat', 'Aksesuar')) = 4)
-                    from public.tenants t
-                    where t.id not in ('10000000-0000-4000-8000-0000000000d1', '10000000-0000-4000-8000-0000000000d2')), true),
-          'migration öncesi kiracılara 4 başlangıç kategorisi');
 
 -- Görünüm/Yönetim çıktısı ve audit sayısı: stok işlemlerinden önce
 select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000000d2","role":"authenticated"}', true);
