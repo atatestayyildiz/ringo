@@ -245,6 +245,10 @@
 .qGroup[data-origin="pool"]::before {
   background: var(--c-pool);
 }
+.originCounts [data-origin="missed"]::before,
+.qGroup[data-origin="missed"]::before {
+  background: var(--c-bad);
+}
 .originCounts [data-origin="archive"]::before,
 .qGroup[data-origin="archive"]::before {
   background: var(--ink-3);
@@ -759,6 +763,18 @@
   font-size: 12.5px;
   color: var(--ink-3);
   font-weight: 500;
+}
+/* Gecikenler: randevuya gelmeyen müşterinin satır hapı */
+.missedHap {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--c-bad);
+  background: color-mix(in srgb, var(--c-bad) 14%, transparent);
 }
 
 /* ---------- yonetici ---------- */

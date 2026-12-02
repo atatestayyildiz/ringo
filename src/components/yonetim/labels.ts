@@ -18,6 +18,7 @@ export const STAGE_LABEL: Record<string, string> = {
   thinking: "Düşünecek",
   completed: "Tamamlandı",
   not_interested: "İlgilenmiyor",
+  missed_appointment: "Randevuya gelmedi, aranacaklara döndü",
 };
 
 /** "Murat Kaya" -> "Murat K." ; tek sözcük olduğu gibi. */

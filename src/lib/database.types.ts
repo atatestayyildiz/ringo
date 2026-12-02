@@ -389,14 +389,14 @@ isOneToOne: false
                   ]
                 },"pipeline_events": {
                   Row: {
-                    "created_at": string | null,"customer_id": string,"id": string,"member_id": string,"migrated": boolean,"note": string | null,"stage": string,"tenant_id": string
+                    "created_at": string | null,"customer_id": string,"id": string,"member_id": string | null,"migrated": boolean,"note": string | null,"stage": string,"tenant_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string | null,"customer_id": string,"id"?: string,"member_id": string,"migrated"?: boolean,"note"?: string | null,"stage": string,"tenant_id": string
+                    "created_at"?: string | null,"customer_id": string,"id"?: string,"member_id"?: string | null,"migrated"?: boolean,"note"?: string | null,"stage": string,"tenant_id": string
                   }
                   Update: {
-                    "created_at"?: string | null,"customer_id"?: string,"id"?: string,"member_id"?: string,"migrated"?: boolean,"note"?: string | null,"stage"?: string,"tenant_id"?: string
+                    "created_at"?: string | null,"customer_id"?: string,"id"?: string,"member_id"?: string | null,"migrated"?: boolean,"note"?: string | null,"stage"?: string,"tenant_id"?: string
                   }
                   Relationships: [
                     {
