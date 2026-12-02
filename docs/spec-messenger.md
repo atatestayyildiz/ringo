@@ -21,7 +21,7 @@ Meta durumu (2026-11-09 doğrulandı): "Ringo Başvuru" uygulaması Standart eri
 9. **Müşteriye hızlı geçiş:**
    - **Müşteri olarak ekle ve randevu ver:** tek pencere. Ad Messenger'dan dolu gelir (düzenlenebilir); telefon zorunlu (Messenger telefon vermez, mesaj metninde telefon geçerse öneri olarak doldurulur); randevu günü ve saati ya da "Günü belli değil". Kaydet: müşteri oluşur, "Dükkana gelecek" aşamasına girer, konuşmaya bağlanır, kaynağı "Messenger" olur. Tek DB işlemi. Telefon mevcut bir müşteriyle eşleşirse yeni kayıt açılmaz, "Mevcut müşteriye bağla"ya yönlendirilir.
    - **Mevcut müşteriye bağla:** ad/telefonla arama, seç, bağla.
-   - Bağlı konuşmanın başlığında müşteri hapı (tıklayınca müşteri kartı). Müşteri kartında "Messenger konuşması" bağlantısı.
+   - Bağlı konuşmanın başlığında müşteri hapı (tıklayınca müşteri kartı). Müşteri kartından konuşmaya bağlantı yapılmaz (kullanıcı kararı 2026-12-02: konuşmayı her zaman müşteri başlatır, giriş noktası Mesajlar).
 
 ## Ekran (`/mesajlar`)
 Messenger web arayüzünü örnek alır:
