@@ -54,7 +54,7 @@ test.describe("kabuk: mobil menü çekmecesi", () => {
 test.describe("kabuk: masaüstü", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("hamburger görünmez, kaydırınca üst menü ekranın üstünde kalır", async ({ page }) => {
+  test("hamburger görünmez, kaydırınca kenar menü yerinde kalır", async ({ page }) => {
     await loginOk(page, "yonetici");
     await expect(page.getByRole("button", { name: "Menüyü aç" })).toBeHidden();
     await page.evaluate(() => {
@@ -64,9 +64,9 @@ test.describe("kabuk: masaüstü", () => {
     });
     await page.evaluate(() => window.scrollTo(0, 1000));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(900);
-    const header = page.locator("header.top");
-    await expect(header).toBeInViewport({ ratio: 1 });
-    const top = await header.evaluate((el) => el.getBoundingClientRect().top);
+    const kenar = page.locator('aside[aria-label="Kenar menü"]');
+    await expect(kenar).toBeInViewport({ ratio: 1 });
+    const top = await kenar.evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBe(0);
   });
 });
@@ -129,7 +129,8 @@ test("hesap menüsü: karartma katmanına tıklayınca kapanır", async ({ page 
   await trigger.click();
   const menu = page.getByRole("menu", { name: "Hesap" });
   await expect(menu).toBeVisible();
-  const scrim = page.getByTestId("user-menu-scrim");
+  // UserMenu hem kenar menüde hem mobil üst şeritte render edilir; masaüstünde kenar menüdeki geçerli.
+  const scrim = page.getByRole("complementary", { name: "Kenar menü" }).getByTestId("user-menu-scrim");
   await expect(scrim).toHaveCSS("opacity", "1");
   await page.mouse.click(200, 600);
   await expect(menu).toBeHidden();
