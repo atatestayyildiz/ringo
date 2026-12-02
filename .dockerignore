@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.vercel
+.env*
+!.env.example
+e2e
+test-results
+playwright-report
+tasarim
+logos
+referans tasarımlar
+docs
+supabase
+deploy
+*.png
+tsconfig.tsbuildinfo

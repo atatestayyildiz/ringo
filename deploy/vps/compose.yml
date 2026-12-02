@@ -1,0 +1,33 @@
+# Ringo VPS: uygulama + Caddy (HTTPS). Sunucuda /opt/ringo altında çalışır.
+# Sırlar /opt/ringo/.env (git dışı). İmaj yerelde derlenip docker load ile gelir.
+name: ringo
+services:
+  app:
+    image: ringo-app:latest
+    restart: unless-stopped
+    env_file: .env
+    expose:
+      - "3000"
+    mem_limit: 1500m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  caddy_data:
+  caddy_config:

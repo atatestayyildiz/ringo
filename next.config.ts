@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  // VPS (Docker) yayını için bağımsız sunucu paketi; Vercel bu ayarı yok sayar.
+  output: "standalone",
   async headers() {
     return [
       {
