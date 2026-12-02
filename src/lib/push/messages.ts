@@ -43,6 +43,18 @@ export function testMessage(): PushMessage {
   return { title: "Ringo test bildirimi", body: "Bildirimler bu cihazda çalışıyor.", url: "/bugun", tag: "test" };
 }
 
+/** Yeni Messenger mesajı: başlık konuşma adı, gövde ilk 80 karakter, tıklayınca konuşma açılır. */
+export function messengerMessage(name: string | null | undefined, text: string | null | undefined, threadId: string): PushMessage {
+  const flat = (text ?? "").replace(/\s+/g, " ").trim();
+  const body = flat === "" ? "Yeni mesaj" : flat.length > 80 ? `${flat.slice(0, 80)}…` : flat;
+  return {
+    title: str(name) || "Yeni mesaj",
+    body,
+    url: `/mesajlar?k=${encodeURIComponent(threadId)}`,
+    tag: `messenger-${threadId}`,
+  };
+}
+
 export function messageFor(kind: string, payload: unknown, refId?: string): PushMessage | null {
   if (kind === "callback") return callbackMessage(payload, refId);
   if (kind === "appointment") return appointmentMessage(payload, refId);

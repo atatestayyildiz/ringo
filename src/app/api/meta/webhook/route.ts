@@ -1,4 +1,6 @@
 import { graphFromEnv } from "@/lib/meta/env";
+import { messengerGraphFromEnv } from "@/lib/messenger/graph";
+import { sendToSubscriptions, vapidConfigured } from "@/lib/push/send";
 import { processVerifyRequest, processWebhookRequest } from "@/lib/meta/process";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -14,5 +16,6 @@ export function POST(req: Request) {
     verifyToken: process.env.META_VERIFY_TOKEN,
     graph: graphFromEnv(),
     getAdmin: createAdminClient,
+    messenger: { graph: messengerGraphFromEnv(), sendPush: vapidConfigured() ? sendToSubscriptions : null },
   });
 }

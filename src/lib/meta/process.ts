@@ -1,6 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
 import { safeEqual } from "@/lib/push/auth";
+import { emptyCounts, handleMessagingEntry, type MessengerDeps } from "@/lib/messenger/handle";
+import { asMessengerDb } from "@/lib/messenger/rpc";
 import { describeError, isPermanentGraphError, type Graph } from "./graph";
 import { DB_ERROR_TEXT, DbError, ingestLead, questionTypes, recordStatus } from "./ingest";
 import { verifySignature } from "./signature";
@@ -11,6 +13,8 @@ export type MetaDeps = {
   /** null: META_ACCESS_TOKEN tanımlı değil. */
   graph: Graph | null;
   getAdmin: () => SupabaseClient<Database>;
+  /** Messenger olayları (entry.messaging). Verilmezse bu olaylar yok sayılır. */
+  messenger?: MessengerDeps;
 };
 
 /** GET: Meta abonelik doğrulaması. */
@@ -32,7 +36,7 @@ export const PERMANENT_LEAD_TEXT = "Bir başvuru Meta'dan okunamadı (silinmiş 
 const tooLarge = () => Response.json({ ok: false }, { status: 413 });
 
 type Change = { field?: string; value?: { leadgen_id?: unknown; page_id?: unknown; form_id?: unknown } };
-type Entry = { id?: unknown; changes?: Change[] };
+type Entry = { id?: unknown; changes?: Change[]; messaging?: unknown };
 
 const ID = /^[0-9]{1,40}$/;
 const str = (v: unknown): string | null => (typeof v === "string" || typeof v === "number" ? String(v) : null);
@@ -62,7 +66,11 @@ export async function processWebhookRequest(req: Request, deps: MetaDeps): Promi
   const bump = (k: string) => (counts[k] = (counts[k] ?? 0) + 1);
   let failed = 0;
 
+  const msgCounts = emptyCounts();
   for (const entry of body.entry) {
+    if (deps.messenger && Array.isArray(entry?.messaging)) {
+      await handleMessagingEntry(asMessengerDb(admin), deps.messenger, entry, msgCounts);
+    }
     for (const ch of entry?.changes ?? []) {
       if (ch?.field !== "leadgen") continue;
       const leadgenId = str(ch.value?.leadgen_id);
@@ -105,6 +113,9 @@ export async function processWebhookRequest(req: Request, deps: MetaDeps): Promi
       }
     }
   }
+
+  for (const [k, v] of Object.entries(msgCounts)) if (k !== "failed" && v > 0) counts[k] = v;
+  failed += msgCounts.failed;
 
   // Geçici hatada 500: Meta yeniden dener, işlem idempotent.
   if (failed > 0) return Response.json({ ok: false, failed, ...counts }, { status: 500 });
