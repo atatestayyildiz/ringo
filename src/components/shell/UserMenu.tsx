@@ -37,11 +37,15 @@ export function UserMenu({
   name,
   roleLabel,
   signOutAction,
+  placement = "top",
 }: {
   name: string;
   roleLabel: string;
   signOutAction: () => void | Promise<void>;
+  /** "side": kenar menünün altında; menü yukarı, sola hizalı açılır ve tetikleyici tam genişlik olur. */
+  placement?: "top" | "side";
 }) {
+  const side = placement === "side";
   const router = useRouter();
   const { dark, toggle } = useThemeToggle();
   const { lockNow } = useLock();
@@ -118,7 +122,7 @@ export function UserMenu({
   };
 
   return (
-    <div className={s.root} ref={rootRef}>
+    <div className={side ? `${s.root} ${s.rootSide}` : s.root} ref={rootRef}>
       <div
         className={open ? `${s.scrim} ${s.scrimOn}` : s.scrim}
         aria-hidden="true"
@@ -131,7 +135,7 @@ export function UserMenu({
       <button
         ref={btnRef}
         type="button"
-        className={`me ${s.trigger}`}
+        className={side ? `me ${s.trigger} ${s.triggerSide}` : `me ${s.trigger}`}
         aria-label="Hesap menüsü"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -143,14 +147,14 @@ export function UserMenu({
         onKeyDown={onTriggerKey}
       >
         <Avatar name={name} color="var(--brand)" />
-        <div>
+        <div className={side ? `${s.who} sb-text` : undefined}>
           <small>{roleLabel}</small>
           <b>{name}</b>
         </div>
-        <IconChevron className={s.chev} />
+        <IconChevron className={side ? `${s.chev} ${s.chevSide} sb-text` : s.chev} />
       </button>
       {open ? (
-        <ul id={menuId} ref={menuRef} className={s.menu} role="menu" aria-label="Hesap" onKeyDown={onMenuKey}>
+        <ul id={menuId} ref={menuRef} className={side ? `${s.menu} ${s.menuSide}` : s.menu} role="menu" aria-label="Hesap" onKeyDown={onMenuKey}>
           {items.map((it, i) => (
             <li key={it.key} role="none">
               <button

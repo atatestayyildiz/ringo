@@ -703,6 +703,35 @@ textarea.input {
   background: color-mix(in srgb, var(--c-bad) 12%, transparent);
 }
 
+/* ---------- masaustu: sabit kenar menu (1181px ve ustu) ---------- */
+@media (min-width: 1181px) {
+  :root {
+    --side-w: 248px;
+    --header-h: 0px;
+  }
+  :root[data-side="c"] {
+    --side-w: 76px;
+  }
+  html {
+    scroll-padding-top: 16px;
+  }
+  .top {
+    display: none;
+  }
+  .with-side {
+    padding-left: var(--side-w);
+    transition: padding-left 0.18s ease;
+  }
+  .foot-madeby {
+    display: none;
+  }
+}
+@media (min-width: 1181px) and (prefers-reduced-motion: reduce) {
+  .with-side {
+    transition: none;
+  }
+}
+
 /* ---------- mobil ---------- */
 @media (max-width: 1180px) {
   html {

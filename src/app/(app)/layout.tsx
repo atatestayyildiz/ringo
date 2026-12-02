@@ -5,6 +5,7 @@ import { CallbackReminder } from "@/components/shell/CallbackReminder";
 import { MadeBy } from "@/components/shell/MadeBy";
 import { MainNav, type NavKey } from "@/components/shell/MainNav";
 import { MobileMenu } from "@/components/shell/MobileMenu";
+import { Sidebar } from "@/components/shell/Sidebar";
 import { UserMenu } from "@/components/shell/UserMenu";
 import { messengerNav } from "@/components/mesajlar/data";
 import { ToastProvider } from "@/components/ui";
@@ -38,6 +39,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <ToastProvider>
       <DoorProvider brandName={brandName} logoUrl={logoUrl}>
       {brandCss ? <style>{`:root{--brand:${brandCss}}`}</style> : null}
+      <Sidebar
+        visible={visible}
+        badges={badges}
+        brandName={brandName}
+        logoUrl={logoUrl}
+        mark={mark}
+        name={member.full_name}
+        roleLabel={isManager ? "Yönetici" : "Çalışan"}
+        signOutAction={signOutAction}
+      />
       <header className="top">
         <div className="top-in">
           <MobileMenu visible={visible} badges={badges} signOutAction={signOutAction} />
@@ -65,9 +76,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </header>
       <CallbackReminder memberId={member.id} />
       <AutoLock sessionKey={user.last_sign_in_at ?? user.id} />
-      <div className="app">
-        <main>{children}</main>
-        <MadeBy />
+      <div className="with-side">
+        <div className="app">
+          <main>{children}</main>
+          <div className="foot-madeby">
+            <MadeBy />
+          </div>
+        </div>
       </div>
       </DoorProvider>
     </ToastProvider>

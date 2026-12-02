@@ -58,3 +58,14 @@
   height: 16px;
   border-radius: 4px;
 }
+
+/* kenar menüde: küçük, ortalı; daraltılmışsa yalnız Ringo simgesi */
+.compact {
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 4px 0;
+}
+:global(html[data-side="c"]) .compact .link,
+:global(html[data-side="c"]) .compact .productText {
+  display: none;
+}

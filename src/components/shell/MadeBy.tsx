@@ -31,13 +31,13 @@ function openInBrowser(e: React.MouseEvent<HTMLAnchorElement>) {
  * Sabit üretici imzası. Müşterinin mağaza markası değildir ve tenant_settings'ten gelmez;
  * CLAUDE.md'deki "marka kodda sabit yazılmaz" kuralı mağaza markası içindir, bu imza istisnadır.
  */
-export function MadeBy() {
+export function MadeBy({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={s.madeby}>
+    <div className={compact ? `${s.madeby} ${s.compact}` : s.madeby}>
       <span className={s.product}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/ringo-64.png" alt="" aria-hidden="true" width={16} height={16} />
-        Ringo bir
+        <span className={s.productText}>Ringo bir</span>
       </span>
       <a
         className={s.link}

@@ -1,0 +1,192 @@
+/* Masaüstü kenar menü. Mobilde (1180px ve altı) hiç görünmez. Daralma: html[data-side="c"]. */
+.side {
+  display: none;
+}
+@media (min-width: 1181px) {
+  .side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    width: var(--side-w);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 12px 14px;
+    background: var(--surface);
+    box-shadow: 10px 0 24px -18px color-mix(in srgb, var(--ink) 30%, transparent);
+    overflow: hidden;
+    transition: width 0.18s ease;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px;
+    min-height: 40px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+    text-decoration: none;
+    flex: none;
+  }
+  .mark {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .mark:has(img) {
+    background: transparent;
+  }
+  .mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .brandName {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 4px;
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .groupTitle {
+    padding: 0 12px 6px;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    font-weight: 550;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .link:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .link[aria-current="page"] {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .link:focus-visible,
+  .collapse:focus-visible,
+  .brand:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  .link :global(.i) {
+    flex: none;
+  }
+  .linkText {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .link :global(.nav-badge) {
+    margin-left: auto;
+  }
+  .bottom {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .collapse {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-3);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .collapse:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .collapseIcon {
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  /* daraltılmış: yalnız ikonlar */
+  :global(html[data-side="c"]) .side {
+    padding-inline: 10px;
+  }
+  :global(html[data-side="c"]) .side :global(.sb-text) {
+    display: none;
+  }
+  :global(html[data-side="c"]) .brand {
+    justify-content: center;
+    padding: 0;
+  }
+  :global(html[data-side="c"]) .link,
+  :global(html[data-side="c"]) .collapse {
+    justify-content: center;
+    padding: 0;
+  }
+  :global(html[data-side="c"]) .collapseIcon {
+    transform: scaleX(-1);
+  }
+  :global(html[data-side="c"]) .link :global(.nav-badge) {
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    margin: 0;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+  :global(html[data-side="c"]) .group + .group {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side {
+    transition: none;
+  }
+}

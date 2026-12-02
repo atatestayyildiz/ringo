@@ -149,3 +149,42 @@
     transition: none;
   }
 }
+
+/* kenar menü yerleşimi: tam genişlik tetikleyici, menü yukarı açılır */
+.rootSide {
+  width: 100%;
+}
+.triggerSide {
+  width: 100%;
+  min-width: 0;
+  box-shadow: none;
+  background: var(--surface-2);
+  border-radius: 20px;
+}
+.who {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.who b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.chevSide {
+  flex: none;
+  transform: rotate(180deg);
+}
+.triggerSide[aria-expanded="true"] .chevSide {
+  transform: none;
+}
+:global(html[data-side="c"]) .triggerSide {
+  justify-content: center;
+  padding: 4px;
+  background: transparent;
+}
+.menuSide {
+  right: auto;
+  left: 0;
+  top: auto;
+  bottom: calc(100% + 12px);
+  align-items: flex-start;
+}
