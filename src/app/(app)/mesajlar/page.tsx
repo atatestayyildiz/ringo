@@ -47,7 +47,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ k
   }
 
   return (
-    <MessagesView
+    <div className="msg-page">
+      <div className="page-head">
+        <h1>Mesajlar</h1>
+        <p>Facebook sayfasına gelen Messenger mesajları. Müşterinin son mesajından sonra 24 saat içinde cevap yazabilirsin.</p>
+      </div>
+      <MessagesView
       initialThreads={threads}
       initialHasMoreThreads={list.hasMore}
       initialSelectedId={selectedId}
@@ -58,6 +63,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ k
       meId={member.id}
       quickReplies={quickReplies}
       serverNow={serverClock()}
-    />
+      />
+    </div>
   );
 }

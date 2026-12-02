@@ -7,13 +7,24 @@
   display: none;
 }
 
-.msg-shell {
+/* Sayfa: diğer sayfalar gibi başlık + açıklama, altında kalan yüksekliği dolduran mesaj kutusu. */
+.msg-page {
   --msg-h: calc(var(--msg-vh, 100dvh) - var(--header-h) - 28px);
+  display: flex;
+  flex-direction: column;
+  height: var(--msg-h);
+  min-height: 560px;
+}
+.msg-page > .page-head {
+  flex: none;
+}
+
+.msg-shell {
   display: grid;
   grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
   gap: 16px;
-  height: var(--msg-h);
-  min-height: 460px;
+  flex: 1;
+  min-height: 400px;
 }
 
 /* ---------- sol: liste ---------- */
@@ -502,8 +513,14 @@
   }
 }
 @media (max-width: 760px) {
-  .msg-shell {
+  .msg-page {
     --msg-h: calc(var(--msg-vh, 100dvh) - var(--header-h) - 16px);
+  }
+  /* telefonda sohbet açıkken başlık yer kaplamasın */
+  .msg-page:has(.msg-shell[data-view="chat"]) > .page-head {
+    display: none;
+  }
+  .msg-shell {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }

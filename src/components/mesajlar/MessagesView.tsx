@@ -471,11 +471,12 @@ export function MessagesView({
 
   useEffect(() => {
     const vv = window.visualViewport;
-    const shell = shellRef.current;
-    if (!vv || !shell) return;
+    // Yükseklik sayfa sarmalayıcısına (başlık + kutu) uygulanır; sarmalayıcı yoksa kutunun kendisine.
+    const target = (shellRef.current?.closest(".msg-page") as HTMLElement | null) ?? shellRef.current;
+    if (!vv || !target) return;
     const apply = () => {
-      if (window.matchMedia("(max-width: 1180px)").matches) shell.style.setProperty("--msg-vh", `${vv.height}px`);
-      else shell.style.removeProperty("--msg-vh");
+      if (window.matchMedia("(max-width: 1180px)").matches) target.style.setProperty("--msg-vh", `${vv.height}px`);
+      else target.style.removeProperty("--msg-vh");
     };
     apply();
     vv.addEventListener("resize", apply);
