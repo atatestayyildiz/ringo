@@ -111,7 +111,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             .select("id, category_id, brand, model, attrs, is_active, qty_on_hand")
             .order("brand_norm")
             .order("model_norm")
-            .limit(500);
+            .limit(1000);
           return kat ? q.eq("category_id", kat) : q;
         })()
       : Promise.resolve(null),
