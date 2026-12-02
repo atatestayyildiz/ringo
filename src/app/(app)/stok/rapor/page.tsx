@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { resolvePeriod } from "@/components/stok/rapor/period";
 import { PeriodBar, RaporView } from "@/components/stok/rapor/RaporView";
 import type { Report } from "@/components/stok/rapor/types";
@@ -26,7 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <div className="page-head">
         <h1>Stok raporu</h1>
         <p>
-          Alış, satış ve kâr. <Link prefetch={false} href="/stok">Stoka dön</Link>
+          Alış, satış ve kâr.
         </p>
       </div>
       <PeriodBar period={period} />

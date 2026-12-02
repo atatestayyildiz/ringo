@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { StokAyarlar } from "@/components/stok/ayarlar/StokAyarlar";
 import type { CategoryRow, FieldRow } from "@/components/stok/ayarlar/shared";
 import { Card, EmptyState } from "@/components/ui";
@@ -40,10 +39,7 @@ export default async function Page() {
       <div className="page-head">
         <h1>Stok ayarları</h1>
         <p>
-          Kategorileri ve her kategorinin ek alanlarını düzenleyin.{" "}
-          <Link prefetch={false} href="/stok">
-            Stoka dön
-          </Link>
+          Kategorileri ve her kategorinin ek alanlarını düzenleyin.
         </p>
       </div>
       <StokAyarlar categories={(catRes.data ?? []) as CategoryRow[]} fields={(fieldRes.data ?? []) as FieldRow[]} />

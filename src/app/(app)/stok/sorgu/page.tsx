@@ -31,10 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <div className="page-head">
         <h1>Stok sorgusu</h1>
         <p>
-          IMEI, marka model, cari, perakende alıcı ya da müşteri adı ve telefonuyla arayın.{" "}
-          <Link prefetch={false} href="/stok">
-            Stoka dön
-          </Link>
+          IMEI, marka model, cari, perakende alıcı ya da müşteri adı ve telefonuyla arayın.
         </p>
       </div>
       <form className="sk-search" role="search" action="/stok/sorgu" method="get">

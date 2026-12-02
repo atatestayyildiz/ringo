@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CariListe } from "@/components/stok/cariler/CariListe";
 import type { PartyRow } from "@/components/stok/cariler/shared";
 import { Card, EmptyState } from "@/components/ui";
@@ -72,10 +71,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <div className="page-head">
         <h1>Cariler</h1>
         <p>
-          Tedarikçi ve toptan alıcılar tek listede. Bir cari hem satabilir hem alabilir.{" "}
-          <Link prefetch={false} href="/stok">
-            Stoka dön
-          </Link>
+          Tedarikçi ve toptan alıcılar tek listede. Bir cari hem satabilir hem alabilir.
         </p>
       </div>
       <CariListe parties={shown} q={q} more={more} openId={acik || undefined} />

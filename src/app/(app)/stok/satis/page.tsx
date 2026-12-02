@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SatisForm } from "@/components/stok/satis/SatisForm";
 import type { CategoryOpt, PartyOpt, StockItem } from "@/components/stok/satis/shared";
 import "@/components/stok/satis/satis.css";
@@ -64,10 +63,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <div className="page-head">
         <h1>Satış yap</h1>
         <p>
-          Cihazı IMEI ile yazın ya da stoktan seçin, fiyatı girin.{" "}
-          <Link prefetch={false} href="/stok">
-            Stoka dön
-          </Link>
+          Cihazı IMEI ile yazın ya da stoktan seçin, fiyatı girin.
         </p>
       </div>
       <SatisForm

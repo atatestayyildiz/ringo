@@ -88,10 +88,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             {unit.brand} {unit.model}
           </h1>
           <p>
-            <Link prefetch={false} href="/stok">
-              Stoka dön
-            </Link>
-            {" · "}
             <Link prefetch={false} href="/stok/islemler">
               İşlemler
             </Link>

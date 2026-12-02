@@ -49,10 +49,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     <div className="page-head">
       <h1>Alış yap</h1>
       <p>
-        Cihazın nereden geldiğini seçin; kayıt tek seferde yapılır.{" "}
-        <Link prefetch={false} href="/stok">
-          Stoka dön
-        </Link>
+        Cihazın nereden geldiğini seçin; kayıt tek seferde yapılır.
       </p>
     </div>
   );
