@@ -5,6 +5,9 @@ White label müşteri takip sistemi (telefon mağazası, Meta lead arama akış�
 ## Yığın
 Next.js App Router + TypeScript strict + Tailwind v4 + Supabase (`@supabase/ssr`). Yerel DB: `npx supabase start` (Docker). Testler: `npx supabase test db` (pgTAP), `npm test` (Vitest), `npm run e2e` (Playwright).
 
+## Yayın (canlı)
+Canlı: https://ringo.bireyiletisim.com = Hostinger VPS (Docker + Caddy, `/opt/ringo`), Vercel DEĞİL; `git push` canlıyı güncellemez. Uygulama: `deploy/vps/derle.ps1 -EnvFile .env.sunucu` → `deploy/vps/yayinla.ps1` (sunucu `.env`'ine dokunmaz; değiştirmek için `-EnvFile .env.sunucu`) (SSH anahtarı `~/.ssh/ringo_vps_ed25519`). DB: `npx supabase db push` (önce `--dry-run`). Ayrıntı: Beyin `telefoncu.md`.
+
 ## Kurallar
 - İş kuralı (deneme sayacı, havuz, dağıtım, yetki) yalnız veritabanı fonksiyonlarında. Arayüz RPC çağırır, kuralı tekrar yazmaz.
 - Her tabloda `tenant_id`; RLS kapalı tablo olmaz. Service role anahtarı yalnız sunucuda.
