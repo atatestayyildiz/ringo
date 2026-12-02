@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { markReleaseNoteReadAction } from "@/app/(app)/release-actions";
 import { Button } from "@/components/ui";
 import s from "./ReleaseNotes.module.css";
@@ -85,7 +86,8 @@ export function ReleaseNotes({ noteId, title, items }: { noteId: string; title: 
     });
 
   if (!open) return null;
-  return (
+  // body'ye taşınır: ana içerik kendi katman bağlamında olduğu için sabit kenar menü karartmanın üstünde kalıyordu.
+  return createPortal(
     <div className={s.wrap}>
       <div ref={ref} className={s.dialog} role="dialog" aria-modal="true" aria-labelledby="yenilikler-baslik" tabIndex={-1}>
         <div className={s.head}>
@@ -119,6 +121,7 @@ export function ReleaseNotes({ noteId, title, items }: { noteId: string; title: 
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
