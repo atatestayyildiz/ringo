@@ -1,0 +1,265 @@
+/* Stok ana sayfası: bugun.html dili. globals.css'e dokunmadan, sk- önekiyle. */
+
+.sk-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.sk-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sk-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* ---------- sayı kartları ---------- */
+.sk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sk-stat {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+.sk-stat b {
+  display: block;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.sk-stat span {
+  font-size: 13px;
+  color: var(--ink-2);
+  font-weight: 550;
+}
+.sk-stat em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+/* ---------- sorgu kutusu ---------- */
+.sk-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.sk-search .input {
+  flex: 1;
+  padding: 11px 14px;
+  font-size: 14px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- sekmeler ve kategori hapları ---------- */
+.sk-tabs,
+.sk-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sk-tab,
+.sk-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.sk-tab:hover,
+.sk-pill:hover {
+  background: var(--surface-2);
+}
+.sk-tab[aria-current="page"],
+.sk-pill[aria-current="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.sk-pill {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+.sk-pill[aria-current="true"] {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ---------- satır listesi ---------- */
+.sk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sk-muted {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  margin: 0;
+}
+.sk-empty-line {
+  padding: 24px 8px;
+  color: var(--ink-3);
+  text-align: center;
+}
+.sk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sk-colhead,
+.sk-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.6fr) minmax(140px, 1.2fr) minmax(90px, 0.9fr) 110px 130px minmax(100px, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.sk-colhead {
+  padding: 0 8px 10px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-3);
+}
+.sk-colhead-p,
+.sk-row-p {
+  grid-template-columns: minmax(200px, 2fr) minmax(120px, 1fr) 100px;
+}
+.sk-row {
+  width: 100%;
+  padding: 12px 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sk-list li:first-child .sk-row {
+  border-top-color: transparent;
+}
+.sk-row:hover {
+  background: var(--surface-2);
+}
+.sk-row-static {
+  cursor: default;
+}
+.sk-row-static:hover {
+  background: none;
+}
+.sk-main b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-cell {
+  font-size: 13px;
+  color: var(--ink-2);
+  font-weight: 550;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-cell small {
+  display: none;
+}
+.sk-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.sk-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.sk-pager-links {
+  display: flex;
+  gap: 8px;
+}
+
+.sk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .sk-colhead {
+    display: none;
+  }
+  .sk-row,
+  .sk-row-p {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    padding: 14px 12px;
+    background: var(--surface-2);
+    border: 0;
+    margin-bottom: 8px;
+  }
+  .sk-list li:first-child .sk-row {
+    border-top-color: transparent;
+  }
+  .sk-main {
+    grid-column: 1 / -1;
+  }
+  .sk-cell small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .sk-cell:empty {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .sk-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .sk-stat {
+    padding: 12px 16px;
+  }
+  .sk-stat b {
+    font-size: 24px;
+  }
+  .sk-search {
+    flex-direction: column;
+  }
+}
