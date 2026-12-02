@@ -1,0 +1,193 @@
+/*
+ * Stok masaüstü çalışma alanı (tek bakışta, sayfa kaydırmadan). Tüm stok sayfaları bu sınıfları kullanır.
+ *  .stk-shell            : stok layout sarmalayıcısı (layout.tsx). Masaüstünde .app 1280 sınırı kalkar.
+ *  .stk-head             : tek satır başlık: solda h1 + kısa açıklama, ortada StokNav, sağda birincil düğmeler.
+ *  .stk-ws-3             : form çalışma alanı: sol 340 (kaynak/alıcı) · orta esnek (satırlar) · sağ 320 (özet + Kaydet)
+ *  .stk-ws-2             : ana + sağ ayrıntı bölmesi (420)
+ *  .stk-ws-side          : sol süzgeç/liste (280) + ana
+ *  .stk-pane             : kart bölme; .stk-pane-sticky yapışkan; .stk-scroll iç kaydırma (sayfa kaymaz)
+ *  .stk-table            : sıkı tablo (satır 40px), başlık yapışkan
+ *  .stk-kpis             : küçük sayı şeridi (başlık satırında ya da bölme üstünde)
+ * 1180px ve altı: hepsi tek sütun, iç kaydırma kapanır (mobil doğal akış).
+ */
+@media (min-width: 1181px) {
+  .app:has(.stk-shell) {
+    max-width: none;
+    padding-bottom: 16px;
+  }
+}
+
+.stk-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  --stk-top: 132px; /* başlık satırı + kenar boşlukları; iç kaydırma yüksekliği bundan hesaplanır */
+}
+
+.stk-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  min-height: 52px;
+}
+.stk-head h1 {
+  font-size: 26px;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.stk-head .stk-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.stk-head .stk-head-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stk-ws-3,
+.stk-ws-2,
+.stk-ws-side {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+.stk-ws-3 > *,
+.stk-ws-2 > *,
+.stk-ws-side > * {
+  min-width: 0;
+}
+
+.stk-pane {
+  background: var(--surface);
+  border-radius: var(--radius-card, 22px);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.stk-pane > h2,
+.stk-pane-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.stk-kpis {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stk-kpi {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 8px 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+}
+.stk-kpi span {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.stk-kpi strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stk-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+.stk-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.stk-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.stk-table tr[data-selected="true"] td,
+.stk-table tbody tr:hover td {
+  background: var(--surface-2);
+}
+.stk-table tbody tr[data-clickable="true"] {
+  cursor: pointer;
+}
+.stk-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stk-empty {
+  padding: 24px 8px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+@media (min-width: 1181px) {
+  .stk-ws-3 {
+    grid-template-columns: 340px minmax(0, 1fr) 320px;
+  }
+  .stk-ws-2 {
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+  .stk-ws-side {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .stk-pane-sticky {
+    position: sticky;
+    top: 12px;
+  }
+  /* Bölme yüksekliği ekranla sınırlı; içerik kendi içinde kayar, sayfa kaymaz */
+  .stk-fill {
+    height: calc(100vh - var(--stk-top));
+    min-height: 420px;
+  }
+  .stk-scroll {
+    overflow: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  .stk-fill-max {
+    max-height: calc(100vh - var(--stk-top));
+  }
+}
+
+@media (max-width: 1180px) {
+  .stk-ws-3,
+  .stk-ws-2,
+  .stk-ws-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stk-head h1 {
+    font-size: 24px;
+  }
+  .stk-table {
+    font-size: 13px;
+  }
+}
