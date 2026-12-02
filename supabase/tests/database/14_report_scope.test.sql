@@ -90,7 +90,7 @@ select is((select public.report_range(public.tr_today(), public.tr_today()) ->> 
           '30000000-0000-4000-8000-0000000000e2', 'kapsam: üye kapsamı çağıranın kendisi');
 select is((select public.report_range(public.tr_today(), public.tr_today()) -> 'totals'),
           '{"attempts":2,"customers_called":2,"reached":1,"appointments":1,"visited":1,"applied":0,"approved":0,
-            "completed":1,"rejected":0,"not_interested":0,"disqualified":0,"pooled":1,"unreachable":0,
+            "completed":1,"rejected":0,"not_interested":0,"thinking":0,"declined":0,"disqualified":0,"pooled":1,"unreachable":0,
             "new_customers":2,"assigned":2}'::jsonb,
           'kapsam: ajanın totals yalnız kendi (atanan, aranan, ulaşılan, gelen, tamamlanan)');
 select is((select public.report_range(public.tr_today(), public.tr_today()) -> 'rates'),
@@ -183,7 +183,7 @@ select is((select public.report_range_member(public.tr_today(), public.tr_today(
           'member', 'yönetici: Ben görünümü üye kapsamı');
 select is((select public.report_range_member(public.tr_today(), public.tr_today(), '30000000-0000-4000-8000-0000000000e1') -> 'totals'),
           '{"attempts":0,"customers_called":0,"reached":0,"appointments":0,"visited":1,"applied":0,"approved":0,
-            "completed":1,"rejected":1,"not_interested":0,"disqualified":0,"pooled":0,"unreachable":0,
+            "completed":1,"rejected":1,"not_interested":0,"thinking":0,"declined":0,"disqualified":0,"pooled":0,"unreachable":0,
             "new_customers":0,"assigned":0}'::jsonb,
           'yönetici: Ben görünümü kendi işaretlediği aşamalar');
 select is((select jsonb_array_length(public.report_range_member(public.tr_today(), public.tr_today(), '30000000-0000-4000-8000-0000000000e1') -> 'by_member')),

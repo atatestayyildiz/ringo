@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(32);
+select plan(33);
 
 -- ---------------------------------------------------------------------------
 -- Fixture (postgres olarak)
@@ -108,8 +108,11 @@ select is((select count(*)::int from public.pipeline_events
           1, 'randevu: pipeline_events satırı');
 
 -- not_interested, disqualified, wrong_number
-select is((select call_status || '/' || pipeline_stage from public.log_call('40000000-0000-4000-8000-000000000004', 'not_interested')),
-          'done/not_interested', 'ilgilenmiyor: done + not_interested');
+-- Huni v2 (20261202000200): telefonda ilgilenmiyor huniye sokmaz, yalnız aramayı kapatır
+select is((select call_status || '/' || coalesce(pipeline_stage, 'yok') from public.log_call('40000000-0000-4000-8000-000000000004', 'not_interested')),
+          'done/yok', 'ilgilenmiyor: done, huni aşaması yazılmaz');
+select is((select count(*)::int from public.pipeline_events where customer_id = '40000000-0000-4000-8000-000000000004'),
+          0, 'ilgilenmiyor: pipeline_events yazılmaz');
 select is((select call_status from public.log_call('40000000-0000-4000-8000-000000000005', 'disqualified', 'icra var')),
           'disqualified', 'uygun değil: disqualified');
 select is((select call_status from public.log_call('40000000-0000-4000-8000-000000000006', 'wrong_number')),
