@@ -20,7 +20,7 @@ export const NOTE_ITEMS: NoteItem[] = [
   },
   {
     title: "Randevuya gelmeyenler",
-    text: "Randevu gününden 7 gün geçip dükkana gelmeyen müşteri yeniden aranacaklar listesine döner. Bugün'de Gecikenler etiketiyle ayrı görünür, satırında Randevuya gelmedi yazar. Bu dönüş arama hakkından düşmez. Birikmiş yaklaşık 1100 kişi var. Her sabah randevusu en eski olan 50 kişi listeye eklenir; bugün ilk 50 kişi eklendi. Liste yaklaşık 3 haftada erir.",
+    text: "Randevu gününden 7 gün geçip dükkana gelmeyen müşteri yeniden aranacaklar listesine döner. Bugün'de Gecikenler etiketiyle ayrı görünür, satırında Randevuya gelmedi yazar. Bu dönüş arama hakkından düşmez. Birikmiş yaklaşık 1100 kişi var. Her sabah dağıtımla birlikte randevusu en eski olan 50 kişi listeye eklenir; ilk 50 kişi 2 Aralık akşamı eklendi. Liste yaklaşık 3 haftada erir.",
   },
   {
     title: "Mesajlar",
