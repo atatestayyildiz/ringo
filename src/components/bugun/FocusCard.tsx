@@ -17,6 +17,7 @@ import { Avatar, Button, Chip } from "@/components/ui";
 import { formatPhone, relativeTime, telLink, waLink } from "@/lib/format";
 import {
   isCallOpen,
+  MISSED_LABEL,
   logText,
   type Item,
   type Outcome,
@@ -148,6 +149,7 @@ export function FocusCard({
             </Chip>
           ) : null}
           {item.archive ? <Chip color="var(--c-retry)">Geçmiş dönem</Chip> : null}
+          {item.origin === "missed" ? <Chip color="var(--c-bad)">{MISSED_LABEL}</Chip> : null}
           {amount ? (
             <Chip>
               Tutar {amount.value}

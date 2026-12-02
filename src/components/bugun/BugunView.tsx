@@ -28,6 +28,7 @@ import {
   isCallOpen,
   isDeferred,
   logText,
+  MISSED_LABEL,
   ORIGIN_LABEL,
   toneOf,
   type BirthdayInfo,
@@ -382,7 +383,7 @@ export function BugunView(props: Props) {
 
   const matches = (i: Item) => filter === null || toneOf(i.status) === filter;
   const retryItems = items.filter((i) => i.status === "retry");
-  // Sıra kaynağa göre gruplanır (yeni, havuzdan dönen, geçmiş dönem); grup içinde duruma göre.
+  // Sıra kaynağa göre gruplanır (yeni, havuzdan dönen, geciken, geçmiş dönem); grup içinde duruma göre.
   // items sırası değişmez: gün şeridi numaraları ve sonraki müşteri seçimi ona bağlı.
   const queue = groupByOrigin(
     items.filter((i) => matches(i) && (originFilter === null || i.origin === originFilter)).sort((a, b) => {
@@ -666,6 +667,7 @@ export function BugunView(props: Props) {
                         <b>{x.name}</b>
                       </CardLink>
                       <span>
+                        {x.origin === "missed" ? <i className={styles.missedHap}>{MISSED_LABEL}</i> : null}
                         {x.operator ? <OperatorLogo operator={x.operator} /> : null}
                         {x.operator && (x.owner ?? x.appliedLabel) ? " · " : null}
                         {x.owner ?? x.appliedLabel}

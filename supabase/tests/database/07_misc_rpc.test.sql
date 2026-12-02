@@ -39,12 +39,12 @@ select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000
 set local role authenticated;
 
 select is(public.rules_summary_text(),
-  'Ulaşılamayan müşteri aynı gün tekrar aranır. 3 başarısız denemeden sonra havuza düşer ve 7 gün sonra listeye geri çıkar. Havuza en fazla 2 kez düşer, sonra ''ulaşılamadı'' olarak kapanır.',
+  'Ulaşılamayan müşteri aynı gün tekrar aranır. 3 başarısız denemeden sonra havuza düşer ve 7 gün sonra listeye geri çıkar. Havuza en fazla 2 kez düşer, sonra ''ulaşılamadı'' olarak kapanır. Randevusundan 7 gün geçip gelmeyen müşteri yeniden aranacaklara döner.',
   'rules_summary_text varsayılan ayarlarla örnek metni üretir');
 
 update public.tenant_settings set max_attempts = 4, pool_wait_days = 10, max_rounds = 1;
 select is(public.rules_summary_text(),
-  'Ulaşılamayan müşteri aynı gün tekrar aranır. 4 başarısız denemeden sonra havuza düşer ve 10 gün sonra listeye geri çıkar. Havuza en fazla 1 kez düşer, sonra ''ulaşılamadı'' olarak kapanır.',
+  'Ulaşılamayan müşteri aynı gün tekrar aranır. 4 başarısız denemeden sonra havuza düşer ve 10 gün sonra listeye geri çıkar. Havuza en fazla 1 kez düşer, sonra ''ulaşılamadı'' olarak kapanır. Randevusundan 7 gün geçip gelmeyen müşteri yeniden aranacaklara döner.',
   'rules_summary_text ayar değişikliğini yansıtır');
 
 select results_eq($$select customer_id, days_left from public.upcoming_birthdays()$$,

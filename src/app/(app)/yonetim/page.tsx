@@ -12,7 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Yönetim" };
 
-type FeedItem = { id: string; at: string; who: string; customer: string; what: string; customerId: string; memberId: string };
+type FeedItem = { id: string; at: string; who: string; customer: string; what: string; customerId: string; memberId: string | null };
 
 function parseDay(raw: string | undefined, today: string): string {
   if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return today;
@@ -125,7 +125,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ g
       at: e.created_at ?? "",
       memberId: e.member_id,
       customerId: e.customer_id,
-      who: firstName(members.get(e.member_id)?.full_name),
+      // Üyesiz olay sistemin (geciken randevu dönüşü)
+      who: e.member_id ? firstName(members.get(e.member_id)?.full_name) : "Sistem",
       customer: shortName(customers.get(e.customer_id)),
       what: `Aşama: ${STAGE_LABEL[e.stage] ?? e.stage}`,
     })),

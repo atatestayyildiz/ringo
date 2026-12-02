@@ -491,7 +491,8 @@ type TimelineItem = {
   key: string;
   kind: "call" | "stage" | "note";
   at: string;
-  memberId: string;
+  /** null: sistem olayı (geciken randevu dönüşü) */
+  memberId: string | null;
   title: string;
   note: string | null;
   extra?: string;
@@ -545,7 +546,10 @@ function Timeline({ customerId, members }: { customerId: string; members: Member
           kind: "stage" as const,
           at: s.created_at ?? "",
           memberId: s.member_id,
-          title: `Aşama: ${STAGE_LABEL[s.stage] ?? s.stage}`,
+          title:
+            s.stage === "missed_appointment"
+              ? "Randevuya gelmedi, aranacaklara döndü"
+              : `Aşama: ${STAGE_LABEL[s.stage] ?? s.stage}`,
           note: s.note,
         })),
         ...(notes.data ?? []).map((n) => ({
@@ -574,7 +578,7 @@ function Timeline({ customerId, members }: { customerId: string; members: Member
         <li key={it.key} data-k={it.kind}>
           <b>{it.title}</b>
           <small>
-            {memberName(members, it.memberId) || "Bilinmiyor"}, {it.at ? formatDateTime(it.at) : ""}
+            {it.memberId ? memberName(members, it.memberId) || "Bilinmiyor" : "Sistem"}, {it.at ? formatDateTime(it.at) : ""}
           </small>
           {it.extra ? <small>{it.extra}</small> : null}
           {it.note ? <p>{it.note}</p> : null}

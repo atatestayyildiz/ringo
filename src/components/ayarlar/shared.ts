@@ -82,7 +82,7 @@ export function parseHm(raw: string): { hour: number; minute: number } | null {
 
 /** rules_summary_text() ile aynı cümle kalıbı (canlı önizleme). */
 export function rulesSummary(v: Pick<RulesValues, "max_attempts" | "pool_wait_days" | "max_rounds">): string {
-  return `Ulaşılamayan müşteri aynı gün tekrar aranır. ${v.max_attempts} başarısız denemeden sonra havuza düşer ve ${v.pool_wait_days} gün sonra listeye geri çıkar. Havuza en fazla ${v.max_rounds} kez düşer, sonra 'ulaşılamadı' olarak kapanır.`;
+  return `Ulaşılamayan müşteri aynı gün tekrar aranır. ${v.max_attempts} başarısız denemeden sonra havuza düşer ve ${v.pool_wait_days} gün sonra listeye geri çıkar. Havuza en fazla ${v.max_rounds} kez düşer, sonra 'ulaşılamadı' olarak kapanır. Randevusundan 7 gün geçip gelmeyen müşteri yeniden aranacaklara döner.`;
 }
 
 export const HEX_RE = /^#[0-9a-fA-F]{6}$/;

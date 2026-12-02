@@ -68,22 +68,34 @@ export function isDeferred(
 
 export type LogEntry ={ outcome: string; note: string | null };
 
-export type Origin = "new" | "pool" | "archive";
+export type Origin = "new" | "pool" | "missed" | "archive";
 
-export const ORIGIN_ORDER: Origin[] = ["new", "pool", "archive"];
+export const ORIGIN_ORDER: Origin[] = ["new", "pool", "missed", "archive"];
 
 export const ORIGIN_LABEL: Record<Origin, string> = {
   new: "Yeni müşteriler",
   pool: "Havuzdan dönenler",
+  missed: "Gecikenler",
   archive: "Geçmiş dönem",
 };
 
+/** Randevusundan 7 gün geçip gelmediği için aranacaklara dönen müşterinin satır hapı. */
+export const MISSED_LABEL = "Randevuya gelmedi";
+
 /**
- * Müşteri listeye nereden geldi. Bugün havuza düşen yeni müşteri pool_count'u bir artırdığı için
- * havuzdaki kayıtta bir eksiği sayılır: yeni müşteri gün içinde "havuzdan dönen"e kaymaz.
+ * Müşteri listeye nereden geldi. Öncelik: geçmiş dönem, Gecikenler (returned_reason 'missed_appointment';
+ * DB yeniden huniye girince ya da arama kapanınca temizler), havuzdan dönenler, yeni.
+ * Bugün havuza düşen yeni müşteri pool_count'u bir artırdığı için havuzdaki kayıtta bir eksiği sayılır:
+ * yeni müşteri gün içinde "havuzdan dönen"e kaymaz.
  */
-export function originOf(c: { archive: boolean; status: CallStatus; poolCount: number }): Origin {
+export function originOf(c: {
+  archive: boolean;
+  status: CallStatus;
+  poolCount: number;
+  returnedReason?: string | null;
+}): Origin {
   if (c.archive) return "archive";
+  if (c.returnedReason === "missed_appointment") return "missed";
   const before = c.status === "pool" ? c.poolCount - 1 : c.poolCount;
   return before > 0 ? "pool" : "new";
 }
@@ -106,7 +118,7 @@ export type Item = {
   amount: string | null;
   /** Geçmiş dönem müşterisi (kapanmış kayıttan alındı); bugünkü form müşterisi sayılmaz */
   archive: boolean;
-  /** Listeye nereden geldi: yeni başvuru, havuzdan dönüş ya da geçmiş dönem */
+  /** Listeye nereden geldi: yeni başvuru, havuzdan dönüş, randevuya gelmeyen ya da geçmiş dönem */
   origin: Origin;
   appliedLabel: string | null;
   status: CallStatus;
