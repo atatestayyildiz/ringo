@@ -661,26 +661,6 @@
   border-radius: 16px;
   background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 7px);
 }
-.mu-fold-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  border: 0;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  border-radius: 999px;
-  padding: 14px 20px;
-  font-weight: 650;
-  font-size: 14.5px;
-}
-.mu-fold-body {
-  display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  padding: 14px 2px 4px;
-  max-width: 100%;
-}
 
 /* ---------- içe aktar ---------- */
 .mu-drop {

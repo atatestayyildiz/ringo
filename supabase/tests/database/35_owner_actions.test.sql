@@ -31,8 +31,8 @@ select ok(not has_table_privilege('authenticated', 'public.customer_notes', 'INS
 -- Ajan Bir: kendi müşterisi, bugünkü listede değil
 select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000000e2","role":"authenticated"}', true);
 set local role authenticated;
-select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f1', 'visited', 'geldi')).pipeline_stage,
-          'visited', 'sahip, listede olmayan müşterinin aşamasını değiştirir');
+select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f1', 'thinking', 'geldi')).pipeline_stage,
+          'thinking', 'sahip, listede olmayan müşterinin aşamasını değiştirir');
 select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f1', 'appointment')).pipeline_stage,
           'appointment', 'sahip randevu aşamasına geri alır');
 select is((public.set_appointment('40000000-0000-4000-8000-0000000000f1', public.tr_today() + 1, null)).appointment_day,
@@ -41,19 +41,19 @@ select is((public.add_customer_note('40000000-0000-4000-8000-0000000000f2', '  h
           'havuzdaki müşteriye not', 'sahip kapalı/havuzdaki müşteriye not ekler (boşluk kırpılır)');
 select throws_ok($$select public.add_customer_note('40000000-0000-4000-8000-0000000000f2', '   ')$$,
           '22023', 'Not boş olamaz.', 'boş not reddedilir');
-select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f3', 'visited')).pipeline_stage,
-          'visited', 'çalışan başkasının müşterisinde aşama değiştirir');
+select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f3', 'thinking')).pipeline_stage,
+          'thinking', 'çalışan başkasının müşterisinde aşama değiştirir');
 select is((public.add_customer_note('40000000-0000-4000-8000-0000000000f3', 'not')).note,
           'not', 'çalışan başkasının müşterisine not ekler');
-select throws_ok($$select public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f4', 'visited')$$,
+select throws_ok($$select public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f4', 'thinking')$$,
           '42501', 'Müşteri bulunamadı veya bu müşteri için işlem yetkiniz yok.', 'başka mağazanın müşterisinde aşama değişmez');
 reset role;
 
 -- Ajan İki: tümünü görür ama sahibi değil
 select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000000e3","role":"authenticated"}', true);
 set local role authenticated;
-select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f1', 'approved')).pipeline_stage,
-          'approved', 'tümünü gören çalışan da aşama değiştirir');
+select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f1', 'thinking')).pipeline_stage,
+          'thinking', 'tümünü gören çalışan da aşama değiştirir');
 select is((select count(*)::int from public.customer_notes where customer_id = '40000000-0000-4000-8000-0000000000f2'),
           1, 'tümünü gören çalışan notu okur');
 reset role;
@@ -61,8 +61,8 @@ reset role;
 -- Yönetici: herkesin müşterisinde işlem yapar
 select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000000e1","role":"authenticated"}', true);
 set local role authenticated;
-select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f1', 'applied')).pipeline_stage,
-          'applied', 'yönetici başkasının müşterisinde aşama değiştirir');
+select is((public.set_pipeline_stage('40000000-0000-4000-8000-0000000000f1', 'appointment')).pipeline_stage,
+          'appointment', 'yönetici başkasının müşterisinde aşama değiştirir');
 select is((public.add_customer_note('40000000-0000-4000-8000-0000000000f1', 'yönetici notu')).member_id,
           '30000000-0000-4000-8000-0000000000e1'::uuid, 'not yazanın adına kaydedilir');
 reset role;
