@@ -113,12 +113,12 @@ select is((select count(*)::int from pg_class where relnamespace = 'public'::reg
                 or has_table_privilege('authenticated', oid, 'DELETE') or has_table_privilege('authenticated', oid, 'TRUNCATE')
                 or has_table_privilege('anon', oid, 'SELECT') or not has_table_privilege('authenticated', oid, 'SELECT'))),
           0, 'authenticated yalnız select, anon hiçbir şey');
-select is((select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and proname like 'stock\_%'), 20,
-          '20 stok RPC''si');
+select is((select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and proname like 'stock\_%'), 21,
+          '21 stok RPC''si');
 select is((select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and proname like 'stock\_%'
            and prosecdef and 'search_path=public, pg_temp' = any (proconfig)
            and has_function_privilege('authenticated', oid, 'EXECUTE') and not has_function_privilege('anon', oid, 'EXECUTE')),
-          20, 'RPC''ler security definer, search_path sabit, anon kapalı, authenticated açık');
+          21, 'RPC''ler security definer, search_path sabit, anon kapalı, authenticated açık');
 select is((select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and proname like '\_stock\_%'
            and (has_function_privilege('authenticated', oid, 'EXECUTE') or has_function_privilege('anon', oid, 'EXECUTE'))),
           0, 'iç _stock_ fonksiyonları authenticated ve anon için kapalı');

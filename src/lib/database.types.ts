@@ -1763,6 +1763,9 @@ isOneToOne: true
 "stock_customer_history":
 { Args: { "p_customer": string }; Returns: Json
                            },
+"stock_delete_product":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "stock_list_stock":
 { Args: { "p_category"?: string,"p_limit"?: number,"p_offset"?: number }; Returns: Json
                            },
