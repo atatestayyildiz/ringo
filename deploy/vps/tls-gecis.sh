@@ -24,6 +24,11 @@ else
   $ACME --cron >/tmp/tls.log 2>&1 || echo "$(date -Is) acme.sh --cron hata: $(tail -2 /tmp/tls.log | tr '\n' ' ')" >>"$LOG"
 fi
 
+if grep -q "acme.sh --cron hata" <(tail -1 "$LOG" 2>/dev/null) && [ "$(date -r "$LOG" +%F)" = "$(date +%F)" ]; then
+  /opt/ringo/uyari.sh "Ringo: sertifika yenileme hatası" "acme.sh yenileme komutu hata verdi. Ayrıntı: /opt/ringo/tls.log
+$(tail -3 "$LOG")"
+fi
+
 sonra=$(stat -c %Y "$CER" 2>/dev/null || echo 0)
 if [ "$sonra" != "$once" ]; then
   chmod -R a+rX /opt/ringo/acme
@@ -31,4 +36,13 @@ if [ "$sonra" != "$once" ]; then
   sleep 5
   code=$(curl -s -o /dev/null -w '%{http_code}' --resolve "$ALAN:443:127.0.0.1" "https://$ALAN/giris")
   echo "$(date -Is) sertifika yenilendi, Caddy yeniden başladı, giris=$code, $(openssl x509 -in "$CER" -noout -enddate)" >>"$LOG"
+fi
+
+# Bitime 20 günden az kaldıysa mail at (her gün tekrarlar, yenilenene kadar).
+if ! openssl x509 -in "$CER" -noout -checkend $((20*86400)) >/dev/null 2>&1; then
+  /opt/ringo/uyari.sh "Ringo: HTTPS sertifikası 20 günden az kaldı" "ringo.bireyiletisim.com sertifikası yenilenmedi. Bitiş: $(openssl x509 -in "$CER" -noout -enddate | cut -d= -f2)
+Otomatik yenileme çalışmıyor olabilir. Kontrol: /opt/ringo/tls.log, /opt/ringo/tls-gecis.sh
+Son log:
+$(tail -5 "$LOG" 2>/dev/null)"
+  echo "$(date -Is) uyarı maili gönderildi (bitime <20 gün)" >>"$LOG"
 fi
