@@ -151,6 +151,21 @@
     flex: none;
   }
 
+  /* açılırken içerik dar genişlikte yeniden dizilmesin (yazılar bir an alt alta kırılıyordu):
+     açık menüde içerik hep tam genişlikte, genişlik geçişi yalnız görünen kısmı açar. */
+  :global(html:not([data-side="c"])) .side > * {
+    width: calc(248px - 24px);
+    flex-shrink: 0;
+  }
+  :global(html:not([data-side="c"])) .side :global(.sb-text) {
+    animation: sbTextIn 0.22s ease both;
+  }
+  @keyframes sbTextIn {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* daraltılmış: yalnız ikonlar */
   :global(html[data-side="c"]) .side {
     padding-inline: 10px;
@@ -188,5 +203,8 @@
 @media (prefers-reduced-motion: reduce) {
   .side {
     transition: none;
+  }
+  .side :global(.sb-text) {
+    animation: none !important;
   }
 }
