@@ -113,17 +113,18 @@ export function openRefHref(kind: TxKind, id: string): string {
   return `/stok/islemler?ac=${kind === "purchase" ? "alis" : "satis"}:${id}`;
 }
 
-export type Period = "tumu" | "bugun" | "7" | "ay";
+export type Period = "tumu" | "bugun" | "7" | "ay" | "ozel";
 
 export const PERIODS: { value: Period; label: string }[] = [
   { value: "tumu", label: "Tümü" },
   { value: "bugun", label: "Bugün" },
   { value: "7", label: "Son 7 gün" },
   { value: "ay", label: "Bu ay" },
+  { value: "ozel", label: "Özel aralık" },
 ];
 
 export function parsePeriod(raw: string | null | undefined): Period {
-  return raw === "bugun" || raw === "7" || raw === "ay" ? raw : "tumu";
+  return raw === "bugun" || raw === "7" || raw === "ay" || raw === "ozel" ? raw : "tumu";
 }
 
 /** Europe/Istanbul takvim günü, "YYYY-MM-DD". */
@@ -132,8 +133,13 @@ export function istanbulDay(now: Date = new Date()): string {
 }
 
 /** Dönem seçimini DB'ye giden from/to tarihlerine çevirir (to her zaman bugün; ileri tarih olamaz). */
-export function periodRange(period: Period, now: Date = new Date()): { from: string | null; to: string | null } {
+export function periodRange(
+  period: Period,
+  now: Date = new Date(),
+  custom?: { from: string; to: string } | null,
+): { from: string | null; to: string | null } {
   if (period === "tumu") return { from: null, to: null };
+  if (period === "ozel") return custom ? { from: custom.from, to: custom.to } : { from: null, to: null };
   const today = istanbulDay(now);
   if (period === "bugun") return { from: today, to: today };
   if (period === "ay") return { from: `${today.slice(0, 8)}01`, to: today };
@@ -144,4 +150,30 @@ export function periodRange(period: Period, now: Date = new Date()): { from: str
 
 export function parseKind(raw: string | null | undefined): TxKind | null {
   return raw === "alis" ? "purchase" : raw === "satis" ? "sale" : null;
+}
+
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Özel aralık: iki geçerli gün ve bas <= bit olmalı; değilse null. */
+export function parseCustomRange(bas: string | null | undefined, bit: string | null | undefined): { from: string; to: string } | null {
+  if (!bas || !bit || !DAY_RE.test(bas) || !DAY_RE.test(bit)) return null;
+  if (Number.isNaN(Date.parse(`${bas}T00:00:00Z`)) || Number.isNaN(Date.parse(`${bit}T00:00:00Z`))) return null;
+  return bas <= bit ? { from: bas, to: bit } : null;
+}
+
+/** Dönem toplamı için rapor aralığı: "tümü" son 10 yıl sayılır (rapor RPC sınırı). */
+export function summaryRange(period: Period, now: Date = new Date(), custom?: { from: string; to: string } | null) {
+  const r = periodRange(period, now, custom);
+  if (r.from && r.to) return { from: r.from, to: r.to };
+  const today = istanbulDay(now);
+  const d = new Date(`${today}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 3650);
+  return { from: d.toISOString().slice(0, 10), to: today };
+}
+
+/** Tablo içi arama: karşı taraf, kalem özeti ve tür etiketi. Türkçe büyük/küçük harf duyarsız. */
+export function matchesQuery(it: TxItem, q: string): boolean {
+  const n = q.trim().toLocaleLowerCase("tr");
+  if (!n) return true;
+  return [it.counterparty, it.items_summary, kindLabel(it.kind)].some((v) => (v ?? "").toLocaleLowerCase("tr").includes(n));
 }

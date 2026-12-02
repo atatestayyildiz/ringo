@@ -99,24 +99,25 @@ test("işlemler: alış ve satış listelenir, tür süzgeci çalışır", async
   await loginOk(page, "yonetici");
   await page.goto("/stok/islemler");
   await expect(page.getByRole("heading", { name: "İşlemler" })).toBeVisible();
-  const list = page.getByRole("list", { name: "İşlemler" });
+  const list = page.getByRole("table", { name: "İşlemler" });
   await expect(list.getByRole("button", { name: new RegExp(`Satış, ${retailName}`) })).toBeVisible();
   await expect(list.getByRole("button", { name: new RegExp(`Alış, ${partyName}`) })).toBeVisible();
 
   await page.goto("/stok/islemler?tur=satis");
-  await expect(page.getByRole("list", { name: "İşlemler" }).getByRole("button", { name: new RegExp(partyName) })).toHaveCount(0);
+  await expect(page.getByRole("table", { name: "İşlemler" }).getByRole("button", { name: new RegExp(partyName) })).toHaveCount(0);
   await page.goto("/stok/islemler?tur=alis&donem=bugun");
-  await expect(page.getByRole("list", { name: "İşlemler" }).getByRole("button", { name: new RegExp(partyName) })).toBeVisible();
+  await expect(page.getByRole("table", { name: "İşlemler" }).getByRole("button", { name: new RegExp(partyName) })).toBeVisible();
 });
 
 test("işlemler: satış ayrıntısı kâr gösterir, iptal gerekçe ister ve cihazı stoğa döndürür", async ({ page }) => {
   await loginOk(page, "yonetici");
   await page.goto("/stok/islemler");
   await page
-    .getByRole("list", { name: "İşlemler" })
+    .getByRole("table", { name: "İşlemler" })
     .getByRole("button", { name: new RegExp(`Satış, ${retailName}`) })
     .click();
-  const sheet = page.getByRole("dialog", { name: "Satış ayrıntısı" });
+  const sheet = page.getByRole("complementary", { name: "İşlem ayrıntısı" });
+  await expect(sheet.getByRole("heading", { name: "Satış ayrıntısı" })).toBeVisible();
   await expect(sheet.getByText(`${brand} Seri I`)).toBeVisible();
   await expect(sheet.getByText("+2.000 TL").first()).toBeVisible();
   await expect(sheet.getByText("Kaydeden:")).toBeVisible();
@@ -128,12 +129,14 @@ test("işlemler: satış ayrıntısı kâr gösterir, iptal gerekçe ister ve ci
   await confirm.getByLabel("İptal gerekçesi").fill("Müşteri vazgeçti");
   await confirm.getByRole("button", { name: "İptal et" }).click();
   await expect(sheet.getByText("Gerekçe: Müşteri vazgeçti")).toBeVisible();
-  await page.keyboard.press("Escape");
+  await sheet.getByRole("button", { name: "Kapat" }).click();
+  await expect(page.getByRole("heading", { name: "Dönem özeti" })).toBeVisible();
 
   const row = page
-    .getByRole("list", { name: "İşlemler" })
-    .getByRole("button", { name: new RegExp(`Satış, ${retailName}`) });
-  await expect(row.getByText("İptal edildi")).toBeVisible();
+    .getByRole("table", { name: "İşlemler" })
+    .getByRole("row")
+    .filter({ has: page.getByRole("button", { name: new RegExp(`Satış, ${retailName}`) }) });
+  await expect(row.getByText("İptal", { exact: true })).toBeVisible();
 
   const back = await client.from("stock_units").select("status").eq("id", unitA).single();
   expect(back.data?.status).toBe("in_stock");
@@ -150,7 +153,7 @@ test("işlemler: sonradan işlem görmüş alışın iptali DB mesajıyla redded
   try {
     await loginOk(page, "yonetici");
     await page.goto(`/stok/islemler?ac=alis:${purchaseIds[0]}`);
-    const sheet = page.getByRole("dialog", { name: "Alış ayrıntısı" });
+    const sheet = page.getByRole("complementary", { name: "İşlem ayrıntısı" });
     await expect(sheet.getByText(partyName)).toBeVisible();
     await sheet.getByRole("button", { name: "İptal et" }).click();
     const confirm = page.getByRole("dialog", { name: "Alış iptal edilsin mi?" });
@@ -161,6 +164,30 @@ test("işlemler: sonradan işlem görmüş alışın iptali DB mesajıyla redded
   } finally {
     await client.rpc("stock_cancel_sale", { p_id: sid, p_reason: "e2e temizliği" });
   }
+});
+
+test("işlemler: masaüstünde sayfa kaymaz, seçimde sağ bölme dolar; mobilde alt sayfa açılır", async ({ page }) => {
+  await loginOk(page, "yonetici");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/stok/islemler");
+  await expect(page.getByRole("heading", { name: "Dönem özeti" })).toBeVisible();
+  await expect(page.getByText("Toplam satış")).toBeVisible();
+  const row = page.getByRole("table", { name: "İşlemler" }).getByRole("button", { name: new RegExp(`Alış, ${partyName}`) });
+  await row.click();
+  await expect(page.getByRole("complementary", { name: "İşlem ayrıntısı" }).getByText(`${brand} Seri I`).first()).toBeVisible();
+  const over = await page.evaluate(() => ({
+    v: document.documentElement.scrollHeight - innerHeight,
+    h: document.documentElement.scrollWidth - innerWidth,
+  }));
+  expect(over.v).toBeLessThanOrEqual(1);
+  expect(over.h).toBeLessThanOrEqual(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/stok/islemler");
+  await page.getByRole("table", { name: "İşlemler" }).getByRole("button", { name: new RegExp(`Alış, ${partyName}`) }).click();
+  await expect(page.getByRole("dialog", { name: "Alış ayrıntısı" }).getByText(`${brand} Seri I`).first()).toBeVisible();
+  const h = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(h).toBeLessThanOrEqual(0);
 });
 
 test("cihaz geçmişi: alış, satış ve iptal görünür; stoktaysa Sat düğmesi var", async ({ page }) => {

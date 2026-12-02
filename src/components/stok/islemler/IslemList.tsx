@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { cancelTxAction, txDetailAction } from "@/app/(app)/stok/islemler/actions";
 import { customerHref } from "@/components/mesajlar/customer";
-import { Button, ButtonLink, Card, EmptyState, Modal, Sheet, Textarea, useToast } from "@/components/ui";
+import { StokHead } from "@/components/stok/StokHead";
+import { Button, ButtonLink, Modal, Sheet, Textarea, useToast } from "@/components/ui";
 import { formatDay, formatTL, formatTLSigned } from "@/lib/stok/format";
 import {
   itemsLabel,
   kindLabel,
+  matchesQuery,
   paymentLabel,
   PERIODS,
   subtypeLabel,
@@ -21,19 +23,44 @@ import {
 } from "./shared";
 
 const FAILED = "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.";
+const DESKTOP = "(min-width: 1181px)";
 
 type Open = { kind: TxKind; id: string };
+export type Summary = { purchase: number; sale: number; profit: number };
+type Custom = { from: string; to: string } | null;
 
-function listHref(p: { tur: string; donem: Period; sayfa?: number }) {
+function listHref(p: { tur: string; donem: Period; sayfa?: number; custom?: Custom }) {
   const u = new URLSearchParams();
   if (p.tur) u.set("tur", p.tur);
   if (p.donem !== "tumu") u.set("donem", p.donem);
+  if (p.donem === "ozel" && p.custom) {
+    u.set("bas", p.custom.from);
+    u.set("bit", p.custom.to);
+  }
   if (p.sayfa && p.sayfa > 1) u.set("sayfa", String(p.sayfa));
   const s = u.toString();
   return s ? `/stok/islemler?${s}` : "/stok/islemler";
 }
 
-/** /stok/islemler: alış ve satışların birleşik listesi, süzgeçler, ayrıntı paneli ve iptal. */
+function useDesktop(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(DESKTOP);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(DESKTOP).matches,
+    () => false,
+  );
+}
+
+const TUR: readonly (readonly ["" | "alis" | "satis", string])[] = [
+  ["", "Tümü"],
+  ["alis", "Alış"],
+  ["satis", "Satış"],
+];
+
+/** /stok/islemler: alış ve satışların birleşik listesi (masaüstünde tablo + sağ ayrıntı bölmesi), süzgeçler, iptal. */
 export function IslemList({
   items,
   total,
@@ -42,6 +69,8 @@ export function IslemList({
   tur,
   donem,
   openRef,
+  custom,
+  summary,
 }: {
   items: TxItem[];
   total: number;
@@ -50,9 +79,12 @@ export function IslemList({
   tur: "" | "alis" | "satis";
   donem: Period;
   openRef: Open | null;
+  custom: Custom;
+  summary: Summary | null;
 }) {
   const router = useRouter();
   const toast = useToast();
+  const desktop = useDesktop();
   const [open, setOpen] = useState<Open | null>(openRef);
   const [detail, setDetail] = useState<PurchaseDetail | SaleDetail | null>(null);
   const [detailError, setDetailError] = useState<string | undefined>();
@@ -60,9 +92,14 @@ export function IslemList({
   const [reason, setReason] = useState("");
   const [cancelError, setCancelError] = useState<string | undefined>();
   const [pending, start] = useTransition();
+  const [q, setQ] = useState("");
+  const [bas, setBas] = useState(custom?.from ?? "");
+  const [bit, setBit] = useState(custom?.to ?? "");
   const seq = useRef(0);
 
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const shown = items.filter((it) => matchesQuery(it, q));
+  const rangeOk = bas !== "" && bit !== "" && bas <= bit;
 
   function fetchDetail(o: Open) {
     const n = ++seq.current;
@@ -95,6 +132,7 @@ export function IslemList({
     seq.current++;
     setOpen(null);
     setDetail(null);
+    setDetailError(undefined);
     setConfirming(false);
   };
   const askCancel = () => {
@@ -129,150 +167,236 @@ export function IslemList({
     });
   };
 
+  const detailTitle = open ? (open.kind === "purchase" ? "Alış ayrıntısı" : "Satış ayrıntısı") : "Ayrıntı";
+  const detailBody = detailError ? (
+    <div className="form-error" role="alert">
+      {detailError}
+    </div>
+  ) : !detail || !open ? (
+    <p className="sk-muted">Yükleniyor...</p>
+  ) : (
+    <DetailBody kind={open.kind} detail={detail} onCancel={askCancel} />
+  );
+  const periodLabel =
+    donem === "ozel" && custom ? `${formatDay(custom.from)} - ${formatDay(custom.to)}` : (PERIODS.find((p) => p.value === donem)?.label ?? "Tümü");
+
   return (
     <>
-      <div className="page-head sk-head">
-        <div>
-          <h1>İşlemler</h1>
-          <p>
-            Alış ve satışlar, yeniden eskiye.
-          </p>
-        </div>
-        <div className="sk-actions">
-          <ButtonLink href="/stok/alis" variant="brand">
-            Alış yap
-          </ButtonLink>
-          <ButtonLink href="/stok/satis" variant="ink">
-            Satış yap
-          </ButtonLink>
-        </div>
-      </div>
-
-      <div className="sk-pills" role="navigation" aria-label="Tür süzgeci">
-        {(
-          [
-            ["", "Tümü"],
-            ["alis", "Alışlar"],
-            ["satis", "Satışlar"],
-          ] as const
-        ).map(([v, label]) => (
-          <Link
-            key={v || "hepsi"}
-            prefetch={false}
-            className="sk-pill"
-            href={listHref({ tur: v, donem })}
-            aria-current={tur === v ? "true" : undefined}
-          >
-            {label}
-          </Link>
-        ))}
-      </div>
-      <div className="sk-pills" role="navigation" aria-label="Dönem süzgeci">
-        {PERIODS.map((d) => (
-          <Link
-            key={d.value}
-            prefetch={false}
-            className="sk-pill"
-            href={listHref({ tur, donem: d.value })}
-            aria-current={donem === d.value ? "true" : undefined}
-          >
-            {d.label}
-          </Link>
-        ))}
-      </div>
-
-      <Card>
-        {items.length === 0 ? (
-          <EmptyState title="İşlem yok">
-            {tur || donem !== "tumu" ? "Bu süzgeçle eşleşen işlem yok." : "Alış ya da satış yaptığınızda burada görünür."}
-          </EmptyState>
-        ) : (
+      <StokHead
+        title="İşlemler"
+        sub="Alış ve satışlar, yeniden eskiye."
+        actions={
           <>
-            <div className="ik-colhead" aria-hidden="true">
-              <span>Tarih</span>
-              <span>Tür</span>
-              <span>Karşı taraf</span>
-              <span>Kalem</span>
-              <span>Tutar</span>
-              <span>Ödeme</span>
-            </div>
-            <ul className="sk-list" aria-label="İşlemler">
-              {items.map((it) => {
-                const cancelled = it.status === "cancelled";
-                return (
-                  <li key={`${it.kind}-${it.id}`}>
-                    <button
-                      type="button"
-                      className={`ik-row${cancelled ? " ik-cancelled" : ""}`}
-                      onClick={() => openRow({ kind: it.kind, id: it.id })}
-                      aria-label={`${kindLabel(it.kind)}, ${it.counterparty ?? "belirtilmemiş"}, ${formatDay(it.date)}`}
-                    >
-                      <span className="sk-cell">
-                        <small>Tarih</small>
-                        {formatDay(it.date)}
-                      </span>
-                      <span className="sk-cell ik-type">
-                        <span className={`ik-pill ik-${it.kind}`}>{kindLabel(it.kind)}</span>
-                        {cancelled ? <span className="ik-badge">İptal edildi</span> : null}
-                      </span>
-                      <span className="sk-main ik-who">
-                        <small className="ik-sub">{subtypeLabel(it.kind, it.subtype)}</small>
-                        <b>{it.counterparty || "Belirtilmemiş"}</b>
-                      </span>
-                      <span className="sk-cell">
-                        <small>Kalem</small>
-                        {itemsLabel(it.line_count, it.items_summary)}
-                      </span>
-                      <span className="sk-cell ik-amount">
-                        <small>Tutar</small>
-                        {formatTL(it.total)}
-                      </span>
-                      <span className="sk-cell">
-                        <small>Ödeme</small>
-                        {paymentLabel(it.payment_method)}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            {pageCount > 1 ? (
-              <nav className="sk-pager" aria-label="Sayfalar">
-                <span>
-                  {total} kayıt, sayfa {page} / {pageCount}
-                </span>
-                <span className="sk-pager-links">
-                  {page > 1 ? (
-                    <Link prefetch={false} className="btn btn-soft btn-sm" href={listHref({ tur, donem, sayfa: page - 1 })}>
-                      Önceki
-                    </Link>
-                  ) : null}
-                  {page < pageCount ? (
-                    <Link prefetch={false} className="btn btn-soft btn-sm" href={listHref({ tur, donem, sayfa: page + 1 })}>
-                      Sonraki
-                    </Link>
-                  ) : null}
-                </span>
-              </nav>
-            ) : null}
+            <ButtonLink href="/stok/alis" variant="brand">
+              Alış yap
+            </ButtonLink>
+            <ButtonLink href="/stok/satis" variant="ink">
+              Satış yap
+            </ButtonLink>
           </>
-        )}
-      </Card>
+        }
+      />
 
-      <Sheet
-        open={open !== null}
-        onClose={closeDetail}
-        title={open ? (open.kind === "purchase" ? "Alış ayrıntısı" : "Satış ayrıntısı") : "Ayrıntı"}
-      >
-        {detailError ? (
-          <div className="form-error" role="alert">
-            {detailError}
+      <div className="stk-ws-2">
+        <section className="stk-pane stk-fill" aria-label="İşlem listesi">
+          <div className="ik-filters">
+            <div className="ik-pills" role="navigation" aria-label="Tür süzgeci">
+              {TUR.map(([v, label]) => (
+                <Link
+                  key={v || "hepsi"}
+                  prefetch={false}
+                  className="sk-pill ik-fpill"
+                  href={listHref({ tur: v, donem, custom })}
+                  aria-current={tur === v ? "true" : undefined}
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+            <div className="ik-pills" role="navigation" aria-label="Dönem süzgeci">
+              {PERIODS.filter((d) => d.value !== "ozel").map((d) => (
+                <Link
+                  key={d.value}
+                  prefetch={false}
+                  className="sk-pill ik-fpill"
+                  href={listHref({ tur, donem: d.value })}
+                  aria-current={donem === d.value ? "true" : undefined}
+                >
+                  {d.label}
+                </Link>
+              ))}
+            </div>
+            <form
+              className="ik-range"
+              aria-label="Özel aralık"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (rangeOk) router.push(listHref({ tur, donem: "ozel", custom: { from: bas, to: bit } }));
+              }}
+            >
+              <input
+                className="input ik-date"
+                type="date"
+                aria-label="Başlangıç günü"
+                value={bas}
+                max={bit || undefined}
+                onChange={(e) => setBas(e.target.value)}
+              />
+              <input
+                className="input ik-date"
+                type="date"
+                aria-label="Bitiş günü"
+                value={bit}
+                min={bas || undefined}
+                onChange={(e) => setBit(e.target.value)}
+              />
+              <button type="submit" className="sk-pill ik-fpill" disabled={!rangeOk} aria-current={donem === "ozel" ? "true" : undefined}>
+                Aralığı uygula
+              </button>
+            </form>
+            <input
+              className="input ik-q"
+              type="search"
+              placeholder="Bu sayfada ara"
+              aria-label="Listede ara"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+            />
           </div>
-        ) : !detail || !open ? (
-          <p className="sk-muted">Yükleniyor...</p>
-        ) : (
-          <DetailBody kind={open.kind} detail={detail} onCancel={askCancel} />
-        )}
+
+          {items.length === 0 ? (
+            <div className="stk-empty">
+              <b>İşlem yok</b>
+              <p>{tur || donem !== "tumu" ? "Bu süzgeçle eşleşen işlem yok." : "Alış ya da satış yaptığınızda burada görünür."}</p>
+            </div>
+          ) : (
+            <div className="stk-scroll">
+              <table className="stk-table ik-table" aria-label="İşlemler">
+                <thead>
+                  <tr>
+                    <th>Tarih</th>
+                    <th>Tür</th>
+                    <th>Karşı taraf</th>
+                    <th>Kalemler</th>
+                    <th>Ödeme</th>
+                    <th className="num">Tutar</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shown.map((it) => {
+                    const cancelled = it.status === "cancelled";
+                    const selected = open?.id === it.id && open.kind === it.kind;
+                    const o = { kind: it.kind, id: it.id };
+                    return (
+                      <tr
+                        key={`${it.kind}-${it.id}`}
+                        data-clickable="true"
+                        data-selected={selected ? "true" : undefined}
+                        className={cancelled ? "ik-cancelled" : undefined}
+                        onClick={() => openRow(o)}
+                      >
+                        <td data-label="Tarih" className="ik-nowrap">
+                          {formatDay(it.date)}
+                        </td>
+                        <td data-label="Tür">
+                          <span className={`ik-pill ik-${it.kind}`}>{kindLabel(it.kind)}</span>
+                        </td>
+                        <td data-label="Karşı taraf" className="ik-who">
+                          <button
+                            type="button"
+                            className="ik-open"
+                            aria-label={`${kindLabel(it.kind)}, ${it.counterparty ?? "belirtilmemiş"}, ${formatDay(it.date)}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openRow(o);
+                            }}
+                          >
+                            <b>{it.counterparty || "Belirtilmemiş"}</b>
+                            <small>{subtypeLabel(it.kind, it.subtype)}</small>
+                          </button>
+                        </td>
+                        <td data-label="Kalemler" className="ik-items">
+                          {itemsLabel(it.line_count, it.items_summary)}
+                        </td>
+                        <td data-label="Ödeme" className="ik-nowrap">
+                          {paymentLabel(it.payment_method)}
+                        </td>
+                        <td data-label="Tutar" className="num ik-amount">
+                          {formatTL(it.total)}
+                        </td>
+                        <td data-label="Durum">{cancelled ? <span className="ik-badge" title="İptal edildi">İptal</span> : null}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {shown.length === 0 ? <p className="stk-empty">Bu sayfada eşleşen işlem yok.</p> : null}
+            </div>
+          )}
+
+          {pageCount > 1 ? (
+            <nav className="sk-pager ik-pager" aria-label="Sayfalar">
+              <span>
+                {total} kayıt, sayfa {page} / {pageCount}
+              </span>
+              <span className="sk-pager-links">
+                {page > 1 ? (
+                  <Link prefetch={false} className="btn btn-soft btn-sm" href={listHref({ tur, donem, custom, sayfa: page - 1 })}>
+                    Önceki
+                  </Link>
+                ) : null}
+                {page < pageCount ? (
+                  <Link prefetch={false} className="btn btn-soft btn-sm" href={listHref({ tur, donem, custom, sayfa: page + 1 })}>
+                    Sonraki
+                  </Link>
+                ) : null}
+              </span>
+            </nav>
+          ) : null}
+        </section>
+
+        <aside className="stk-pane stk-pane-sticky stk-fill ik-pane" aria-label="İşlem ayrıntısı">
+          {desktop && open ? (
+            <>
+              <div className="ik-pane-head">
+                <h2>{detailTitle}</h2>
+                <button type="button" className="btn btn-soft btn-sm" onClick={closeDetail}>
+                  Kapat
+                </button>
+              </div>
+              <div className="stk-scroll">{detailBody}</div>
+            </>
+          ) : (
+            <>
+              <h2>Dönem özeti</h2>
+              <p className="sk-muted ik-period">{periodLabel}</p>
+              <dl className="ik-facts ik-sum">
+                <div>
+                  <dt>İşlem sayısı</dt>
+                  <dd>{total}</dd>
+                </div>
+                <div>
+                  <dt>Toplam alış</dt>
+                  <dd>{summary ? formatTL(summary.purchase) : "-"}</dd>
+                </div>
+                <div>
+                  <dt>Toplam satış</dt>
+                  <dd>{summary ? formatTL(summary.sale) : "-"}</dd>
+                </div>
+                <div>
+                  <dt>Kâr</dt>
+                  <dd>{summary ? formatTLSigned(summary.profit) : "-"}</dd>
+                </div>
+              </dl>
+              <p className="stk-empty">Bir işlem seçin; ayrıntısı burada açılır.</p>
+            </>
+          )}
+        </aside>
+      </div>
+
+      <Sheet open={open !== null && !desktop} onClose={closeDetail} title={detailTitle}>
+        {detailBody}
       </Sheet>
 
       <Modal
