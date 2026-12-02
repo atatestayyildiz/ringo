@@ -16,31 +16,31 @@ test.describe("stok ayarları ve cariler", () => {
     await page.goto("/stok/ayarlar");
     await expect(page.getByRole("heading", { name: "Stok ayarları", level: 1 })).toBeVisible();
     await page.getByRole("button", { name: "Kategori ekle" }).first().click();
-    const catDialog = page.getByRole("dialog", { name: "Kategori ekle" });
+    const catDialog = page.getByRole("complementary", { name: "Ayar formu" });
     await catDialog.getByLabel("Ad").fill(cat);
     await catDialog.getByRole("combobox", { name: "Takip türü" }).click();
     await page.getByRole("listbox").getByRole("option", { name: "Seri no" }).click();
     await catDialog.getByRole("button", { name: "Kaydet" }).click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(catDialog.getByRole("button", { name: "Kaydet" })).toHaveCount(0);
     const catList = page.getByRole("list", { name: "Kategoriler" });
     await expect(catList.getByRole("listitem").filter({ hasText: cat })).toContainText("Seri no");
 
     // Yeni kategori seçili gelir; seçim türünde alan ekle
     await expect(page.getByRole("heading", { name: `${cat} ek alanları` })).toBeVisible();
     await page.getByRole("button", { name: "Alan ekle" }).click();
-    const fieldDialog = page.getByRole("dialog", { name: "Alan ekle" });
+    const fieldDialog = page.getByRole("complementary", { name: "Ayar formu" });
     await fieldDialog.getByLabel("Ad").fill(field);
     await fieldDialog.getByRole("combobox", { name: "Tür", exact: true }).click();
     await page.getByRole("listbox").getByRole("option", { name: "Seçim" }).click();
     await fieldDialog.getByLabel("Seçenekler").fill("Kırmızı\nMavi");
     await fieldDialog.getByRole("button", { name: "Kaydet" }).click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    const fieldList = page.getByRole("list", { name: `${cat} alanları` });
-    await expect(fieldList.getByRole("listitem").filter({ hasText: field })).toContainText("Kırmızı, Mavi");
+    await expect(fieldDialog.getByRole("button", { name: "Kaydet" })).toHaveCount(0);
+    const fieldList = page.getByRole("table", { name: `${cat} alanları` });
+    await expect(fieldList.getByRole("row").filter({ hasText: field })).toContainText("Kırmızı, Mavi");
 
     // Düzenlemede tür ve seviye kilitli
     await page.getByRole("button", { name: `${field} düzenle` }).click();
-    const editDialog = page.getByRole("dialog", { name: "Alanı düzenle" });
+    const editDialog = page.getByRole("complementary", { name: "Ayar formu" });
     await expect(editDialog.getByRole("combobox", { name: "Tür", exact: true })).toBeDisabled();
     await editDialog.getByRole("button", { name: "Vazgeç" }).click();
 
@@ -52,7 +52,7 @@ test.describe("stok ayarları ve cariler", () => {
     await partyForm.getByLabel("Ad", { exact: true }).fill(party);
     await partyForm.getByLabel("Telefon").fill(uniquePhone());
     await partyForm.getByRole("button", { name: "Kaydet" }).click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(catDialog.getByRole("button", { name: "Kaydet" })).toHaveCount(0);
     await expect(page.getByRole("table", { name: "Cariler" }).getByRole("row").filter({ hasText: party })).toBeVisible();
 
     // Arama ve ayrıntı
