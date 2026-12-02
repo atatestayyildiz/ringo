@@ -24,7 +24,7 @@ import { dayKey, formatDate, formatDateTime, formatPhone, telLink, waLink } from
 import { normalizeTrPhone } from "@/lib/import/phone";
 import { createClient } from "@/lib/supabase/client";
 import {
-  ALL_STAGES,
+  MAIN_STAGES,
   formatAmount,
   memberName,
   noteLines,
@@ -431,7 +431,7 @@ function StageForm({ customer: c, onDone }: { customer: Customer; onDone: () => 
         <option value="" disabled>
           Aşama seçin
         </option>
-        {ALL_STAGES.map((s) => (
+        {MAIN_STAGES.map((s) => (
           <option key={s} value={s}>
             {STAGE_LABEL[s]}
           </option>

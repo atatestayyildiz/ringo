@@ -13,7 +13,9 @@ export const STAGE_LABEL: Record<string, string> = {
   visited: "Dükkana geldi",
   applied: "Başvurdu",
   approved: "Onaylandı",
-  rejected: "Reddedildi",
+  rejected: "Her yer olumsuz",
+  declined: "Kabul etmedi",
+  thinking: "Düşünecek",
   completed: "Tamamlandı",
   not_interested: "İlgilenmiyor",
 };

@@ -41,17 +41,34 @@ export type Viewer = {
 
 export const STAGE_LABEL: Record<string, string> = {
   appointment: "Dükkana gelecek",
+  rejected: "Her yer olumsuz",
+  declined: "Kabul etmedi",
+  thinking: "Düşünecek",
+  completed: "İşlem tamam",
+  // Eski anahtarlar: veri taşınana kadar yalnız gösterilir
   visited: "Geldi",
   applied: "Başvuru",
   approved: "Onaylandı",
-  completed: "İşlem tamam",
-  rejected: "Reddedildi",
   not_interested: "İlgilenmiyor",
 };
 
-export const MAIN_STAGES = ["appointment", "visited", "applied", "approved", "completed"] as const;
-export const SIDE_STAGES = ["rejected", "not_interested"] as const;
-export const ALL_STAGES = [...MAIN_STAGES, ...SIDE_STAGES] as const;
+/** Huninin ana aşamaları (sıralı). Taşıma hedefi yalnız bunlardır. */
+export const MAIN_STAGES = ["appointment", "rejected", "declined", "thinking", "completed"] as const;
+/** Geçiş süresince yalnız gösterilen eski aşamalar; hedef olarak sunulmaz. */
+export const LEGACY_STAGES = ["visited", "applied", "approved", "not_interested"] as const;
+/** Süzgeçte görünen tüm aşamalar. */
+export const FILTER_STAGES = [...MAIN_STAGES, ...LEGACY_STAGES] as const;
+
+/** Süzgeçte gösterilen etiket; eski aşamalara " (eski)" eklenir. */
+export function filterStageLabel(s: string): string {
+  const base = STAGE_LABEL[s] ?? s;
+  return (LEGACY_STAGES as readonly string[]).includes(s) ? `${base} (eski)` : base;
+}
+
+/** Sütun adedinin toplama oranı, yüzde olarak yuvarlanmış; toplam 0 ise 0. */
+export function shareOf(n: number, total: number): number {
+  return total > 0 ? Math.round((n / total) * 100) : 0;
+}
 
 /** Meta ve içe aktarma notları " · " ile birleşir; okunabilir satırlara böler. */
 export function noteLines(note: string | null | undefined): string[] {

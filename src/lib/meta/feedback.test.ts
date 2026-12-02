@@ -81,6 +81,8 @@ describe("eşleme ve gövde", () => {
     expect(STAGE_BY_SIGNAL.visited).toBe("Uygun");
     expect(STAGE_BY_SIGNAL.completed).toBe("Dönüşüm");
     expect(STAGE_BY_SIGNAL.not_interested).toBe("Kayıp");
+    expect(STAGE_BY_SIGNAL.thinking).toBe("Uygun");
+    expect(STAGE_BY_SIGNAL.declined).toBe("Kayıp");
     expect(STAGE_BY_SIGNAL.unreachable).toBe("Kayıp");
     expect(STAGE_BY_SIGNAL.disqualified).toBe("Uygun değil");
   });

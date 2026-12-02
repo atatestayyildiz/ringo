@@ -15,6 +15,8 @@ export type Signal =
   | "approved"
   | "completed"
   | "rejected"
+  | "declined"
+  | "thinking"
   | "not_interested"
   | "disqualified"
   | "unreachable";
@@ -28,6 +30,8 @@ export const STAGE_BY_SIGNAL: Record<Signal, string> = {
   approved: "Uygun",
   completed: "Dönüşüm",
   rejected: "Kayıp",
+  declined: "Kayıp",
+  thinking: "Uygun",
   not_interested: "Kayıp",
   unreachable: "Kayıp",
   disqualified: "Uygun değil",

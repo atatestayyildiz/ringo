@@ -32,10 +32,10 @@ import { formatDate, formatPhone } from "@/lib/format";
 import { ChangeAppointmentDialog } from "./AppointmentDialog";
 import { createClient } from "@/lib/supabase/client";
 import {
-  ALL_STAGES,
+  LEGACY_STAGES,
   MAIN_STAGES,
   memberName,
-  SIDE_STAGES,
+  shareOf,
   STAGE_LABEL,
   type Customer,
   type MemberLite,
@@ -71,15 +71,12 @@ function useReducedMotion() {
 export function FunnelBoard({
   customers,
   members,
-  reached,
   day = null,
 }: {
   customers: Customer[];
   /** Randevu günü süzgeci (YYYY-MM-DD); null ise tüm huni */
   day?: string | null;
   members: MemberLite[];
-  /** MAIN_STAGES sırasıyla, o aşamaya (veya ilerisine) ulaşmış müşteri sayısı */
-  reached: number[];
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -172,7 +169,7 @@ export function FunnelBoard({
     setActiveId(null);
     const c = effective.find((x) => x.id === e.active.id);
     const stage = e.over ? String(e.over.id) : null;
-    if (c && stage && (ALL_STAGES as readonly string[]).includes(stage))
+    if (c && stage && (MAIN_STAGES as readonly string[]).includes(stage))
       void move(c, stage);
   };
 
@@ -204,14 +201,15 @@ export function FunnelBoard({
     return (
       <Card>
         <EmptyState title="Huni boş" icon={<IconFunnel />}>
-          Randevu alınan müşteriler burada aşama aşama görünür. Müşteri
+          Randevu alınan müşteriler burada aşamalara göre görünür. Müşteri
           detayından veya aramada &quot;Dükkana gelecek&quot; seçerek başlatın.
         </EmptyState>
       </Card>
     );
   }
 
-  const sideCount = SIDE_STAGES.reduce((n, s) => n + by(s).length, 0);
+  const mainTotal = MAIN_STAGES.reduce((n, s) => n + by(s).length, 0);
+  const legacyCount = LEGACY_STAGES.reduce((n, s) => n + by(s).length, 0);
 
   return (
     <DndContext
@@ -234,27 +232,22 @@ export function FunnelBoard({
         aria-label="Huni aşamaları"
         data-dragging={active ? "" : undefined}
       >
-        {MAIN_STAGES.map((stage, i) => {
+        {MAIN_STAGES.map((stage) => {
           const list = by(stage);
-          const prev = i > 0 ? reached[i - 1] : 0;
-          const conv =
-            i > 0 && prev > 0 ? Math.round((reached[i] / prev) * 100) : null;
           return (
             <Column key={stage} stage={stage} role="listitem">
               <div className="mu-col-head">
                 <b>{STAGE_LABEL[stage]}</b>
                 <span className="count">{list.length}</span>
               </div>
-              <div
-                className="mu-conv"
-                title="Bu aşamaya ulaşan müşterilerin, bir önceki aşamaya ulaşanlara oranı"
-              >
-                {i === 0
-                  ? `${reached[0]} müşteri ulaştı`
-                  : conv === null
-                    ? "Önceki aşamada kimse yok"
-                    : `Bir öncekine göre %${conv}`}
-              </div>
+              {mainTotal > 0 ? (
+                <div
+                  className="mu-conv"
+                  title="Bu sütundaki müşterilerin, ana sütunlardaki toplama oranı"
+                >
+                  {`Toplamın %${shareOf(list.length, mainTotal)}`}
+                </div>
+              ) : null}
               <Cards
                 list={list}
                 members={members}
@@ -269,45 +262,46 @@ export function FunnelBoard({
         })}
       </div>
 
-      <div style={{ marginTop: 14 }}>
-        <button
-          type="button"
-          className="mu-fold-toggle"
-          aria-expanded={foldOpen}
-          aria-controls="mu-fold"
-          onClick={() => setFoldOpen((o) => !o)}
-        >
-          <span>
-            {SIDE_STAGES.map((s) => `${STAGE_LABEL[s]} ${by(s).length}`).join(
-              ", ",
-            )}
-          </span>
-          <span aria-hidden="true">
-            {foldOpen ? "Gizle" : sideCount > 0 ? "Göster" : "Aç"}
-          </span>
-        </button>
-        {foldOpen ? (
-          <div id="mu-fold" className="mu-fold-body">
-            {SIDE_STAGES.map((stage) => (
-              <Column key={stage} stage={stage}>
-                <div className="mu-col-head">
-                  <b>{STAGE_LABEL[stage]}</b>
-                  <span className="count">{by(stage).length}</span>
-                </div>
-                <Cards
-                  list={by(stage)}
-                  members={members}
-                  busy={pending}
-                  activeId={activeId}
-                  openId={openId}
-                  onToggle={toggleOpen}
-                  onMove={onMenu}
-                />
-              </Column>
-            ))}
-          </div>
-        ) : null}
-      </div>
+      {legacyCount > 0 ? (
+        <div style={{ marginTop: 14 }}>
+          <button
+            type="button"
+            className="mu-fold-toggle"
+            aria-expanded={foldOpen}
+            aria-controls="mu-fold"
+            onClick={() => setFoldOpen((o) => !o)}
+          >
+            <span>
+              Eski aşamalar:{" "}
+              {LEGACY_STAGES.filter((s) => by(s).length > 0)
+                .map((s) => `${STAGE_LABEL[s]} ${by(s).length}`)
+                .join(", ")}
+            </span>
+            <span aria-hidden="true">{foldOpen ? "Gizle" : "Göster"}</span>
+          </button>
+          {foldOpen ? (
+            <div id="mu-fold" className="mu-fold-body">
+              {LEGACY_STAGES.filter((s) => by(s).length > 0).map((stage) => (
+                <Column key={stage} stage={stage}>
+                  <div className="mu-col-head">
+                    <b>{STAGE_LABEL[stage]}</b>
+                    <span className="count">{by(stage).length}</span>
+                  </div>
+                  <Cards
+                    list={by(stage)}
+                    members={members}
+                    busy={pending}
+                    activeId={activeId}
+                    openId={openId}
+                    onToggle={toggleOpen}
+                    onMove={onMenu}
+                  />
+                </Column>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       <ChangeAppointmentDialog
         open={apptFor !== null}
@@ -537,7 +531,7 @@ function FunnelCard({
               {c.pipeline_stage === "appointment" ? (
                 <option value={APPT_OPTION}>Randevu zamanını değiştir</option>
               ) : null}
-              {ALL_STAGES.filter((s) => s !== c.pipeline_stage).map((s) => (
+              {MAIN_STAGES.filter((s) => s !== c.pipeline_stage).map((s) => (
                 <option key={s} value={s}>
                   {STAGE_LABEL[s]}
                 </option>
