@@ -1,8 +1,8 @@
 /**
  * Mesajlar sorguları. Hem sunucu hem tarayıcı Supabase istemcisiyle çalışır (RLS kiracı + bayrağı süzer).
- * database.types.ts Messenger tablolarını henüz bilmediği için istemci tipsiz kullanılır.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/lib/database.types";
 import {
   cleanSearch,
   MESSAGE_COLUMNS,
@@ -15,11 +15,7 @@ import {
   type ThreadFilter,
 } from "./model";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type Sb = SupabaseClient<any, "public", any>;
-
-/** Tipli istemciyi bu dosyadaki tipsiz görünüme çevirir. */
-export const untyped = (client: unknown): Sb => client as Sb;
+export type Sb = SupabaseClient<Database>;
 
 const BUCKET = "messenger-media";
 const SIGN_SECONDS = 3600;

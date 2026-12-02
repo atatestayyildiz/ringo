@@ -1,18 +1,25 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { markThreadRead, retryMessage, sendMessage } from "@/app/(app)/mesajlar/actions";
+import {
+  linkThreadCustomer,
+  markThreadRead,
+  retryMessage,
+  sendMessage,
+  unlinkThreadCustomer,
+} from "@/app/(app)/mesajlar/actions";
 import { EmptyState, useToast } from "@/components/ui";
 import { IconChat } from "@/components/icons";
 import { createClient } from "@/lib/supabase/client";
 import { ChatPane } from "./ChatPane";
+import { suggestPhone } from "./customer";
+import { AddCustomerDialog, LinkCustomerDialog } from "./CustomerDialogs";
 import {
   fetchAttachments,
   fetchCustomerRef,
   fetchMessages,
   fetchThread,
   fetchThreads,
-  untyped,
   type CustomerRef,
   type MemberName,
 } from "./data";
@@ -30,9 +37,10 @@ import { ThreadList } from "./ThreadList";
 import "./mesajlar.css";
 
 const SEND_FAILED = "Mesaj gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.";
+const SAVE_FAILED = "İşlem tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.";
 const CLOCK_MS = 30_000;
 
-type SendResult = { ok: true; messageId: string } | { ok: false; error: string };
+type SendResult = { ok: true; messageId: string } | { ok: false; error: string; messageId?: string };
 
 type Row = Record<string, unknown>;
 
@@ -88,7 +96,7 @@ export function MessagesView({
   serverNow: number;
 }) {
   const toast = useToast();
-  const sb = useMemo(() => untyped(createClient()), []);
+  const sb = useMemo(() => createClient(), []);
   const memberNames = useMemo(() => Object.fromEntries(members.map((m) => [m.id, m.full_name])), [members]);
 
   const [now, setNow] = useState(serverNow);
@@ -319,9 +327,18 @@ export function MessagesView({
         });
         return;
       }
-      setMessages((list) =>
-        list.map((m) => (m.id === tmpId ? { ...m, status: "failed" as const, error: res.error } : m)),
-      );
+      const realId = res.messageId;
+      setMessages((list) => {
+        const failed = { status: "failed" as const, error: res.error };
+        // Satır DB'de oluştuysa gerçek kimliğe geç: Tekrar dene aynı satırı yeniden dener, yeni satır açmaz.
+        if (realId && realId !== tmpId) {
+          if (list.some((m) => m.id === realId)) {
+            return list.filter((m) => m.id !== tmpId).map((m) => (m.id === realId ? { ...m, ...failed } : m));
+          }
+          return list.map((m) => (m.id === tmpId ? { ...m, id: realId, ...failed } : m));
+        }
+        return list.map((m) => (m.id === tmpId ? { ...m, ...failed } : m));
+      });
       toast(res.error, "error");
     },
     [toast],
@@ -467,6 +484,51 @@ export function MessagesView({
 
   const customer: CustomerRef | null = customerId ? (customerKnown ?? null) : null;
 
+  /* ---------- müşteriye geçiş ---------- */
+  const [dialog, setDialog] = useState<"add" | "link" | null>(null);
+
+  // Bağlantı değişince başlık ve liste hemen güncellenir (Realtime aynı değeri sonra yeniden getirir).
+  const applyCustomer = useCallback((threadId: string, id: string | null, ref?: CustomerRef) => {
+    if (id && ref) setCustomers((c) => ({ ...c, [id]: ref }));
+    setCurrent((c) => (c && c.id === threadId ? { ...c, customer_id: id } : c));
+    setThreads((l) => l.map((t) => (t.id === threadId ? { ...t, customer_id: id } : t)));
+  }, []);
+
+  const linkCustomer = useCallback(
+    async (threadId: string, id: string, fullName: string | null): Promise<string | null> => {
+      let res;
+      try {
+        res = await linkThreadCustomer(threadId, id);
+      } catch {
+        return SAVE_FAILED;
+      }
+      if (!res.ok) return res.error;
+      applyCustomer(threadId, id, fullName ? { id, full_name: fullName } : undefined);
+      setDialog(null);
+      toast("Konuşma müşteriye bağlandı");
+      return null;
+    },
+    [applyCustomer, toast],
+  );
+
+  const unlinkCustomer = async () => {
+    const threadId = selectedRef.current;
+    if (!threadId) return;
+    let res;
+    try {
+      res = await unlinkThreadCustomer(threadId);
+    } catch {
+      toast(SAVE_FAILED, "error");
+      return;
+    }
+    if (!res.ok) {
+      toast(res.error, "error");
+      return;
+    }
+    applyCustomer(threadId, null);
+    toast("Bağlantı kaldırıldı");
+  };
+
   return (
     <div className="msg-shell" data-view={selectedId ? "chat" : "list"} ref={shellRef}>
       <ThreadList
@@ -501,6 +563,9 @@ export function MessagesView({
           onSend={(text) => void send(text)}
           onRetry={(m) => void retry(m)}
           onBack={back}
+          onAddCustomer={() => setDialog("add")}
+          onLink={() => setDialog("link")}
+          onUnlink={() => void unlinkCustomer()}
         />
       ) : (
         <section className="msg-chat msg-chat-empty" aria-label="Sohbet">
@@ -513,6 +578,28 @@ export function MessagesView({
           )}
         </section>
       )}
+      {current ? (
+        <>
+          <AddCustomerDialog
+            open={dialog === "add"}
+            threadId={current.id}
+            defaultName={current.full_name?.trim() ?? ""}
+            suggestedPhone={suggestPhone(messages)}
+            onClose={() => setDialog(null)}
+            onDone={(c) => {
+              applyCustomer(current.id, c.id, { id: c.id, full_name: c.fullName });
+              setDialog(null);
+              toast("Müşteri eklendi, randevu kaydedildi");
+            }}
+            onLinkExisting={(id) => linkCustomer(current.id, id, null)}
+          />
+          <LinkCustomerDialog
+            open={dialog === "link"}
+            onClose={() => setDialog(null)}
+            onPick={(c) => linkCustomer(current.id, c.id, c.fullName)}
+          />
+        </>
+      ) : null}
     </div>
   );
 }

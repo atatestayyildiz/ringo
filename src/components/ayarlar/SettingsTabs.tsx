@@ -7,12 +7,13 @@ import type { TenantSettings } from "@/lib/session";
 import { BrandPanel } from "./BrandPanel";
 import { MetaPanel } from "./MetaPanel";
 import { NotificationsPanel } from "./NotificationsPanel";
+import { QuickRepliesPanel, type QuickReplyRow } from "./QuickRepliesPanel";
 import { RulesForm } from "./RulesForm";
 import type { MemberRow } from "./shared";
 import { TeamPanel } from "./TeamPanel";
 import s from "./ayarlar.module.css";
 
-type Tab = "kurallar" | "ekip" | "bildirimler" | "marka" | "meta";
+type Tab = "kurallar" | "ekip" | "bildirimler" | "marka" | "meta" | "cevaplar";
 
 export function SettingsTabs({
   settings,
@@ -20,12 +21,15 @@ export function SettingsTabs({
   members,
   emailWarning,
   selfPush,
+  quickReplies,
 }: {
   settings: TenantSettings;
   summary: string;
   members: MemberRow[];
   emailWarning: string | null;
   selfPush: PushStatus | null;
+  /** Messenger bayrağı açıksa hazır cevaplar; kapalıysa null (bölüm gizli). */
+  quickReplies: QuickReplyRow[] | null;
 }) {
   const [tab, setTab] = useState<Tab>("kurallar");
   return (
@@ -41,6 +45,7 @@ export function SettingsTabs({
             { value: "bildirimler", label: "Bildirimler" },
             { value: "marka", label: "Marka" },
             { value: "meta", label: "Meta" },
+            ...(quickReplies ? [{ value: "cevaplar" as const, label: "Hazır cevaplar" }] : []),
           ]}
         />
       </div>
@@ -49,6 +54,7 @@ export function SettingsTabs({
       {tab === "bildirimler" ? <NotificationsPanel settings={settings} selfPush={selfPush} /> : null}
       {tab === "marka" ? <BrandPanel settings={settings} /> : null}
       {tab === "meta" ? <MetaPanel /> : null}
+      {tab === "cevaplar" && quickReplies ? <QuickRepliesPanel initial={quickReplies} /> : null}
     </>
   );
 }

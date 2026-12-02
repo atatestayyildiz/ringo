@@ -321,6 +321,7 @@ describe("sendPreparedMessage", () => {
     const { db } = sendDb();
     const r = await sendPreparedMessage(db, null, async () => ({ data: null, error: { code: "XX000", message: "relation messenger_x does not exist" } }));
     expect(r.ok).toBe(false);
+    expect(r).not.toHaveProperty("messageId");
     expect(JSON.stringify(r)).not.toContain("relation");
   });
 
@@ -328,7 +329,7 @@ describe("sendPreparedMessage", () => {
     const { db, calls } = sendDb();
     const sendText = vi.fn().mockRejectedValue(new SendError(400, 10, 2018278));
     const r = await sendPreparedMessage(db, { sendText } as unknown as MessengerGraph, async () => PREP);
-    expect(r).toEqual({ ok: false, error: WINDOW_CLOSED_TEXT });
+    expect(r).toEqual({ ok: false, error: WINDOW_CLOSED_TEXT, messageId: "msg1" });
     expect(calls[0]).toMatchObject({ fn: "messenger_complete_send", args: { p_ok: false, p_error: WINDOW_CLOSED_TEXT } });
   });
 
@@ -355,6 +356,7 @@ describe("sendPreparedMessage", () => {
     const { db, calls } = sendDb();
     const r = await sendPreparedMessage(db, null, async () => PREP);
     expect(r.ok).toBe(false);
+    expect(r).toMatchObject({ messageId: "msg1" });
     expect(calls[0]).toMatchObject({ fn: "messenger_complete_send", args: { p_ok: false } });
   });
 });

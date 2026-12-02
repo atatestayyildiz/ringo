@@ -1,39 +1,48 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { customerHref } from "./customer";
 import type { CustomerRef } from "./data";
 
-/** Müşteri kartına giden adres. Müşteriler sayfasında kimlikle açılış yok; ada göre arama açılır. */
-export function customerHref(name: string): string {
-  return `/musteriler?q=${encodeURIComponent(name)}`;
-}
+export { customerHref };
 
 /**
  * Sohbet başlığındaki müşteri alanı.
- * - Bağlı ve görünür: müşteri hapı (kart bağlantısı).
- * - Bağlı ama RLS ile görünmüyor: bağlantısız "Müşteri kaydı var" hapı.
- * - Bağlı değil: "Müşteri olarak ekle" ve "Bağla". Pencereleri başka şerit açar: onAddCustomer/onLink verilene
- *   kadar düğmeler devre dışıdır (title "Yakında").
+ * - Bağlı ve görünür: müşteri hapı (kimlikle kart bağlantısı) + küçük menü (Bağlantıyı kaldır).
+ * - Bağlı ama RLS ile görünmüyor: bağlantısız "Müşteri kaydı var" hapı + menü.
+ * - Bağlı değil: "Müşteri olarak ekle" ve "Bağla".
  */
 export function CustomerActions({
   customerId,
   customer,
   onAddCustomer,
   onLink,
+  onUnlink,
 }: {
   customerId: string | null;
   /** null: henüz yüklenmedi. */
   customer: CustomerRef | null;
   onAddCustomer?: () => void;
   onLink?: () => void;
+  onUnlink?: () => void;
 }) {
   if (customerId) {
-    if (customer === null) return <span className="msg-pill msg-pill-wait">Müşteri</span>;
-    if (customer === "hidden") return <span className="msg-pill">Müşteri kaydı var</span>;
+    let pill;
+    if (customer === null) pill = <span className="msg-pill msg-pill-wait">Müşteri</span>;
+    else if (customer === "hidden") pill = <span className="msg-pill">Müşteri kaydı var</span>;
+    else {
+      pill = (
+        <Link prefetch={false} href={customerHref(customer.id)} className="msg-pill msg-pill-link" title="Müşteri kartını aç">
+          {customer.full_name}
+        </Link>
+      );
+    }
     return (
-      <Link prefetch={false} href={customerHref(customer.full_name)} className="msg-pill msg-pill-link" title="Müşteri kartını aç">
-        {customer.full_name}
-      </Link>
+      <span className="msg-cust-actions">
+        {pill}
+        {onUnlink ? <UnlinkMenu onUnlink={onUnlink} /> : null}
+      </span>
     );
   }
   return (
@@ -56,6 +65,56 @@ export function CustomerActions({
       >
         Bağla
       </button>
+    </span>
+  );
+}
+
+function UnlinkMenu({ onUnlink }: { onUnlink: () => void }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <span className="msg-menu" ref={wrap}>
+      <button
+        type="button"
+        className="round msg-menu-btn"
+        aria-label="Müşteri bağlantısı seçenekleri"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span aria-hidden="true">⋯</span>
+      </button>
+      {open ? (
+        <div className="msg-menu-pop" role="menu">
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onUnlink();
+            }}
+          >
+            Bağlantıyı kaldır
+          </button>
+        </div>
+      ) : null}
     </span>
   );
 }

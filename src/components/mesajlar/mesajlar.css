@@ -539,3 +539,77 @@
     transition: background-color 0.12s;
   }
 }
+
+/* Müşteri pencereleri ve bağlantı menüsü */
+.msg-menu {
+  position: relative;
+  display: inline-flex;
+}
+.msg-menu-btn {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  line-height: 1;
+}
+.msg-menu-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  min-width: 190px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line, var(--surface-2));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.msg-menu-pop button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.msg-menu-pop button:hover {
+  background: var(--surface-2);
+}
+.msg-dlg-actions {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+.msg-link-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.msg-link-list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.msg-link-list button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.msg-link-list button span {
+  color: var(--ink-2);
+  font-size: 13px;
+  white-space: nowrap;
+}

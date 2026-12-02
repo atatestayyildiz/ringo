@@ -1,3 +1,4 @@
+import { fetchQuickReplies } from "@/components/mesajlar/data";
 import { SettingsTabs } from "@/components/ayarlar/SettingsTabs";
 import type { MemberRow, PermKey } from "@/components/ayarlar/shared";
 import { Card, EmptyState } from "@/components/ui";
@@ -23,6 +24,10 @@ export default async function Page() {
     supabase.rpc("rules_summary_text"),
     supabase.rpc("push_status"),
   ]);
+
+  // Hazır cevaplar yalnız Messenger bayrağı açıkken (DB: has_feature) ve yöneticiye gösterilir.
+  const { data: messengerOn } = await supabase.rpc("has_feature", { p_key: "messenger" });
+  const quickReplies = messengerOn === true ? await fetchQuickReplies(supabase) : null;
 
   let emails = new Map<string, string>();
   let emailWarning: string | null = null;
@@ -69,6 +74,7 @@ export default async function Page() {
         members={members}
         emailWarning={emailWarning}
         selfPush={parsePushStatus(pushRes.data)}
+        quickReplies={quickReplies}
       />
     </>
   );

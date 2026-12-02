@@ -8,7 +8,6 @@ import {
   fetchThread,
   fetchThreads,
   serverClock,
-  untyped,
   type CustomerRef,
 } from "@/components/mesajlar/data";
 import { getSessionContext } from "@/lib/session";
@@ -21,7 +20,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ k?: string | string[] }> }) {
   const { member } = await getSessionContext();
-  const sb = untyped(await createClient());
+  const sb = await createClient();
 
   // Bayrak kapalıysa sayfa yok (DB'de RLS de aynı kuralı uygular).
   const { data: enabled } = await sb.rpc("has_feature", { p_key: "messenger" });

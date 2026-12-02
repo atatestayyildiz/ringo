@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { untyped, type Sb } from "./data";
+import type { Sb } from "./data";
 
 /**
  * Menüdeki okunmamış rozeti. Sunucu değeriyle başlar; sonra tek bir Realtime kanalı (tüm rozetler paylaşır)
@@ -26,7 +26,7 @@ async function refresh(sb: Sb) {
 }
 
 function open() {
-  const sb = untyped(createClient());
+  const sb = createClient();
   let timer: number | undefined;
   const schedule = () => {
     window.clearTimeout(timer);

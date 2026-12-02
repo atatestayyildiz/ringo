@@ -89,6 +89,7 @@ export function ChatPane({
   onBack,
   onAddCustomer,
   onLink,
+  onUnlink,
 }: {
   thread: Thread;
   messages: Msg[];
@@ -108,6 +109,7 @@ export function ChatPane({
   onBack: () => void;
   onAddCustomer?: () => void;
   onLink?: () => void;
+  onUnlink?: () => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -188,6 +190,7 @@ export function ChatPane({
           customer={customer}
           onAddCustomer={onAddCustomer}
           onLink={onLink}
+          onUnlink={onUnlink}
         />
       </header>
 

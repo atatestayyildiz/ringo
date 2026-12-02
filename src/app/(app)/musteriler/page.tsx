@@ -61,6 +61,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   if (atanan === "yok") query = query.is("assigned_to", null);
   else if (atanan) query = query.eq("assigned_to", atanan);
 
+  // ?m=<kimlik>: Messenger gibi yerlerden müşteri kartını doğrudan aç (RLS kapsamı dışındaysa açılmaz).
+  const mId = one(sp.m);
+  const openRes = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(mId)
+    ? await supabase.from("customers").select(CUSTOMER_COLUMNS).eq("id", mId).maybeSingle()
+    : null;
+  const openCustomer = (openRes?.data ?? null) as Customer | null;
+
   const filtered = Boolean(q || durum || asama || operator || atanan || musait);
   const from = (page - 1) * pageSize;
   const [{ data, count, error }, { data: memberRows }, allCount] = await Promise.all([
@@ -141,7 +148,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             Müşteriler yüklenemedi. Sayfayı yenileyin; sorun sürerse yöneticinize bildirin.
           </div>
         ) : (
-          <CustomerList rows={rows} members={members} viewer={viewer} filtered={filtered} total={total} />
+          <CustomerList key={openCustomer?.id ?? "list"} rows={rows} members={members} viewer={viewer} filtered={filtered} total={total} openCustomer={openCustomer} />
         )}
       </Card>
 

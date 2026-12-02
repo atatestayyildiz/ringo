@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Button, Input, Modal, useToast } from "@/components/ui";
 import { trimTime } from "@/lib/appointment";
 import { toUserMessage } from "@/lib/errors";
@@ -25,6 +25,9 @@ export function AppointmentDialog({
   title = "Ne zaman gelecek?",
   busy = false,
   error,
+  extra,
+  errorExtra,
+  submitLabel,
 }: {
   open: boolean;
   onClose: () => void;
@@ -35,10 +38,26 @@ export function AppointmentDialog({
   busy?: boolean;
   /** Sunucudan dönen hata (pencere açık kalır) */
   error?: string;
+  /** Gün seçiminin üstüne eklenen alanlar (ör. ad, telefon) */
+  extra?: ReactNode;
+  /** Hata mesajının altında ek eylem (ör. mevcut müşteriye bağla) */
+  errorExtra?: ReactNode;
+  submitLabel?: string;
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title}>
-      {open ? <Form onClose={onClose} onConfirm={onConfirm} initial={initial} busy={busy} error={error} /> : null}
+      {open ? (
+        <Form
+          onClose={onClose}
+          onConfirm={onConfirm}
+          initial={initial}
+          busy={busy}
+          error={error}
+          extra={extra}
+          errorExtra={errorExtra}
+          submitLabel={submitLabel}
+        />
+      ) : null}
     </Modal>
   );
 }
@@ -57,12 +76,18 @@ function Form({
   initial,
   busy,
   error,
+  extra,
+  errorExtra,
+  submitLabel = "Kaydet",
 }: {
   onClose: () => void;
   onConfirm: (v: AppointmentValue) => void;
   initial?: AppointmentValue;
   busy: boolean;
   error?: string;
+  extra?: ReactNode;
+  errorExtra?: ReactNode;
+  submitLabel?: string;
 }) {
   // Pencere açıldığındaki gün; açıkken değişmez
   const [{ today, tomorrow }] = useState(() => ({
@@ -106,6 +131,7 @@ function Form({
         submit();
       }}
     >
+      {extra}
       <div className="mu-ap-chips" role="group" aria-label="Gün">
         {chip("today", "Bugün", true)}
         {chip("tomorrow", "Yarın")}
@@ -138,12 +164,13 @@ function Form({
           {localError ?? error}
         </div>
       ) : null}
+      {errorExtra}
       <div className="modal-foot">
         <Button variant="soft" onClick={onClose}>
           Vazgeç
         </Button>
         <Button type="submit" variant="brand" disabled={busy}>
-          Kaydet
+          {submitLabel}
         </Button>
       </div>
     </form>

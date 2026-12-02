@@ -1,4 +1,5 @@
 import { AccentCard } from "@/components/profil/AccentCard";
+import { MessengerPushCard } from "@/components/profil/MessengerPushCard";
 import { PasswordCard } from "@/components/profil/PasswordCard";
 import { SecurityCard } from "@/components/profil/SecurityCard";
 import { PushCard } from "@/components/push/PushCard";
@@ -17,10 +18,11 @@ export default async function Page() {
   const supabase = await createClient();
   const { data: me } = await supabase
     .from("members")
-    .select("accent_color")
+    .select("accent_color, notify_messenger")
     .eq("id", ctx.member.id)
     .maybeSingle();
   const { data: pushData } = await supabase.rpc("push_status");
+  const { data: messengerOn } = await supabase.rpc("has_feature", { p_key: "messenger" });
   const { data: lockData } = await supabase.rpc("lock_status");
   const lockSt = parseLockStatus(lockData);
   const autoLockMinutes = lockSt?.auto_lock_minutes ?? 10;
@@ -50,6 +52,11 @@ export default async function Page() {
         <div className={`${s.cell} ${s.tg}`}>
           <PushCard initial={parsePushStatus(pushData)} />
         </div>
+        {messengerOn === true ? (
+          <div className={`${s.cell} ${s.tg}`}>
+            <MessengerPushCard initial={me?.notify_messenger ?? true} />
+          </div>
+        ) : null}
         <div className={`${s.cell} ${s.acc}`}>
           <AccentCard current={me?.accent_color ?? null} brandColor={ctx.settings.brand_color} isManager={isManager} />
         </div>

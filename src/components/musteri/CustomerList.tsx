@@ -17,15 +17,18 @@ export function CustomerList({
   viewer,
   filtered,
   total,
+  openCustomer,
 }: {
   rows: Customer[];
   members: MemberLite[];
   viewer: Viewer;
   filtered: boolean;
   total: number;
+  /** ?m= ile kimlikle açılan müşteri (sayfadaki satırlarda olmayabilir). */
+  openCustomer?: Customer | null;
 }) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = rows.find((r) => r.id === selectedId) ?? null;
+  const [selectedId, setSelectedId] = useState<string | null>(openCustomer?.id ?? null);
+  const selected = rows.find((r) => r.id === selectedId) ?? (openCustomer?.id === selectedId ? openCustomer : null) ?? null;
   const toast = useToast();
   const router = useRouter();
   const [checked, setChecked] = useState<Set<string>>(new Set());
@@ -244,7 +247,15 @@ export function CustomerList({
           </Button>
         </div>
       </Modal>
-      <CustomerSheet customer={selected} members={members} viewer={viewer} onClose={() => setSelectedId(null)} />
+      <CustomerSheet customer={selected} members={members} viewer={viewer} onClose={() => {
+          setSelectedId(null);
+          // ?m= adresi kapanınca temizlenir; yenilemede kart yeniden açılmasın.
+          const u = new URL(window.location.href);
+          if (u.searchParams.has("m")) {
+            u.searchParams.delete("m");
+            window.history.replaceState(null, "", `${u.pathname}${u.search}`);
+          }
+        }} />
     </>
   );
 }

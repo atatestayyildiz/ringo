@@ -2,7 +2,8 @@ import { toUserMessage } from "@/lib/errors";
 import { describeSendError, type MessengerGraph } from "./graph";
 import type { DbResult, MessengerDb } from "./rpc";
 
-export type SendResult = { ok: true; messageId: string } | { ok: false; error: string };
+export type SendResult = { ok: true; messageId: string } | { ok: false; error: string; messageId?: string };
+// messageId: gönderim hazırlığından sonra başarısız olduysa DB satırının kimliği (Tekrar dene aynı satırı yeniden dener).
 
 export const WINDOW_CLOSED_TEXT = "Müşterinin son mesajından 24 saat geçti, Facebook kuralı gereği cevap yazılamıyor.";
 const NOT_CONFIGURED = "Messenger bağlantısı yapılandırılmadı. Yöneticinize bildirin.";
@@ -31,7 +32,7 @@ export async function sendPreparedMessage(db: MessengerDb, graph: MessengerGraph
 
   if (!graph) {
     await complete(false, null, NOT_CONFIGURED);
-    return { ok: false, error: NOT_CONFIGURED };
+    return { ok: false, error: NOT_CONFIGURED, messageId };
   }
   try {
     const sent = await graph.sendText(p.page_id, p.psid, p.text, messageId);
@@ -42,6 +43,6 @@ export async function sendPreparedMessage(db: MessengerDb, graph: MessengerGraph
     const text = describeSendError(e);
     console.error("[messenger] gönderilemedi:", e instanceof Error ? e.message : "hata");
     await complete(false, null, text);
-    return { ok: false, error: text };
+    return { ok: false, error: text, messageId };
   }
 }

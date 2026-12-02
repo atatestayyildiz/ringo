@@ -1,5 +1,5 @@
-// Messenger DB fonksiyonları ve tabloları src/lib/database.types.ts'e henüz üretilmedi.
-// Tipler yenilenince bu dosya kaldırılıp doğrudan `client.rpc(...)` kullanılabilir.
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/lib/database.types";
 
 export type DbError = { code?: string | null; message?: string | null; hint?: string | null; details?: string | null };
 export type DbResult = { data: unknown; error: DbError | null };
@@ -23,5 +23,8 @@ export type MessengerDb = {
   };
 };
 
-/** Tipli Supabase istemcisini (admin ya da kullanıcı) bu dar yüzeye çevirir. */
-export const asMessengerDb = (client: unknown): MessengerDb => client as MessengerDb;
+/**
+ * Gerçek (tipli) Supabase istemcisini bu dar yüzeye çevirir. Yüzey yalnız test sahtelerinin uygulayabileceği kadar dardır;
+ * rpc adları ve bağımsız değişkenleri Database tiplerine göre sunucu tarafında zaten doğrulanır.
+ */
+export const asMessengerDb = (client: SupabaseClient<Database>): MessengerDb => client as unknown as MessengerDb;

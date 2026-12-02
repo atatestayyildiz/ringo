@@ -6,7 +6,7 @@ import { MadeBy } from "@/components/shell/MadeBy";
 import { MainNav, type NavKey } from "@/components/shell/MainNav";
 import { MobileMenu } from "@/components/shell/MobileMenu";
 import { UserMenu } from "@/components/shell/UserMenu";
-import { messengerNav, untyped } from "@/components/mesajlar/data";
+import { messengerNav } from "@/components/mesajlar/data";
 import { ToastProvider } from "@/components/ui";
 import { navKeys } from "@/lib/access";
 import { memberAccent } from "@/lib/accent";
@@ -26,7 +26,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const visible: NavKey[] = navKeys(member);
 
   // Mesajlar yalnız bayrak açıksa menüde; rozet okunmamış toplamı
-  const messenger = await messengerNav(untyped(await createClient()));
+  const messenger = await messengerNav(await createClient());
   if (messenger.enabled) visible.push("mesajlar");
   const badges = { mesajlar: messenger.unread };
 

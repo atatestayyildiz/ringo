@@ -27,6 +27,7 @@ export type Database = {
                   Row: {
                     "action": string,"created_at": string | null,"data": Json | null,"entity": string | null,"entity_id": string | null,"id": number,"member_id": string | null,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "action": string,"created_at"?: string | null,"data"?: Json | null,"entity"?: string | null,"entity_id"?: string | null,"id"?: number,"member_id"?: string | null,"tenant_id": string
                   }
@@ -50,13 +51,14 @@ isOneToOne: false
                   ]
                 },"call_attempts": {
                   Row: {
-                    "callback_at": string | null,"created_at": string | null,"customer_id": string,"id": string,"member_id": string,"note": string | null,"outcome": string,"tenant_id": string
+                    "archive": boolean,"callback_at": string | null,"created_at": string | null,"customer_id": string,"id": string,"member_id": string,"note": string | null,"outcome": string,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
-                    "callback_at"?: string | null,"created_at"?: string | null,"customer_id": string,"id"?: string,"member_id": string,"note"?: string | null,"outcome": string,"tenant_id": string
+                    "archive"?: boolean,"callback_at"?: string | null,"created_at"?: string | null,"customer_id": string,"id"?: string,"member_id": string,"note"?: string | null,"outcome": string,"tenant_id": string
                   }
                   Update: {
-                    "callback_at"?: string | null,"created_at"?: string | null,"customer_id"?: string,"id"?: string,"member_id"?: string,"note"?: string | null,"outcome"?: string,"tenant_id"?: string
+                    "archive"?: boolean,"callback_at"?: string | null,"created_at"?: string | null,"customer_id"?: string,"id"?: string,"member_id"?: string,"note"?: string | null,"outcome"?: string,"tenant_id"?: string
                   }
                   Relationships: [
                     {
@@ -83,6 +85,7 @@ isOneToOne: false
                   Row: {
                     "created_at": string,"customer_id": string,"id": string,"member_id": string,"note": string,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_at"?: string,"customer_id": string,"id"?: string,"member_id": string,"note": string,"tenant_id": string
                   }
@@ -112,13 +115,14 @@ isOneToOne: false
                   ]
                 },"customers": {
                   Row: {
-                    "amount": string | null,"revive_active": boolean,"revived_at": string | null,"revived_by": string | null,"applied_at": string | null,"appointment_day": string | null,"appointment_time": string | null,"assigned_to": string | null,"attempts_in_round": number,"birth_date": string | null,"call_status": string,"consent": boolean,"created_at": string | null,"full_name": string,"id": string,"last_note": string | null,"last_outcome": string | null,"next_call_at": string,"operator": string | null,"phone": string,"phone_alt": string | null,"pipeline_stage": string | null,"pool_count": number,"source": string,"source_detail": string | null,"tenant_id": string,"updated_at": string | null
+                    "amount": string | null,"applied_at": string | null,"appointment_day": string | null,"appointment_time": string | null,"assigned_to": string | null,"attempts_in_round": number,"birth_date": string | null,"call_status": string,"consent": boolean,"created_at": string | null,"full_name": string,"id": string,"last_note": string | null,"last_outcome": string | null,"missed_appointments": number,"next_call_at": string,"operator": string | null,"phone": string,"phone_alt": string | null,"pipeline_stage": string | null,"pool_count": number,"returned_at": string | null,"returned_reason": string | null,"revive_active": boolean,"revived_at": string | null,"revived_by": string | null,"source": string,"source_detail": string | null,"tenant_id": string,"updated_at": string | null,"_archive_eligible": boolean | null
                   }
+                  ComputedFields: "_archive_eligible"
                   Insert: {
-                    "amount"?: string | null,"revive_active"?: boolean,"revived_at"?: string | null,"revived_by"?: string | null,"applied_at"?: string | null,"appointment_day"?: string | null,"appointment_time"?: string | null,"assigned_to"?: string | null,"attempts_in_round"?: number,"birth_date"?: string | null,"call_status"?: string,"consent"?: boolean,"created_at"?: string | null,"full_name": string,"id"?: string,"last_note"?: string | null,"last_outcome"?: string | null,"next_call_at"?: string,"operator"?: string | null,"phone": string,"phone_alt"?: string | null,"pipeline_stage"?: string | null,"pool_count"?: number,"source"?: string,"source_detail"?: string | null,"tenant_id": string,"updated_at"?: string | null
+                    "amount"?: string | null,"applied_at"?: string | null,"appointment_day"?: string | null,"appointment_time"?: string | null,"assigned_to"?: string | null,"attempts_in_round"?: number,"birth_date"?: string | null,"call_status"?: string,"consent"?: boolean,"created_at"?: string | null,"full_name": string,"id"?: string,"last_note"?: string | null,"last_outcome"?: string | null,"missed_appointments"?: number,"next_call_at"?: string,"operator"?: string | null,"phone": string,"phone_alt"?: string | null,"pipeline_stage"?: string | null,"pool_count"?: number,"returned_at"?: string | null,"returned_reason"?: string | null,"revive_active"?: boolean,"revived_at"?: string | null,"revived_by"?: string | null,"source"?: string,"source_detail"?: string | null,"tenant_id": string,"updated_at"?: string | null
                   }
                   Update: {
-                    "amount"?: string | null,"revive_active"?: boolean,"revived_at"?: string | null,"revived_by"?: string | null,"applied_at"?: string | null,"appointment_day"?: string | null,"appointment_time"?: string | null,"assigned_to"?: string | null,"attempts_in_round"?: number,"birth_date"?: string | null,"call_status"?: string,"consent"?: boolean,"created_at"?: string | null,"full_name"?: string,"id"?: string,"last_note"?: string | null,"last_outcome"?: string | null,"next_call_at"?: string,"operator"?: string | null,"phone"?: string,"phone_alt"?: string | null,"pipeline_stage"?: string | null,"pool_count"?: number,"source"?: string,"source_detail"?: string | null,"tenant_id"?: string,"updated_at"?: string | null
+                    "amount"?: string | null,"applied_at"?: string | null,"appointment_day"?: string | null,"appointment_time"?: string | null,"assigned_to"?: string | null,"attempts_in_round"?: number,"birth_date"?: string | null,"call_status"?: string,"consent"?: boolean,"created_at"?: string | null,"full_name"?: string,"id"?: string,"last_note"?: string | null,"last_outcome"?: string | null,"missed_appointments"?: number,"next_call_at"?: string,"operator"?: string | null,"phone"?: string,"phone_alt"?: string | null,"pipeline_stage"?: string | null,"pool_count"?: number,"returned_at"?: string | null,"returned_reason"?: string | null,"revive_active"?: boolean,"revived_at"?: string | null,"revived_by"?: string | null,"source"?: string,"source_detail"?: string | null,"tenant_id"?: string,"updated_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -139,6 +143,7 @@ isOneToOne: false
                   Row: {
                     "created_at": string | null,"customer_id": string,"day": string,"id": string,"member_id": string,"position": number,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_at"?: string | null,"customer_id": string,"day": string,"id"?: string,"member_id": string,"position": number,"tenant_id": string
                   }
@@ -166,15 +171,42 @@ isOneToOne: false
       referencedColumns: ["tenant_id","id"]
     }
                   ]
-                },"members": {
+                },"feature_flags": {
                   Row: {
-                    "absent_on": string | null,"accent_color": string | null,"created_at": string | null,"full_name": string,"id": string,"is_active": boolean,"auto_lock_minutes": number,"locked_at": string | null,"pin_failed": number,"pin_hash": string | null,"notify_appointment": boolean,"notify_callback": boolean,"notify_morning": boolean,"notify_summary": boolean,"permissions": NonNullable<Json>,"role": string,"tenant_id": string,"user_id": string | null
+                    "audience": string,"key": string,"member_ids": (string)[],"tenant_id": string,"updated_at": string,"updated_by": string | null
                   }
+                  ComputedFields: never
                   Insert: {
-                    "absent_on"?: string | null,"accent_color"?: string | null,"created_at"?: string | null,"full_name": string,"id"?: string,"is_active"?: boolean,"auto_lock_minutes"?: number,"locked_at"?: string | null,"pin_failed"?: number,"pin_hash"?: string | null,"notify_appointment"?: boolean,"notify_callback"?: boolean,"notify_morning"?: boolean,"notify_summary"?: boolean,"permissions"?: NonNullable<Json>,"role": string,"tenant_id": string,"user_id": string
+                    "audience"?: string,"key": string,"member_ids"?: (string)[],"tenant_id": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "absent_on"?: string | null,"accent_color"?: string | null,"created_at"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"auto_lock_minutes"?: number,"locked_at"?: string | null,"pin_failed"?: number,"pin_hash"?: string | null,"notify_appointment"?: boolean,"notify_callback"?: boolean,"notify_morning"?: boolean,"notify_summary"?: boolean,"permissions"?: NonNullable<Json>,"role"?: string,"tenant_id"?: string,"user_id"?: string
+                    "audience"?: string,"key"?: string,"member_ids"?: (string)[],"tenant_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "feature_flags_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "feature_flags_tenant_id_updated_by_fkey"
+      columns: ["tenant_id","updated_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"members": {
+                  Row: {
+                    "absent_on": string | null,"accent_color": string | null,"auto_lock_minutes": number,"auto_lock_minutes_mobile": number,"created_at": string | null,"full_name": string,"id": string,"is_active": boolean,"locked_at": string | null,"notify_appointment": boolean,"notify_callback": boolean,"notify_messenger": boolean,"notify_morning": boolean,"notify_summary": boolean,"permissions": NonNullable<Json>,"pin_failed": number,"pin_hash": string | null,"pin_length": number,"role": string,"tenant_id": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "absent_on"?: string | null,"accent_color"?: string | null,"auto_lock_minutes"?: number,"auto_lock_minutes_mobile"?: number,"created_at"?: string | null,"full_name": string,"id"?: string,"is_active"?: boolean,"locked_at"?: string | null,"notify_appointment"?: boolean,"notify_callback"?: boolean,"notify_messenger"?: boolean,"notify_morning"?: boolean,"notify_summary"?: boolean,"permissions"?: NonNullable<Json>,"pin_failed"?: number,"pin_hash"?: string | null,"pin_length"?: number,"role": string,"tenant_id": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "absent_on"?: string | null,"accent_color"?: string | null,"auto_lock_minutes"?: number,"auto_lock_minutes_mobile"?: number,"created_at"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"locked_at"?: string | null,"notify_appointment"?: boolean,"notify_callback"?: boolean,"notify_messenger"?: boolean,"notify_morning"?: boolean,"notify_summary"?: boolean,"permissions"?: NonNullable<Json>,"pin_failed"?: number,"pin_hash"?: string | null,"pin_length"?: number,"role"?: string,"tenant_id"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -185,10 +217,95 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"messenger_attachments": {
+                  Row: {
+                    "created_at": string,"id": string,"kind": string,"message_id": string,"position": number,"storage_path": string | null,"tenant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"kind": string,"message_id": string,"position"?: number,"storage_path"?: string | null,"tenant_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"kind"?: string,"message_id"?: string,"position"?: number,"storage_path"?: string | null,"tenant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "messenger_attachments_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "messenger_attachments_tenant_id_message_id_fkey"
+      columns: ["tenant_id","message_id"]
+isOneToOne: false
+      referencedRelation: "messenger_messages"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"messenger_messages": {
+                  Row: {
+                    "body": string | null,"created_at": string,"direction": string,"error": string | null,"id": string,"mid": string | null,"sender_member_id": string | null,"source": string | null,"status": string,"tenant_id": string,"thread_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"created_at"?: string,"direction": string,"error"?: string | null,"id"?: string,"mid"?: string | null,"sender_member_id"?: string | null,"source"?: string | null,"status"?: string,"tenant_id": string,"thread_id": string
+                  }
+                  Update: {
+                    "body"?: string | null,"created_at"?: string,"direction"?: string,"error"?: string | null,"id"?: string,"mid"?: string | null,"sender_member_id"?: string | null,"source"?: string | null,"status"?: string,"tenant_id"?: string,"thread_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "messenger_messages_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "messenger_messages_tenant_id_sender_member_id_fkey"
+      columns: ["tenant_id","sender_member_id"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "messenger_messages_tenant_id_thread_id_fkey"
+      columns: ["tenant_id","thread_id"]
+isOneToOne: false
+      referencedRelation: "messenger_threads"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"messenger_threads": {
+                  Row: {
+                    "created_at": string,"customer_id": string | null,"full_name": string | null,"id": string,"last_direction": string | null,"last_inbound_at": string | null,"last_message_at": string,"last_notified_at": string | null,"last_snippet": string | null,"page_id": string,"psid": string,"tenant_id": string,"unread_count": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"customer_id"?: string | null,"full_name"?: string | null,"id"?: string,"last_direction"?: string | null,"last_inbound_at"?: string | null,"last_message_at"?: string,"last_notified_at"?: string | null,"last_snippet"?: string | null,"page_id": string,"psid": string,"tenant_id": string,"unread_count"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"customer_id"?: string | null,"full_name"?: string | null,"id"?: string,"last_direction"?: string | null,"last_inbound_at"?: string | null,"last_message_at"?: string,"last_notified_at"?: string | null,"last_snippet"?: string | null,"page_id"?: string,"psid"?: string,"tenant_id"?: string,"unread_count"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "messenger_threads_tenant_id_customer_id_fkey"
+      columns: ["tenant_id","customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "messenger_threads_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"meta_connections": {
                   Row: {
                     "connected_at": string | null,"last_error": string | null,"last_error_at": string | null,"last_lead_at": string | null,"last_sync_at": string | null,"page_id": string,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "connected_at"?: string | null,"last_error"?: string | null,"last_error_at"?: string | null,"last_lead_at"?: string | null,"last_sync_at"?: string | null,"page_id": string,"tenant_id": string
                   }
@@ -208,6 +325,7 @@ isOneToOne: true
                   Row: {
                     "attempts": number,"created_at": string,"customer_id": string | null,"event_time": string,"id": string,"last_error": string | null,"leadgen_id": string,"sent_at": string | null,"signal": string,"status": string,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "attempts"?: number,"created_at"?: string,"customer_id"?: string | null,"event_time"?: string,"id"?: string,"last_error"?: string | null,"leadgen_id": string,"sent_at"?: string | null,"signal": string,"status"?: string,"tenant_id": string
                   }
@@ -227,6 +345,7 @@ isOneToOne: false
                   Row: {
                     "created_time": string | null,"customer_id": string | null,"form_id": string | null,"id": string,"leadgen_id": string,"received_at": string | null,"result": string,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_time"?: string | null,"customer_id"?: string | null,"form_id"?: string | null,"id"?: string,"leadgen_id": string,"received_at"?: string | null,"result": string,"tenant_id": string
                   }
@@ -246,6 +365,7 @@ isOneToOne: false
                   Row: {
                     "attempts": number,"claimed_at": string,"created_at": string | null,"day": string,"error": string | null,"id": number,"kind": string,"member_id": string,"ref_id": string | null,"status": string,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "attempts"?: number,"claimed_at"?: string,"created_at"?: string | null,"day": string,"error"?: string | null,"id"?: number,"kind": string,"member_id": string,"ref_id"?: string | null,"status": string,"tenant_id": string
                   }
@@ -269,13 +389,14 @@ isOneToOne: false
                   ]
                 },"pipeline_events": {
                   Row: {
-                    "created_at": string | null,"customer_id": string,"id": string,"member_id": string,"note": string | null,"stage": string,"tenant_id": string
+                    "created_at": string | null,"customer_id": string,"id": string,"member_id": string,"migrated": boolean,"note": string | null,"stage": string,"tenant_id": string
                   }
+                  ComputedFields: never
                   Insert: {
-                    "created_at"?: string | null,"customer_id": string,"id"?: string,"member_id": string,"note"?: string | null,"stage": string,"tenant_id": string
+                    "created_at"?: string | null,"customer_id": string,"id"?: string,"member_id": string,"migrated"?: boolean,"note"?: string | null,"stage": string,"tenant_id": string
                   }
                   Update: {
-                    "created_at"?: string | null,"customer_id"?: string,"id"?: string,"member_id"?: string,"note"?: string | null,"stage"?: string,"tenant_id"?: string
+                    "created_at"?: string | null,"customer_id"?: string,"id"?: string,"member_id"?: string,"migrated"?: boolean,"note"?: string | null,"stage"?: string,"tenant_id"?: string
                   }
                   Relationships: [
                     {
@@ -302,6 +423,7 @@ isOneToOne: false
                   Row: {
                     "auth": string,"created_at": string,"endpoint": string,"id": string,"last_seen_at": string,"member_id": string,"p256dh": string,"tenant_id": string,"user_agent": string | null
                   }
+                  ComputedFields: never
                   Insert: {
                     "auth": string,"created_at"?: string,"endpoint": string,"id"?: string,"last_seen_at"?: string,"member_id": string,"p256dh": string,"tenant_id": string,"user_agent"?: string | null
                   }
@@ -323,15 +445,36 @@ isOneToOne: false
       referencedColumns: ["tenant_id","id"]
     }
                   ]
-                },"tenant_settings": {
+                },"quick_replies": {
                   Row: {
-                    "appointment_lead_minutes": number,"birthday_notice_days": number,"brand_color": string,"brand_name": string,"claim_limit": number,"distribution_hour": number,"distribution_minute": number,"distribution_mode": string,"logo_url": string | null,"max_attempts": number,"max_rounds": number,"pool_wait_days": number,"push_enabled": boolean,"summary_hour": number,"summary_minute": number,"tenant_id": string
+                    "body": string,"created_at": string,"id": string,"position": number,"tenant_id": string,"title": string,"updated_at": string
                   }
+                  ComputedFields: never
                   Insert: {
-                    "appointment_lead_minutes"?: number,"birthday_notice_days"?: number,"brand_color"?: string,"brand_name"?: string,"claim_limit"?: number,"distribution_hour"?: number,"distribution_minute"?: number,"distribution_mode"?: string,"logo_url"?: string | null,"max_attempts"?: number,"max_rounds"?: number,"pool_wait_days"?: number,"push_enabled"?: boolean,"summary_hour"?: number,"summary_minute"?: number,"tenant_id": string
+                    "body": string,"created_at"?: string,"id"?: string,"position"?: number,"tenant_id": string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "appointment_lead_minutes"?: number,"birthday_notice_days"?: number,"brand_color"?: string,"brand_name"?: string,"claim_limit"?: number,"distribution_hour"?: number,"distribution_minute"?: number,"distribution_mode"?: string,"logo_url"?: string | null,"max_attempts"?: number,"max_rounds"?: number,"pool_wait_days"?: number,"push_enabled"?: boolean,"summary_hour"?: number,"summary_minute"?: number,"tenant_id"?: string
+                    "body"?: string,"created_at"?: string,"id"?: string,"position"?: number,"tenant_id"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "quick_replies_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"tenant_settings": {
+                  Row: {
+                    "appointment_lead_minutes": number,"birthday_notice_days": number,"brand_color": string,"brand_name": string,"claim_limit": number,"distribution_hour": number,"distribution_minute": number,"distribution_mode": string,"logo_url": string | null,"max_attempts": number,"max_rounds": number,"missed_daily_cap": number,"pool_wait_days": number,"push_enabled": boolean,"summary_hour": number,"summary_minute": number,"tenant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointment_lead_minutes"?: number,"birthday_notice_days"?: number,"brand_color"?: string,"brand_name"?: string,"claim_limit"?: number,"distribution_hour"?: number,"distribution_minute"?: number,"distribution_mode"?: string,"logo_url"?: string | null,"max_attempts"?: number,"max_rounds"?: number,"missed_daily_cap"?: number,"pool_wait_days"?: number,"push_enabled"?: boolean,"summary_hour"?: number,"summary_minute"?: number,"tenant_id": string
+                  }
+                  Update: {
+                    "appointment_lead_minutes"?: number,"birthday_notice_days"?: number,"brand_color"?: string,"brand_name"?: string,"claim_limit"?: number,"distribution_hour"?: number,"distribution_minute"?: number,"distribution_mode"?: string,"logo_url"?: string | null,"max_attempts"?: number,"max_rounds"?: number,"missed_daily_cap"?: number,"pool_wait_days"?: number,"push_enabled"?: boolean,"summary_hour"?: number,"summary_minute"?: number,"tenant_id"?: string
                   }
                   Relationships: [
                     {
@@ -346,6 +489,7 @@ isOneToOne: true
                   Row: {
                     "created_at": string | null,"id": string,"name": string
                   }
+                  ComputedFields: never
                   Insert: {
                     "created_at"?: string | null,"id"?: string,"name": string
                   }
@@ -361,23 +505,107 @@ isOneToOne: true
             [_ in never]: never
           }
           Functions: {
-"add_customer_note":
-{ Args: { "p_customer": string,"p_note": string }; Returns: Database["public"]["Tables"]["customer_notes"]["Row"]
+            "_archive_eligible":
+{ Args: { "c": Omit<Database["public"]['Tables']["customers"]['Row'], Database["public"]['Tables']["customers"]['ComputedFields']> }; Returns: boolean
                            },
-            "_audit":
+"_assert_unlocked":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"_audit":
 { Args: { "p_action": string,"p_data": Json,"p_entity": string,"p_entity_id": string,"p_member": string,"p_tenant": string }; Returns: undefined
                            },
+"_call_meta_sync":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"_call_notify":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"_can_manage":
+{ Args: { "c": Omit<Database["public"]['Tables']["customers"]['Row'], Database["public"]['Tables']["customers"]['ComputedFields']>,"m": Omit<Database["public"]['Tables']["members"]['Row'], Database["public"]['Tables']["members"]['ComputedFields']> }; Returns: boolean
+                           },
 "_can_view":
-{ Args: { "c": Database["public"]['Tables']["customers"]['Row'],"m": Database["public"]['Tables']["members"]['Row'] }; Returns: boolean
+{ Args: { "c": Omit<Database["public"]['Tables']["customers"]['Row'], Database["public"]['Tables']["customers"]['ComputedFields']>,"m": Omit<Database["public"]['Tables']["members"]['Row'], Database["public"]['Tables']["members"]['ComputedFields']> }; Returns: boolean
                            },
 "_can_work":
-{ Args: { "c": Database["public"]['Tables']["customers"]['Row'],"m": Database["public"]['Tables']["members"]['Row'] }; Returns: boolean
+{ Args: { "c": Omit<Database["public"]['Tables']["customers"]['Row'], Database["public"]['Tables']["customers"]['ComputedFields']>,"m": Omit<Database["public"]['Tables']["members"]['Row'], Database["public"]['Tables']["members"]['ComputedFields']> }; Returns: boolean
+                           },
+"_delete_customer_core":
+{ Args: { "p_actor": Omit<Database["public"]['Tables']["members"]['Row'], Database["public"]['Tables']["members"]['ComputedFields']>,"p_customer": string,"p_reason": string }; Returns: undefined
                            },
 "_distribute_day_for":
 { Args: { "p_day": string,"p_tenant": string }; Returns: number
                            },
+"_feature_allows":
+{ Args: { "p_key": string,"p_member": string,"p_tenant": string }; Returns: boolean
+                           },
 "_has_perm":
-{ Args: { "m": Database["public"]['Tables']["members"]['Row'],"p_perm": string }; Returns: boolean
+{ Args: { "m": Omit<Database["public"]['Tables']["members"]['Row'], Database["public"]['Tables']["members"]['ComputedFields']>,"p_perm": string }; Returns: boolean
+                           },
+"_huni_v2_migrate":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"_ingest_customer_row":
+{ Args: { "p_applied_at": string,"p_birth_date": string,"p_full_name": string,"p_member": string,"p_note": string,"p_operator": string,"p_phone": string,"p_phone_alt": string,"p_source": string,"p_source_detail": string,"p_tenant": string }; Returns: Json
+                           },
+"_lost_customer_rows":
+{ Args: { "p_tenant": string }; Returns: {
+              "category": string,"customer_id": string
+            }[]
+                           },
+"_messenger_add_attachment":
+{ Args: { "p_kind": string,"p_message": string,"p_position": number,"p_storage_path"?: string }; Returns: string
+                           },
+"_messenger_ingest":
+{ Args: { "p_attachment_kinds"?: (string)[],"p_count_unread"?: boolean,"p_direction": string,"p_mid": string,"p_name"?: string,"p_page_id": string,"p_psid": string,"p_ringo_message"?: string,"p_sent_at": string,"p_text": string }; Returns: Json
+                           },
+"_messenger_member":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "absent_on": string | null,
+"accent_color": string | null,
+"auto_lock_minutes": number,
+"auto_lock_minutes_mobile": number,
+"created_at": string | null,
+"full_name": string,
+"id": string,
+"is_active": boolean,
+"locked_at": string | null,
+"notify_appointment": boolean,
+"notify_callback": boolean,
+"notify_messenger": boolean,
+"notify_morning": boolean,
+"notify_summary": boolean,
+"permissions": NonNullable<Json>,
+"pin_failed": number,
+"pin_hash": string | null,
+"pin_length": number,
+"role": string,
+"tenant_id": string,
+"user_id": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "members"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"_messenger_push_targets":
+{ Args: { "p_tenant": string }; Returns: {
+              "member_id": string
+            }[]
+                           },
+"_messenger_snippet":
+{ Args: { "p_kinds": (string)[],"p_text": string }; Returns: string
+                           },
+"_meta_salvage_phone":
+{ Args: { "p": string }; Returns: string
+                           },
+"_meta_signal":
+{ Args: { "p_stage": string,"p_status": string }; Returns: string
+                           } |
+{ Args: { "p_last_outcome": string,"p_stage": string,"p_status": string }; Returns: string
+                           },
+"_move_open_work":
+{ Args: { "p_day": string,"p_from": string,"p_tenant": string,"p_to": (string)[] }; Returns: number
                            },
 "_name_initials":
 { Args: { "p": string }; Returns: string
@@ -394,15 +622,96 @@ isOneToOne: true
 "_notification_finish":
 { Args: { "p_error": string,"p_id": number,"p_status": string }; Returns: undefined
                            },
+"_notification_since":
+{ Args: { "p_kind": string,"p_ref_id": string }; Returns: string
+                           },
 "_notification_targets":
 { Args: { "p_now": string }; Returns: {
               "kind": string,"member_id": string,"payload": Json,"ref_id": string,"tenant_id": string
             }[]
                            },
+"_open_claim_count":
+{ Args: { "p_member": string,"p_tenant": string }; Returns: number
+                           },
+"_pin_is_weak":
+{ Args: { "p": string }; Returns: boolean
+                           },
+"_push_name":
+{ Args: { "p_full_name": string }; Returns: Json
+                           },
+"_reassign_core":
+{ Args: { "p_actor": Omit<Database["public"]['Tables']["members"]['Row'], Database["public"]['Tables']["members"]['ComputedFields']>,"p_customer": string,"p_target": Omit<Database["public"]['Tables']["members"]['Row'], Database["public"]['Tables']["members"]['ComputedFields']> }; Returns: {
+              "amount": string | null,
+"applied_at": string | null,
+"appointment_day": string | null,
+"appointment_time": string | null,
+"assigned_to": string | null,
+"attempts_in_round": number,
+"birth_date": string | null,
+"call_status": string,
+"consent": boolean,
+"created_at": string | null,
+"full_name": string,
+"id": string,
+"last_note": string | null,
+"last_outcome": string | null,
+"missed_appointments": number,
+"next_call_at": string,
+"operator": string | null,
+"phone": string,
+"phone_alt": string | null,
+"pipeline_stage": string | null,
+"pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
+"source": string,
+"source_detail": string | null,
+"tenant_id": string,
+"updated_at": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "customers"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "_recipients":
 { Args: { "p_day": string,"p_exclude"?: string,"p_tenant": string }; Returns: {
               "full_name": string,"id": string
             }[]
+                           },
+"_release_to_queue":
+{ Args: { "p_customers": (string)[],"p_tenant": string }; Returns: number
+                           },
+"_report_range":
+{ Args: { "p_from": string,"p_member": string,"p_tenant": string,"p_to": string }; Returns: Json
+                           },
+"_scheduled_distribution_at":
+{ Args: { "p_now": string }; Returns: number
+                           },
+"add_customer_note":
+{ Args: { "p_customer": string,"p_note": string }; Returns: {
+              "created_at": string,
+"customer_id": string,
+"id": string,
+"member_id": string,
+"note": string,
+"tenant_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "customer_notes"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"anonymize_member":
+{ Args: { "p_member": string }; Returns: string
+                           },
+"archive_list":
+{ Args: { "p_from"?: string,"p_limit"?: number,"p_offset"?: number,"p_operator"?: string,"p_outcome"?: string,"p_q"?: string,"p_sort"?: string,"p_to"?: string }; Returns: Json
                            },
 "auth_assigned_today":
 { Args: { "p_customer": string }; Returns: boolean
@@ -422,88 +731,22 @@ isOneToOne: true
 "auth_tenant_id":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"auth_unlocked":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "birthday_in_year":
 { Args: { "p_birth": string,"p_year": number }; Returns: string
                            },
 "birthday_next":
 { Args: { "p_birth": string,"p_from": string }; Returns: string
                            },
-"current_member":
-{ Args: Record<PropertyKey, never>; Returns: {
-              "absent_on": string | null,
-"created_at": string | null,
-"full_name": string,
-"id": string,
-"is_active": boolean,
-"notify_appointment": boolean,
-"notify_callback": boolean,
-"notify_morning": boolean,
-"notify_summary": boolean,
-"permissions": NonNullable<Json>,
-"role": string,
-"tenant_id": string,
-"user_id": string
-            }
-                          SetofOptions: {
-        from: "*"
-        to: "members"
-        isOneToOne: true
-        isSetofReturn: false
-      } },
-"day_summary":
-{ Args: { "p_day"?: string }; Returns: {
-              "appointments": number,"assigned": number,"done": number,"full_name": string,"member_id": string,"reached": number,"retries": number
-            }[]
-                           },
-"delete_customer":
-{ Args: { "p_customer": string,"p_reason"?: string }; Returns: undefined
-                           },
-"delete_customers":
-{ Args: { "p_customers": string[] }; Returns: number
-                           },
-"delete_all_customers":
-{ Args: { "p_expected": number }; Returns: number
-                           },
-"meta_connect_for":
-{ Args: { "p_tenant": string,"p_page_id": string }; Returns: undefined
-                           },
-"meta_status":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"meta_tenant_for_page":
-{ Args: { "p_page_id": string }; Returns: string | null
-                           },
-"meta_connections_list":
-{ Args: Record<PropertyKey, never>; Returns: { tenant_id: string; page_id: string; last_sync_at: string | null }[]
-                           },
-"ingest_meta_lead":
-{ Args: { "p_tenant": string,"p_leadgen_id": string,"p_form_id": string | null,"p_created_time": string | null,"p_full_name": string | null,"p_phone": string | null,"p_note": string | null,"p_source_detail": string | null,"p_operator"?: string | null,"p_phone_alt"?: string | null,"p_amount"?: string | null }; Returns: Json
-                           },
-"meta_record_status":
-{ Args: { "p_tenant": string,"p_ok": boolean,"p_error"?: string | null,"p_synced"?: boolean }; Returns: undefined
-                           },
-"distribute_day":
-{ Args: { "p_day"?: string }; Returns: number
-                           },
-"import_customers":
-{ Args: { "p_rows": Json,"p_source_detail": string }; Returns: Json
+"claim_archive_customers":
+{ Args: { "p_customers": (string)[] }; Returns: Json
                            },
 "claim_next":
-{ Args: Record<PropertyKey, never>; Returns: Database["public"]["Tables"]["customers"]["Row"]
-                           },
-"claim_queue_status":
 { Args: Record<PropertyKey, never>; Returns: {
-              "claim_limit": number,"mode": string,"open_count": number,"waiting": number
-            }[]
-                           },
-"list_pool":
-{ Args: Record<PropertyKey, never>; Returns: {
-              "full_name": string,"id": string,"last_member_name": string | null,"last_outcome": string | null,"next_call_at": string,"operator": string | null,"pool_count": number
-            }[]
-                           },
-"log_call":
-{ Args: { "p_appointment_day"?: string,"p_appointment_time"?: string,"p_callback_at"?: string,"p_customer": string,"p_note"?: string,"p_outcome": string }; Returns: {
-              "applied_at": string | null,
+              "amount": string | null,
+"applied_at": string | null,
 "appointment_day": string | null,
 "appointment_time": string | null,
 "assigned_to": string | null,
@@ -516,12 +759,132 @@ isOneToOne: true
 "id": string,
 "last_note": string | null,
 "last_outcome": string | null,
+"missed_appointments": number,
 "next_call_at": string,
 "operator": string | null,
 "phone": string,
 "phone_alt": string | null,
 "pipeline_stage": string | null,
 "pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
+"source": string,
+"source_detail": string | null,
+"tenant_id": string,
+"updated_at": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "customers"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"claim_queue_status":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "claim_limit": number,"mode": string,"open_count": number,"waiting": number
+            }[]
+                           },
+"current_member":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "absent_on": string | null,
+"accent_color": string | null,
+"auto_lock_minutes": number,
+"auto_lock_minutes_mobile": number,
+"created_at": string | null,
+"full_name": string,
+"id": string,
+"is_active": boolean,
+"locked_at": string | null,
+"notify_appointment": boolean,
+"notify_callback": boolean,
+"notify_messenger": boolean,
+"notify_morning": boolean,
+"notify_summary": boolean,
+"permissions": NonNullable<Json>,
+"pin_failed": number,
+"pin_hash": string | null,
+"pin_length": number,
+"role": string,
+"tenant_id": string,
+"user_id": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "members"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"day_summary":
+{ Args: { "p_day"?: string }; Returns: {
+              "appointments": number,"assigned": number,"done": number,"full_name": string,"member_id": string,"reached": number,"retries": number
+            }[]
+                           },
+"deactivate_member":
+{ Args: { "p_member": string }; Returns: number
+                           },
+"delete_all_customers":
+{ Args: { "p_expected": number }; Returns: number
+                           },
+"delete_customer":
+{ Args: { "p_customer": string,"p_reason"?: string }; Returns: undefined
+                           },
+"delete_customers":
+{ Args: { "p_customers": (string)[] }; Returns: number
+                           },
+"distribute_day":
+{ Args: { "p_day"?: string }; Returns: number
+                           },
+"has_feature":
+{ Args: { "p_key": string }; Returns: boolean
+                           },
+"import_customers":
+{ Args: { "p_rows": Json,"p_source_detail": string }; Returns: Json
+                           },
+"ingest_meta_lead":
+{ Args: { "p_tenant": string,"p_leadgen_id": string,"p_form_id": string | null,"p_created_time": string | null,"p_full_name": string | null,"p_phone": string | null,"p_note": string | null,"p_source_detail": string | null,"p_operator"?: string | null,"p_phone_alt"?: string | null,"p_amount"?: string | null }; Returns: Json
+                           },
+"list_pool":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "full_name": string,"id": string,"last_member_name": string,"last_outcome": string,"next_call_at": string,"operator": string,"pool_count": number
+            }[]
+                           },
+"lock_me":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"lock_status":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"log_call":
+{ Args: { "p_appointment_day"?: string,"p_appointment_time"?: string,"p_callback_at"?: string,"p_customer": string,"p_note"?: string,"p_outcome": string }; Returns: {
+              "amount": string | null,
+"applied_at": string | null,
+"appointment_day": string | null,
+"appointment_time": string | null,
+"assigned_to": string | null,
+"attempts_in_round": number,
+"birth_date": string | null,
+"call_status": string,
+"consent": boolean,
+"created_at": string | null,
+"full_name": string,
+"id": string,
+"last_note": string | null,
+"last_outcome": string | null,
+"missed_appointments": number,
+"next_call_at": string,
+"operator": string | null,
+"phone": string,
+"phone_alt": string | null,
+"pipeline_stage": string | null,
+"pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
 "source": string,
 "source_detail": string | null,
 "tenant_id": string,
@@ -536,40 +899,150 @@ isOneToOne: true
 "log_export":
 { Args: { "p_filters"?: Json,"p_kind": string,"p_rows": number }; Returns: undefined
                            },
-"lock_status":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"lock_me":
-{ Args: Record<PropertyKey, never>; Returns: undefined
-                           },
-"unlock_with_pin":
-{ Args: { "p_pin": string }; Returns: Json
-                           },
-"set_my_pin":
-{ Args: { "p_new": string,"p_current_pin"?: string }; Returns: undefined
-                           },
-"set_my_auto_lock_mobile":
-{ Args: { "p_minutes": number }; Returns: undefined
-                           },
-"set_my_auto_lock":
-{ Args: { "p_minutes": number }; Returns: undefined
-                           },
-"reset_member_pin":
-{ Args: { "p_member": string }; Returns: undefined
-                           },
-"anonymize_member":
-{ Args: { "p_member": string }; Returns: string
-                           },
-"auth_unlocked":
-{ Args: Record<PropertyKey, never>; Returns: boolean
-                           },
 "login_branding":
 { Args: Record<PropertyKey, never>; Returns: {
               "brand_color": string,"brand_name": string,"logo_url": string
             }[]
                            },
+"lost_customers":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "mark_absent":
 { Args: { "p_day"?: string,"p_member": string }; Returns: number
+                           },
+"messenger_add_customer":
+{ Args: { "p_appointment_day"?: string,"p_appointment_time"?: string,"p_full_name": string,"p_phone": string,"p_thread": string }; Returns: {
+              "amount": string | null,
+"applied_at": string | null,
+"appointment_day": string | null,
+"appointment_time": string | null,
+"assigned_to": string | null,
+"attempts_in_round": number,
+"birth_date": string | null,
+"call_status": string,
+"consent": boolean,
+"created_at": string | null,
+"full_name": string,
+"id": string,
+"last_note": string | null,
+"last_outcome": string | null,
+"missed_appointments": number,
+"next_call_at": string,
+"operator": string | null,
+"phone": string,
+"phone_alt": string | null,
+"pipeline_stage": string | null,
+"pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
+"source": string,
+"source_detail": string | null,
+"tenant_id": string,
+"updated_at": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "customers"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"messenger_complete_send":
+{ Args: { "p_error"?: string,"p_message": string,"p_mid": string,"p_ok": boolean }; Returns: {
+              "body": string | null,
+"created_at": string,
+"direction": string,
+"error": string | null,
+"id": string,
+"mid": string | null,
+"sender_member_id": string | null,
+"source": string | null,
+"status": string,
+"tenant_id": string,
+"thread_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "messenger_messages"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"messenger_link_customer":
+{ Args: { "p_customer": string,"p_thread": string }; Returns: {
+              "created_at": string,
+"customer_id": string | null,
+"full_name": string | null,
+"id": string,
+"last_direction": string | null,
+"last_inbound_at": string | null,
+"last_message_at": string,
+"last_notified_at": string | null,
+"last_snippet": string | null,
+"page_id": string,
+"psid": string,
+"tenant_id": string,
+"unread_count": number,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "messenger_threads"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"messenger_mark_read":
+{ Args: { "p_thread": string }; Returns: undefined
+                           },
+"messenger_prepare_send":
+{ Args: { "p_text": string,"p_thread": string }; Returns: Json
+                           },
+"messenger_retry_send":
+{ Args: { "p_message": string }; Returns: Json
+                           },
+"messenger_unlink_customer":
+{ Args: { "p_thread": string }; Returns: {
+              "created_at": string,
+"customer_id": string | null,
+"full_name": string | null,
+"id": string,
+"last_direction": string | null,
+"last_inbound_at": string | null,
+"last_message_at": string,
+"last_notified_at": string | null,
+"last_snippet": string | null,
+"page_id": string,
+"psid": string,
+"tenant_id": string,
+"unread_count": number,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "messenger_threads"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"meta_connect_for":
+{ Args: { "p_page_id": string,"p_tenant": string }; Returns: undefined
+                           },
+"meta_connections_list":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "last_sync_at": string,"page_id": string,"tenant_id": string
+            }[]
+                           },
+"meta_record_status":
+{ Args: { "p_tenant": string,"p_ok": boolean,"p_error"?: string | null,"p_synced"?: boolean }; Returns: undefined
+                           },
+"meta_status":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"meta_tenant_for_page":
+{ Args: { "p_page_id": string }; Returns: string
+                           },
+"normalize_tr_phone":
+{ Args: { "p": string }; Returns: string
                            },
 "push_status":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -585,12 +1058,32 @@ isOneToOne: true
 "push_unsubscribe":
 { Args: { "p_endpoint": string }; Returns: undefined
                            },
-"normalize_tr_phone":
-{ Args: { "p": string }; Returns: string
+"quick_reply_delete":
+{ Args: { "p_id": string }; Returns: undefined
                            },
+"quick_reply_reorder":
+{ Args: { "p_ids": (string)[] }; Returns: undefined
+                           },
+"quick_reply_upsert":
+{ Args: { "p_body": string,"p_id": string,"p_title": string }; Returns: {
+              "body": string,
+"created_at": string,
+"id": string,
+"position": number,
+"tenant_id": string,
+"title": string,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "quick_replies"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "reassign_customer":
 { Args: { "p_customer": string,"p_member": string }; Returns: {
-              "applied_at": string | null,
+              "amount": string | null,
+"applied_at": string | null,
 "appointment_day": string | null,
 "appointment_time": string | null,
 "assigned_to": string | null,
@@ -603,12 +1096,18 @@ isOneToOne: true
 "id": string,
 "last_note": string | null,
 "last_outcome": string | null,
+"missed_appointments": number,
 "next_call_at": string,
 "operator": string | null,
 "phone": string,
 "phone_alt": string | null,
 "pipeline_stage": string | null,
 "pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
 "source": string,
 "source_detail": string | null,
 "tenant_id": string,
@@ -621,26 +1120,47 @@ isOneToOne: true
         isSetofReturn: false
       } },
 "reassign_customers":
-{ Args: { "p_customers": string[],"p_member": string }; Returns: number
-                           },
-"archive_list":
-{ Args: { "p_from"?: string,"p_limit"?: number,"p_offset"?: number,"p_operator"?: string,"p_outcome"?: string,"p_q"?: string,"p_sort"?: string,"p_to"?: string }; Returns: Json
-                           },
-"claim_archive_customers":
-{ Args: { "p_customers": string[] }; Returns: Json
+{ Args: { "p_customers": (string)[],"p_member": string }; Returns: number
                            },
 "release_customer":
-{ Args: { "p_customer": string }; Returns: Database["public"]["Tables"]["customers"]["Row"]
-                           },
-"deactivate_member":
-{ Args: { "p_member": string }; Returns: number
-                           },
-"lost_customers":
-{ Args: Record<PropertyKey, never>; Returns: Json
-                           },
-"rescue_lost_customers":
-{ Args: Record<PropertyKey, never>; Returns: number
-                           },
+{ Args: { "p_customer": string }; Returns: {
+              "amount": string | null,
+"applied_at": string | null,
+"appointment_day": string | null,
+"appointment_time": string | null,
+"assigned_to": string | null,
+"attempts_in_round": number,
+"birth_date": string | null,
+"call_status": string,
+"consent": boolean,
+"created_at": string | null,
+"full_name": string,
+"id": string,
+"last_note": string | null,
+"last_outcome": string | null,
+"missed_appointments": number,
+"next_call_at": string,
+"operator": string | null,
+"phone": string,
+"phone_alt": string | null,
+"pipeline_stage": string | null,
+"pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
+"source": string,
+"source_detail": string | null,
+"tenant_id": string,
+"updated_at": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "customers"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "report_intake":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
                            },
@@ -650,6 +1170,12 @@ isOneToOne: true
 "report_range_member":
 { Args: { "p_from": string,"p_member": string,"p_to": string }; Returns: Json
                            },
+"rescue_lost_customers":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"reset_member_pin":
+{ Args: { "p_member": string }; Returns: undefined
+                           },
 "rules_summary_text":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -658,7 +1184,8 @@ isOneToOne: true
                            },
 "set_appointment":
 { Args: { "p_customer": string,"p_day"?: string,"p_time"?: string }; Returns: {
-              "applied_at": string | null,
+              "amount": string | null,
+"applied_at": string | null,
 "appointment_day": string | null,
 "appointment_time": string | null,
 "assigned_to": string | null,
@@ -671,12 +1198,18 @@ isOneToOne: true
 "id": string,
 "last_note": string | null,
 "last_outcome": string | null,
+"missed_appointments": number,
 "next_call_at": string,
 "operator": string | null,
 "phone": string,
 "phone_alt": string | null,
 "pipeline_stage": string | null,
 "pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
 "source": string,
 "source_detail": string | null,
 "tenant_id": string,
@@ -685,21 +1218,43 @@ isOneToOne: true
                           SetofOptions: {
         from: "*"
         to: "customers"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"set_feature_flag":
+{ Args: { "p_audience": string,"p_key": string,"p_member_ids"?: (string)[] }; Returns: {
+              "audience": string,
+"key": string,
+"member_ids": (string)[],
+"tenant_id": string,
+"updated_at": string,
+"updated_by": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "feature_flags"
         isOneToOne: true
         isSetofReturn: false
       } },
 "set_my_accent":
 { Args: { "p_color": string | null }; Returns: undefined
                            },
-"set_push_prefs":
-{ Args: { "p_appointment": boolean | null,"p_callback": boolean | null }; Returns: undefined
+"set_my_auto_lock":
+{ Args: { "p_minutes": number }; Returns: undefined
                            },
-"set_push_settings":
-{ Args: { "p_enabled": boolean | null,"p_lead": number | null }; Returns: undefined
+"set_my_auto_lock_mobile":
+{ Args: { "p_minutes": number }; Returns: undefined
+                           },
+"set_my_messenger_push":
+{ Args: { "p_enabled": boolean }; Returns: boolean
+                           },
+"set_my_pin":
+{ Args: { "p_current_pin"?: string,"p_new": string }; Returns: undefined
                            },
 "set_pipeline_stage":
 { Args: { "p_customer": string,"p_note"?: string,"p_stage": string }; Returns: {
-              "applied_at": string | null,
+              "amount": string | null,
+"applied_at": string | null,
 "appointment_day": string | null,
 "appointment_time": string | null,
 "assigned_to": string | null,
@@ -712,12 +1267,18 @@ isOneToOne: true
 "id": string,
 "last_note": string | null,
 "last_outcome": string | null,
+"missed_appointments": number,
 "next_call_at": string,
 "operator": string | null,
 "phone": string,
 "phone_alt": string | null,
 "pipeline_stage": string | null,
 "pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
 "source": string,
 "source_detail": string | null,
 "tenant_id": string,
@@ -729,9 +1290,51 @@ isOneToOne: true
         isOneToOne: true
         isSetofReturn: false
       } },
-"take_from_pool":
-{ Args: { "p_customer": string }; Returns: Database["public"]["Tables"]["customers"]["Row"]
+"set_push_prefs":
+{ Args: { "p_appointment": boolean | null,"p_callback": boolean | null }; Returns: undefined
                            },
+"set_push_settings":
+{ Args: { "p_enabled": boolean | null,"p_lead": number | null }; Returns: undefined
+                           },
+"take_from_pool":
+{ Args: { "p_customer": string }; Returns: {
+              "amount": string | null,
+"applied_at": string | null,
+"appointment_day": string | null,
+"appointment_time": string | null,
+"assigned_to": string | null,
+"attempts_in_round": number,
+"birth_date": string | null,
+"call_status": string,
+"consent": boolean,
+"created_at": string | null,
+"full_name": string,
+"id": string,
+"last_note": string | null,
+"last_outcome": string | null,
+"missed_appointments": number,
+"next_call_at": string,
+"operator": string | null,
+"phone": string,
+"phone_alt": string | null,
+"pipeline_stage": string | null,
+"pool_count": number,
+"returned_at": string | null,
+"returned_reason": string | null,
+"revive_active": boolean,
+"revived_at": string | null,
+"revived_by": string | null,
+"source": string,
+"source_detail": string | null,
+"tenant_id": string,
+"updated_at": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "customers"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "tr_day_start":
 { Args: { "p_day": string }; Returns: string
                            },
@@ -740,6 +1343,9 @@ isOneToOne: true
                            },
 "transfer_open_work":
 { Args: { "p_day"?: string,"p_from": string,"p_to"?: string }; Returns: number
+                           },
+"unlock_with_pin":
+{ Args: { "p_pin": string }; Returns: Json
                            },
 "upcoming_birthdays":
 { Args: { "p_days"?: number }; Returns: {
