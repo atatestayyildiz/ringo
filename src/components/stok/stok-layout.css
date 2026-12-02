@@ -21,7 +21,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  --stk-top: 132px; /* başlık satırı + kenar boşlukları; iç kaydırma yüksekliği bundan hesaplanır */
+  --stk-top: 186px; /* başlık satırı + kenar boşlukları; iç kaydırma yüksekliği bundan hesaplanır */
 }
 
 .stk-head {

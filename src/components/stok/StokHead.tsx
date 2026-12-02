@@ -1,6 +1,7 @@
-import { StokNav } from "./StokNav";
-
-/** Stok sayfalarının tek satır başlığı: başlık + kısa açıklama, alt menü, sağda birincil düğmeler. */
+/**
+ * Stok sayfalarının başlık satırı: başlık + kısa açıklama, sağda birincil düğmeler.
+ * Alt menü (StokNav) burada değil, stok kabuğunda (layout.tsx) sabit: sayfalar arasında yeri değişmez.
+ */
 export function StokHead({
   title,
   sub,
@@ -16,7 +17,6 @@ export function StokHead({
         <h1>{title}</h1>
         {sub ? <p className="stk-sub">{sub}</p> : null}
       </div>
-      <StokNav />
       {actions ? <div className="stk-head-end">{actions}</div> : null}
     </header>
   );
