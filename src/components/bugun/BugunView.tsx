@@ -747,7 +747,8 @@ export function BugunView(props: Props) {
                   </Link>
                 </h2>
                 {retryItems.length ? (
-                  retryItems.map((x) => {
+                  <div className={styles.retryList}>
+                  {retryItems.map((x) => {
                     const last = x.log[x.log.length - 1];
                     const future = last?.outcome === "callback";
                     return (
@@ -777,7 +778,8 @@ export function BugunView(props: Props) {
                         </div>
                       </div>
                     );
-                  })
+                  })}
+                  </div>
                 ) : (
                   <p className={styles.empty}>
                     Şu an tekrar aranacak kimse yok.

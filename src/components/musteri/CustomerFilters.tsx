@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { SelectBase, STATUS_INFO } from "@/components/ui";
+import { Button, SelectBase, STATUS_INFO } from "@/components/ui";
 import { ALL_STAGES, DELETED_MEMBER_NAME, OPERATOR_LABEL, STAGE_LABEL, type MemberLite } from "./shared";
 import "./musteri.css";
 
@@ -38,6 +38,7 @@ export function CustomerFilters({ members }: { members: MemberLite[] }) {
   };
 
   const sel = (name: string) => params.get(name) ?? "";
+  const musait = params.get("musait") === "1";
 
   return (
     <div className="mu-tools" role="search">
@@ -85,6 +86,14 @@ export function CustomerFilters({ members }: { members: MemberLite[] }) {
           </option>
         ))}
       </SelectBase>
+      <Button
+        variant={musait ? "ink" : "soft"}
+        aria-pressed={musait}
+        title="Randevu günü belli olmayan, dükkana gelecek müşteriler"
+        onClick={() => push({ musait: musait ? "" : "1" })}
+      >
+        Müsaitken
+      </Button>
     </div>
   );
 }

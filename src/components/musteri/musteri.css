@@ -16,7 +16,7 @@
 /* ---------- araç çubuğu ---------- */
 .mu-tools {
   display: grid;
-  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(130px, 1fr));
+  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(130px, 1fr)) auto;
   gap: 10px;
   margin-bottom: 16px;
 }

@@ -32,6 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const asama = one(sp.asama);
   const operator = one(sp.operator);
   const atanan = one(sp.atanan);
+  const musait = one(sp.musait) === "1" ? "1" : "";
   const page = Math.max(1, Number.parseInt(one(sp.sayfa), 10) || 1);
   const adet = Number.parseInt(one(sp.adet), 10);
   const pageSize = (PAGE_SIZES as readonly number[]).includes(adet) ? adet : DEFAULT_PAGE_SIZE;
@@ -52,14 +53,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     query = query.or(parts.join(","));
   }
   if (durum) query = query.eq("call_status", durum);
-  if (asama === "yok") query = query.is("pipeline_stage", null);
+  if (musait) query = query.eq("pipeline_stage", "appointment").is("appointment_day", null);
+  else if (asama === "yok") query = query.is("pipeline_stage", null);
   else if (asama) query = query.eq("pipeline_stage", asama);
   if (operator === "yok") query = query.is("operator", null);
   else if (operator) query = query.eq("operator", operator);
   if (atanan === "yok") query = query.is("assigned_to", null);
   else if (atanan) query = query.eq("assigned_to", atanan);
 
-  const filtered = Boolean(q || durum || asama || operator || atanan);
+  const filtered = Boolean(q || durum || asama || operator || atanan || musait);
   const from = (page - 1) * pageSize;
   const [{ data, count, error }, { data: memberRows }, allCount] = await Promise.all([
     query.order("created_at", { ascending: false }).order("id").range(from, from + pageSize - 1),
@@ -86,7 +88,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 
   const hrefFor = (p: number) => {
     const u = new URLSearchParams();
-    for (const [k, v] of Object.entries({ q: one(sp.q), durum, asama, operator, atanan })) if (v) u.set(k, v);
+    for (const [k, v] of Object.entries({ q: one(sp.q), durum, asama, operator, atanan, musait })) if (v) u.set(k, v);
     if (pageSize !== DEFAULT_PAGE_SIZE) u.set("adet", String(pageSize));
     if (p > 1) u.set("sayfa", String(p));
     const s = u.toString();
@@ -95,7 +97,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 
   const canExport = can(member, "export");
   const exportParams = new URLSearchParams();
-  for (const [k, v] of Object.entries({ q: one(sp.q), durum, asama, operator, atanan })) if (v) exportParams.set(k, v);
+  for (const [k, v] of Object.entries({ q: one(sp.q), durum, asama, operator, atanan, musait })) if (v) exportParams.set(k, v);
   const exportHref = `/api/export/customers${exportParams.size ? `?${exportParams}` : ""}`;
 
   return (

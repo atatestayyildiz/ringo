@@ -579,6 +579,14 @@
   border-top: 0;
   padding-top: 0;
 }
+.retryList {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.retryList > * {
+  flex-shrink: 0;
+}
 .rowT {
   flex: 1;
   min-width: 0;

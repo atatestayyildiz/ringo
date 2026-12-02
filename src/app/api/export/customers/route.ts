@@ -30,6 +30,7 @@ export async function GET(req: NextRequest) {
   const asama = sp.get("asama") ?? "";
   const operator = sp.get("operator") ?? "";
   const atanan = sp.get("atanan") ?? "";
+  const musait = sp.get("musait") === "1" ? "1" : "";
 
   // Filtreler hem veri hem sayım sorgusunda aynı
   const applyFilters = <T extends { or: (f: string) => T; eq: (c: string, v: string) => T; is: (c: string, v: null) => T }>(
@@ -49,7 +50,8 @@ export async function GET(req: NextRequest) {
       query = query.or(parts.join(","));
     }
     if (durum) query = query.eq("call_status", durum);
-    if (asama === "yok") query = query.is("pipeline_stage", null);
+    if (musait) query = query.eq("pipeline_stage", "appointment").is("appointment_day", null);
+    else if (asama === "yok") query = query.is("pipeline_stage", null);
     else if (asama) query = query.eq("pipeline_stage", asama);
     if (operator === "yok") query = query.is("operator", null);
     else if (operator) query = query.eq("operator", operator);
@@ -130,7 +132,7 @@ export async function GET(req: NextRequest) {
   ]);
 
   const filters: Record<string, string> = {};
-  for (const [k, v] of Object.entries({ q, durum, asama, operator, atanan })) if (v) filters[k] = v;
+  for (const [k, v] of Object.entries({ q, durum, asama, operator, atanan, musait })) if (v) filters[k] = v;
   const { error: logError } = await supabase.rpc("log_export", { p_kind: "customers", p_rows: rows.length, p_filters: filters });
   if (logError) return NextResponse.json({ error: toUserMessage(logError) }, { status: 500 });
 
