@@ -118,15 +118,36 @@ function sameGroup(a: Msg, b: Msg): boolean {
   return true;
 }
 
-/** Zaman sırasındaki mesajları gün ayraçlı, gruplanmış öğelere çevirir. */
+/** Saat: "18:47" (İstanbul saati). */
+export function clockLabel(iso: string): string {
+  return new Date(iso).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+}
+
+/** Ayraç: "Bugün 18:47", "Dün 14:42", "9 Kasım 14:42" (Messenger gibi gün + saat). */
+export function stampLabel(iso: string, now: Date | number = new Date()): string {
+  return `${dayLabel(iso, now)} ${clockLabel(iso)}`;
+}
+
+/** Balonun üzerine gelince: "2 Aralık 2026 18:47". */
+export function fullStamp(iso: string): string {
+  const date = new Date(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: TZ });
+  return `${date} ${clockLabel(iso)}`;
+}
+
+/** Aynı gün içinde bu kadar sessizlikten sonra yeni zaman ayracı. */
+const STAMP_GAP_MS = 60 * 60 * 1000;
+
+/** Zaman sırasındaki mesajları tarih-saat ayraçlı, gruplanmış öğelere çevirir. */
 export function buildChatItems(msgs: Msg[], now: Date | number = new Date()): ChatItem[] {
   const out: ChatItem[] = [];
   for (let i = 0; i < msgs.length; i++) {
     const m = msgs[i];
     const prev = msgs[i - 1];
     const next = msgs[i + 1];
-    if (!prev || dayKey(prev.created_at) !== dayKey(m.created_at)) {
-      out.push({ type: "day", key: `d:${dayKey(m.created_at)}`, label: dayLabel(m.created_at, now) });
+    const newDay = !prev || dayKey(prev.created_at) !== dayKey(m.created_at);
+    const longGap = !!prev && new Date(m.created_at).getTime() - new Date(prev.created_at).getTime() > STAMP_GAP_MS;
+    if (newDay || longGap) {
+      out.push({ type: "day", key: `d:${m.id}`, label: stampLabel(m.created_at, now) });
     }
     const joinPrev = !!prev && sameGroup(prev, m);
     const joinNext = !!next && sameGroup(m, next);

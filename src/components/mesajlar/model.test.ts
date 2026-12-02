@@ -4,6 +4,8 @@ import {
   cleanSearch,
   dayLabel,
   filterQuickReplies,
+  fullStamp,
+  stampLabel,
   insertQuickReply,
   matchesThread,
   mergeMessages,
@@ -97,6 +99,21 @@ describe("gruplama", () => {
     expect(last.type === "msg" && last.showMeta).toBe(true);
     const inLast = items[3];
     expect(inLast.type === "msg" && inLast.showMeta).toBe(false);
+  });
+
+  it("ayraç gün ve saati birlikte yazar; aynı gün 1 saatten uzun arada yeni ayraç", () => {
+    expect(stampLabel("2026-12-02T18:47:00+03:00", NOW)).toBe("Bugün 18:47");
+    expect(stampLabel("2026-11-09T14:42:00+03:00", NOW)).toBe("9 Kasım 14:42");
+    expect(fullStamp("2026-12-02T09:05:00+03:00")).toBe("2 Aralık 2026 09:05");
+    const items = buildChatItems(
+      [
+        msg("a", "2026-12-02T10:00:00+03:00"),
+        msg("b", "2026-12-02T10:50:00+03:00"),
+        msg("c", "2026-12-02T12:00:00+03:00"),
+      ],
+      NOW,
+    );
+    expect(items.map((i) => (i.type === "day" ? i.label : i.type))).toEqual(["Bugün 10:00", "msg", "msg", "Bugün 12:00", "msg"]);
   });
 
   it("uzun aralık, farklı yön ya da farklı yazan grubu böler", () => {

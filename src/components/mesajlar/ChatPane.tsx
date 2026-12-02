@@ -9,6 +9,7 @@ import { CustomerActions } from "./CustomerActions";
 import type { CustomerRef } from "./data";
 import {
   buildChatItems,
+  fullStamp,
   isTmp,
   metaLabel,
   replyWindow,
@@ -215,7 +216,7 @@ export function ChatPane({
           const sender = m.sender_member_id ? (memberNames[m.sender_member_id] ?? null) : null;
           const meta = it.showMeta ? metaLabel(m, sender) : "";
           return (
-            <div key={it.key} className="msg-item" data-dir={m.direction} data-pos={it.pos}>
+            <div key={it.key} className="msg-item" data-dir={m.direction} data-pos={it.pos} title={fullStamp(m.created_at)}>
               <Bubble msg={m} pos={it.pos} onOpenImage={setViewer} onImgLoad={onImgLoad} />
               {m.direction === "out" && m.status === "pending" ? (
                 <span className="msg-meta" data-tone="wait">
