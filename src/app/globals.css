@@ -988,22 +988,6 @@ textarea.input {
 .view-huni .mu-card:hover {
   box-shadow: var(--shadow-lift);
 }
-.view-huni .mu-fold-toggle {
-  min-height: 48px;
-}
-.view-huni .mu-fold-toggle > span:last-child {
-  color: var(--ink-2);
-  font-size: 13px;
-}
-.view-huni .mu-fold-body {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  align-items: start;
-  overflow: visible;
-  margin-inline: 0;
-  padding-inline: 0;
-}
 .view-pool .mu-pool-row {
   padding: 14px 8px;
 }

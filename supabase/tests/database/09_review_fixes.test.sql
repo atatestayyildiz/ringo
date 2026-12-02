@@ -89,8 +89,8 @@ select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000
 set local role authenticated;
 select throws_ok($$select public.log_call('40000000-0000-4000-8000-0000000000c3', 'appointment')$$,
   '22023', null, 'Y1: yönetici de kapalı müşteriye arama kaydı giremez');
-select is((select pipeline_stage from public.set_pipeline_stage('40000000-0000-4000-8000-0000000000c3', 'visited')),
-          'visited', 'Y1: huni ilerlemesi set_pipeline_stage ile yapılır');
+select is((select pipeline_stage from public.set_pipeline_stage('40000000-0000-4000-8000-0000000000c3', 'thinking')),
+          'thinking', 'Y1: huni ilerlemesi set_pipeline_stage ile yapılır');
 reset role;
 
 -- ---------------------------------------------------------------------------

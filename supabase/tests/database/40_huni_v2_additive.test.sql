@@ -73,11 +73,11 @@ select is((public.set_pipeline_stage('40000000-0000-4000-8000-00000000f202', 'de
 select is((select call_status from public.customers where id = '40000000-0000-4000-8000-00000000f202'),
           'done', 'declined aramayı kapatır');
 
--- Eski anahtarlar geçerli
-select is((public.set_pipeline_stage('40000000-0000-4000-8000-00000000f203', 'visited')).call_status,
-          'retry', 'eski ara aşama (visited) kabul edilir, açık kalır');
-select is((public.set_pipeline_stage('40000000-0000-4000-8000-00000000f203', 'not_interested')).call_status,
-          'done', 'eski not_interested kabul edilir ve kapatır');
+-- Eski anahtarlar Yayın 4. adımda kapandı (20261203000300_close_legacy_stages)
+select throws_ok($$select public.set_pipeline_stage('40000000-0000-4000-8000-00000000f203', 'visited')$$,
+          '22023', 'Geçersiz huni aşaması.', 'eski ara aşama (visited) reddedilir');
+select throws_ok($$select public.set_pipeline_stage('40000000-0000-4000-8000-00000000f203', 'not_interested')$$,
+          '22023', 'Geçersiz huni aşaması.', 'eski not_interested reddedilir');
 
 select throws_ok($$select public.set_pipeline_stage('40000000-0000-4000-8000-00000000f201', 'gecersiz')$$,
           '22023', 'Geçersiz huni aşaması.', 'bilinmeyen aşama reddedilir');

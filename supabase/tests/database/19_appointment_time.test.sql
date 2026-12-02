@@ -215,7 +215,7 @@ select is((select appointment_day from public.customers where id = '40000000-000
 select set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-0000000000b1","role":"authenticated"}', true);
 set local role authenticated;
 
-select is((select appointment_day from public.set_pipeline_stage('40000000-0000-4000-8000-0000000000b7', 'visited')),
+select is((select appointment_day from public.set_pipeline_stage('40000000-0000-4000-8000-0000000000b7', 'thinking')),
           public.tr_today() + 1, 'randevudan çıkınca randevu günü korunur');
 select is((select (appointment_day is null and appointment_time is null)
            from public.set_pipeline_stage('40000000-0000-4000-8000-0000000000b7', 'appointment')),
