@@ -19,6 +19,10 @@ export const NOTE_ITEMS: NoteItem[] = [
     text: "Aşamalar dükkandaki gerçek akışa göre düzenlendi: Dükkana gelecek, Her yer olumsuz, Kabul etmedi, Düşünecek, İşlem tamam. Müşteri gelince sorgu sonucunu doğrudan işaretleyin. Telefonda İlgilenmiyor diyen müşteri artık huniye girmez.",
   },
   {
+    title: "Randevuya gelmeyenler",
+    text: "Randevu gününden 7 gün geçip dükkana gelmeyen müşteri yeniden aranacaklar listesine döner. Bugün'de Gecikenler etiketiyle ayrı görünür, satırında Randevuya gelmedi yazar. Bu dönüş arama hakkından düşmez.",
+  },
+  {
     title: "Mesajlar",
     text: "Facebook sayfasına gelen Messenger mesajlarını Ringo'dan okuyup cevaplayabilirsiniz. Mesaj atan kişiyi tek tıkla müşteri olarak ekleyip randevu verebilirsiniz. Hazır cevaplar için yazma kutusuna / yazın.",
     feature: "messenger",
