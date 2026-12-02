@@ -13,6 +13,7 @@ import s from "./Sidebar.module.css";
 const GROUPS: { title: string; keys: NavKey[] }[] = [
   { title: "Günlük iş", keys: ["bugun", "musteriler", "havuz", "huni", "mesajlar"] },
   { title: "Yönetim", keys: ["yonetim", "raporlar", "ayarlar"] },
+  { title: "Stok", keys: ["stok"] },
 ];
 
 function IconCollapse() {

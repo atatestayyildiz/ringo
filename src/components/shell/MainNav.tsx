@@ -23,7 +23,15 @@ export function IconReport(props: IconProps) {
   );
 }
 
-export type NavKey = "bugun" | "musteriler" | "havuz" | "huni" | "mesajlar" | "yonetim" | "raporlar" | "ayarlar";
+export function IconStock(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className="i" aria-hidden="true" focusable="false" {...props}>
+      <path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8L12 12.5 20.5 8M12 12.5v8" />
+    </svg>
+  );
+}
+
+export type NavKey = "bugun" | "musteriler" | "havuz" | "huni" | "mesajlar" | "yonetim" | "raporlar" | "ayarlar" | "stok";
 
 export const NAV_ITEMS: { key: NavKey; href: string; label: string; Icon: (p: IconProps) => React.ReactElement }[] = [
   { key: "bugun", href: "/bugun", label: "Bugün", Icon: IconHome },
@@ -34,6 +42,7 @@ export const NAV_ITEMS: { key: NavKey; href: string; label: string; Icon: (p: Ic
   { key: "yonetim", href: "/yonetim", label: "Yönetim", Icon: IconChart },
   { key: "raporlar", href: "/raporlar", label: "Raporlar", Icon: IconReport },
   { key: "ayarlar", href: "/ayarlar", label: "Ayarlar", Icon: IconGear },
+  { key: "stok", href: "/stok", label: "Stok", Icon: IconStock },
 ];
 
 /** Zaten açık olan menüye tekrar basınca sayfayı yeniler (aynı adres Link için işlem yapmaz). */

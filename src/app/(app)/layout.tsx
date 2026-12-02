@@ -27,6 +27,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   // Raporlar herkese (kapsam DB'de), Yönetim yönetici veya view_team, Ayarlar yönetici
   const visible: NavKey[] = navKeys(member);
+  // Stok yalnız yönetici (izinle açılmaz; navKeys'e eklenmez)
+  if (isManager) visible.push("stok");
 
   // Mesajlar yalnız bayrak açıksa menüde; rozet okunmamış toplamı
   const messenger = await messengerNav(await createClient());
