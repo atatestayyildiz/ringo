@@ -142,7 +142,12 @@ export function createGraph(token: string, fetchImpl: typeof fetch = fetch, vers
       return r.access_token;
     },
     subscribe: async (pageId, pageToken) => {
-      await call(`${encodeURIComponent(pageId)}/subscribed_apps`, { method: "POST", token: pageToken, params: { subscribed_fields: "leadgen" } });
+      // subscribed_fields listeyi değiştirir: Messenger alanları da her bağlanışta korunur
+      await call(`${encodeURIComponent(pageId)}/subscribed_apps`, {
+        method: "POST",
+        token: pageToken,
+        params: { subscribed_fields: "leadgen,messages,message_echoes" },
+      });
     },
   };
 }
