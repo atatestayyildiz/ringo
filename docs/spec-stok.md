@@ -1,4 +1,4 @@
-# Stok ve satış
+﻿# Stok ve satış
 
 Durum: taslak (2026-12-02), kullanıcı onayı bekliyor. Onaydan önce kod yazılmaz.
 
@@ -22,8 +22,8 @@ Mağazanın çalışma şekli (kullanıcı anlatımı, 2026-12-02):
 9. **Ringo müşterisine dokunulmaz:** stok işlemi müşterinin aşamasını, arama durumunu, atamasını değiştirmez; müşteri kaydı oluşturmaz.
 10. **Silme yok:** alış ve satış iptal edilir (gerekçe zorunlu, ters hareket yazılır). Düzeltme = iptal + yeniden giriş.
 
-12. **Silinen müşteri (kullanıcı kararı 2026-12-02):** alış ve satış kaydına müşterinin adı ve telefonu kopyalanır (`customer_name`, `customer_phone`). `customer_id` yabancı anahtarı `on delete set null`; müşteri Ringo'dan silinirse bağlantı kopar, kopya kalır. Mevcut silme akışları değişmez. Arama kopya alanları da tarar.
 11. **Hat taksiti mağazanın maliyeti değil:** taksiti müşteri operatöre öder; mağazanın maliyeti verilen nakittir. Operatör, taksit toplamı ve ay yalnız bilgi amaçlı, kâra girmez.
+12. **Silinen müşteri (kullanıcı kararı 2026-12-02):** alış ve satış kaydına müşterinin adı ve telefonu kopyalanır (`customer_name`, `customer_phone`). `customer_id` bağı Ringo'nun bileşik biçiminde: `foreign key (tenant_id, customer_id) references customers (tenant_id, id) on delete set null (customer_id)`. Sütun listesi şart; yoksa `tenant_id` de boşaltılmaya çalışılır ve silme hata verir. Müşteri Ringo'dan silinirse bağlantı kopar, kopya kalır. Mevcut silme akışları değişmez. Arama kopya alanları da tarar.
 
 ### Şef kararları (builder kontrolünden; kullanıcı itiraz edebilir)
 - Hat alışında bir müşteriden birden fazla cihaz çıkabilir: alış çok satırlı, her cihazın verilen nakdi ayrı girilir, toplam satırların toplamı.
@@ -51,7 +51,7 @@ Tüm tablolarda `tenant_id`, RLS açık. Okuma politikası: `tenant_id = auth_te
 - `stock_sales`: buyer_kind (`party` | `customer` | `retail`), party_id / customer_id / retail_name + retail_phone, payment_method (`cash` | `card` | `transfer`), sold_on, total, note, status, cancel_reason, cancelled_at/by, created_by.
 - `stock_sale_lines`: sale_id, product_id, unit_id ya da qty, unit_price, unit_cost (satış anında kopyalanır; adetlide o anki avg_cost).
 - `stock_movements` (yalnız ekleme; update/delete tetikleyiciyle engelli): product_id, unit_id, qty_delta, kind (`purchase` | `sale` | `purchase_cancel` | `sale_cancel`), ref_type, ref_id, created_by, created_at. Geçmiş ve zaman çizelgesi buradan okunur.
-- Önemli işlemler mevcut `audit_log`'a da yazılır (alış, satış, iptal, kategori/alan değişikliği).
+- Stok olayları mevcut `audit_log`'a **yazılmaz**: `view_team` yetkili çalışanın açabildiği rapor fonksiyonları bu tabloyu security definer olarak okuyor (ör. `20261004001100_report_scope_view_team.sql`). Kim, ne zaman bilgisi `stock_movements`, `created_by`, `cancelled_by` sütunlarında tutulur. Kategori ve alan değişikliklerinde `updated_by` ve `updated_at` tutulur.
 
 ## RPC'ler
 Hepsi `security definer`, başta `auth_is_manager()` kontrolü (değilse `42501`), `revoke ... from public, anon` + `grant ... to authenticated`. `_` önekli iç yardımcılar authenticated'a kapalı. Hata metinleri Türkçe; sunucu action'ı ham metni göstermez.
@@ -89,7 +89,7 @@ Masaüstü kenar menüde yeni **"Stok"** grubu (yalnız yöneticide görünür; 
 Geri alma: kod geri alınır (menü kaybolur); tablolar veriyle kalır.
 
 ## Testler
-- **pgTAP:** her tabloda RLS açık; çalışan (tüm izin anahtarları açık olsa bile) hiçbir stok tablosunu okuyamaz ve hiçbir stok RPC'sini çalıştıramaz; kilitli ya da pasif yönetici de çalıştıramaz; başka kiracı verisi görünmez; IMEI biçimi + Luhn; seri benzersizliği; satılan cihazın yeniden alımı aynı satırı kullanır; stoktaki cihaz ikinci kez alınamaz; stokta olmayan cihaz satılamaz; adet eksiye düşmez; avg_cost hesabı; satışta maliyet kopyası; alış iptali (cihaz satılmışsa reddedilir); satış iptali stoğu geri verir; hareket tablosu update/delete reddeder; ek alan doğrulaması (zorunlu, tür, seçim, tanımsız anahtar); kategori takip türü ürün varken değişmez; müşteri kaydına (aşama, durum, atama) dokunulmadığı; kâr raporu toplamları.
+- **pgTAP:** her tabloda RLS açık; çalışan (tüm izin anahtarları açık olsa bile) hiçbir stok tablosunu okuyamaz ve hiçbir stok RPC'sini çalıştıramaz; kilitli ya da pasif yönetici de çalıştıramaz; başka kiracı verisi görünmez; IMEI biçimi + Luhn; seri benzersizliği; satılan cihazın yeniden alımı aynı satırı kullanır; stoktaki cihaz ikinci kez alınamaz; stokta olmayan cihaz satılamaz; adet eksiye düşmez; avg_cost hesabı; satışta maliyet kopyası; alış iptali (cihaz satılmışsa reddedilir); satış iptali stoğu geri verir; hareket tablosu update/delete reddeder; ek alan doğrulaması (zorunlu, tür, seçim, tanımsız anahtar); kategori takip türü ürün varken değişmez; müşteri kaydına (aşama, durum, atama) dokunulmadığı; stoğa bağlı müşteride `delete_customer`, toplu silme ve tümünü sil başarılı olur, ad ve telefon kopyası kalır; `view_team` yetkili çalışan hiçbir rapor ya da Yönetim fonksiyonunda stok verisi görmez; kâr raporu toplamları.
 - **Vitest:** IMEI biçim/Luhn yardımcısı (form uyarısı için), para biçimi, ek alan formu üretimi, hata metni çevirisi.
 - **e2e (Playwright):** yönetici: kategori + alan ekle, tedarikçiden alış, müşteri hattından alış (müşteri kartından), satış, IMEI ile sorgu, satış iptali, rapor. Çalışan: menüde Stok yok, `/stok` 404, müşteri kartında Stok bloğu yok. Kurgusal ad, telefon ve geçerli Luhn'lu kurgusal IMEI.
 
