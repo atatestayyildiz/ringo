@@ -135,10 +135,7 @@ export function IslemList({
         <div>
           <h1>İşlemler</h1>
           <p>
-            Alış ve satışlar, yeniden eskiye.{" "}
-            <Link prefetch={false} href="/stok">
-              Stoka dön
-            </Link>
+            Alış ve satışlar, yeniden eskiye.
           </p>
         </div>
         <div className="sk-actions">
