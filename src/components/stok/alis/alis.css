@@ -1,0 +1,312 @@
+/* Alış formu: bugun.html dili. globals.css'e dokunmadan, al- önekiyle. */
+
+.al-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+}
+.al-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.al-h {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* kaynak seçimi */
+.al-sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.al-source {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.al-source b {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.al-source small {
+  font-size: 13px;
+  color: var(--ink-2);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.al-source:hover {
+  background: var(--hatch);
+}
+.al-source[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: var(--shadow);
+}
+.al-source[aria-pressed="true"] small {
+  color: var(--on-ink);
+  opacity: 0.8;
+}
+
+/* aranabilir seçici */
+.al-pick {
+  position: relative;
+}
+.al-pick > label.lbl {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.al-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  overflow: auto;
+}
+.al-results button[role="option"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.al-results button[role="option"]:hover,
+.al-results button[role="option"]:focus-visible {
+  background: var(--surface);
+}
+.al-results b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.al-results small {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.al-none {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.al-foot {
+  padding: 6px;
+}
+.al-picked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--surface-2);
+}
+.al-picked > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.al-picked .lbl {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-3);
+}
+.al-picked b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.al-picked small {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* satırlar */
+.al-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.al-line {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  min-width: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface-2);
+}
+.al-line-head,
+.al-newcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.al-line-head b,
+.al-newcard-head b {
+  font-size: 14px;
+  font-weight: 650;
+}
+.al-newcard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.al-remove {
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.al-remove:hover {
+  color: var(--ink);
+}
+.al-two,
+.al-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.al-warn,
+.al-sub {
+  display: block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 550;
+}
+.al-warn {
+  color: var(--c-retry);
+}
+.al-sub {
+  color: var(--ink-2);
+}
+.al-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--surface-2);
+}
+.al-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* operatör seçimi */
+.al-hat {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.al-ops {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.al-op {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.al-op[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+/* alt çubuk: canlı toplam + kaydet */
+.al-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 12px 14px 12px 20px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+}
+.al-bar-total {
+  display: flex;
+  flex-direction: column;
+  margin-right: auto;
+}
+.al-bar-total small {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.al-bar-total b {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.al-bar-err {
+  flex-basis: 100%;
+  order: 3;
+  border-radius: 16px;
+}
+
+@media (max-width: 1180px) {
+  /* yüzen alt menünün üstünde dursun */
+  .al-bar {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 560px) {
+  .al-sources,
+  .al-two,
+  .al-grid {
+    grid-template-columns: 1fr;
+  }
+  .al-bar {
+    border-radius: 26px;
+  }
+}
