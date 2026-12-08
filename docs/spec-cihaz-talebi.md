@@ -45,7 +45,7 @@ Bu işi her çalışan yapabilmeli, yalnız yönetici değil.
 9. **Cihaz seçimi:** marka ve model metin olarak talepte tutulur. Form, stok kataloğundaki (`stock_products`, takip türü `imei` ya da `serial` olan aktif kategoriler) marka/modelleri öneri olarak sunar; listede olmayan serbest yazılabilir. Katalog okuma yeni bir security definer RPC ile yapılır; stok tablolarının RLS'i değişmez.
 10. **Bayiler:** yeni `device_dealers` listesi (ad zorunlu, telefon isteğe bağlı Ringo biçimi, not, aktif/pasif). Liste boş başlar; eski Cariler kopyalanmaz (canlıda Cariler zaten boş, kullanıcı 2026-12-08). Bayi silinmez, pasife alınır; pasif bayi yeni talepte seçilemez, eski taleplerde görünür.
 11. **Düzenleme:** `waiting` talepte tüm alanlar düzenlenebilir. `arrived` ya da `cancelled` talep düzenlenmez. Yanlışlıkla "Geldi" denen talebi yalnız yönetici "Bekliyor"a geri alır (gerekçe zorunlu).
-12. **Müşteri seçici (kullanıcı kararı 2026-12-08):** ad ile arama yalnız kullanıcının görebildiği müşterilerde (`auth_can_view_customer`; yönetici hepsi). Tam telefon numarasıyla (normalize, tam eşleşme) arama kiracının tüm müşterilerinde çalışır ve yalnız id, ad, telefon döner; karta erişim açmaz. `device_save_request` yeni talepte görme kontrolü yapmaz, müşterinin aynı kiracıda olduğunu doğrular. Ayrı RPC: `device_customer_lookup(q)`.
+12. **Müşteri seçici (kullanıcı kararı 2026-12-08):** ad ile arama yalnız kullanıcının görebildiği müşterilerde (`auth_can_view_customer`; yönetici hepsi). Tam telefon numarasıyla (normalize, tam eşleşme) arama kiracının tüm müşterilerinde çalışır ve yalnız id, ad, telefon döner; karta erişim açmaz. `device_save_request` yeni talepte görme kontrolü yapmaz, müşterinin aynı kiracıda olduğunu doğrular. Ayrı RPC: `device_customer_lookup(q)`. Telefon araması ikinci numarada (`phone_alt`) da eşleşir (Şef kararı).
 13. **Ringo müşterisine dokunulmaz:** talep işlemleri müşterinin aşamasını, arama durumunu, atamasını, deneme sayacını değiştirmez; `pipeline_events`'e yazılmaz.
 
 ### Şef kararları (kullanıcı itiraz edebilir)
@@ -65,7 +65,7 @@ RLS açık; okuma politikası `tenant_id = auth_tenant_id() and auth_unlocked()`
 ## RPC'ler
 Hepsi `security definer`, başta aktif + kilitsiz üye kontrolü (değilse `42501`), `revoke ... from public, anon` + `grant ... to authenticated`. Türkçe hata metni; sunucu action'ı ham metni göstermez.
 - `device_save_dealer(p jsonb)`: ekle/düzenle/pasife al.
-- `device_save_request(p jsonb)`: yeni ya da `waiting` talebi düzenle; müşteri görme yetkisi kontrolü (yeni talepte), kopya alanlar sunucuda doldurulur, IMEI doğrulama (`_stock_imei_valid` yeniden kullanılabilir).
+- `device_save_request(p jsonb)`: yeni ya da `waiting` talebi düzenle; müşterinin aynı kiracıda olduğu kontrolü (görme kontrolü yok, karar 12), kopya alanlar sunucuda doldurulur, IMEI doğrulama (`_stock_imei_valid` yeniden kullanılabilir).
 - `device_mark_arrived(id, arrived_on, imei default null)`: talepte IMEI yoksa `imei` parametresi şart; IMEI kaydı ve geliş tek işlemde.
 - `device_cancel_request(id, reason)`.
 - `device_reopen_request(id, reason)`: yalnız yönetici, `arrived` → `waiting`.
