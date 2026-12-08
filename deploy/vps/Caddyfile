@@ -1,7 +1,11 @@
 (ringo_ortak) {
 	encode zstd gzip
 	header -Server
-	reverse_proxy app:3000
+	# Yayında uygulama yeniden başlarken istekler hata yerine en çok 60 sn bekletilir (kesintisiz yayın).
+	reverse_proxy app:3000 {
+		lb_try_duration 60s
+		lb_try_interval 250ms
+	}
 }
 
 # Sertifika acme.sh'tan (dosya): ilk sertifika DNS-01 (2026-12-02), sonrası webroot ile otomatik yenilenir.

@@ -28,7 +28,7 @@ test.afterAll(async () => {
 test("çalışan girince pencere çıkar; Sonra kapatır, yeni oturumda yine çıkar", async ({ page }) => {
   await loginOk(page, "elif");
   await expect(dialog(page)).toBeVisible();
-  await expect(dialog(page).getByText("Cihaz talepleri", { exact: true })).toBeVisible();
+  await expect(dialog(page).getByText("Cihazlar", { exact: true })).toBeVisible();
   await dialog(page).getByRole("button", { name: "Sonra" }).click();
   await expect(dialog(page)).toHaveCount(0);
 

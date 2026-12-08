@@ -11,19 +11,19 @@ export type NoteItem = {
 
 export const NOTE_ITEMS: NoteItem[] = [
   {
-    title: "Cihaz talepleri",
-    text: "Menüde yeni Cihazlar sayfası var. Müşterinin hattından bayiden istenen cihazı kaydedin: müşteri, operatör, marka ve model, bayi. IMEI gelince ekleyin, bayi cihazı getirince Geldi deyin. Herkes kullanabilir.",
+    title: "Cihazlar",
+    text: "Stok sayfası kalktı, yerine Cihazlar sayfası geldi. Artık herkes kullanabilir. Müşteri için bayiden cihaz istendiğinde buraya yazılır. Hangi cihaz, hangi bayiden gelecek, geldi mi, hepsi tek yerde görünür.",
   },
   {
-    title: "Geciken cihaz uyarısı",
-    text: "Bayiden istenen cihaz 7 gün içinde gelmezse Geciken olarak görünür. Bugün'de kırmızı kartla, menüde sayıyla çıkar. Süreyi yönetici Ayarlar'dan değiştirebilir.",
+    title: "Nasıl kullanılır?",
+    text: "1. Cihazlar sayfasında Yeni talep düğmesine bas. 2. Müşteriyi bul. Operatörü, cihazı ve bayiyi seç. Kaydet. 3. Bayi IMEI numarasını gönderince talebe ekle. 4. Cihaz dükkana gelince Geldi düğmesine bas. Bu kadar.",
   },
   {
-    title: "Bayiler ve müşteri kartı",
-    text: "Cihaz aldığınız bayileri Cihazlar sayfasındaki Bayiler bölümünden ekleyin. Müşteri kartında o müşterinin cihaz talepleri görünür, Cihaz talebi aç düğmesiyle doğrudan kayıt açabilirsiniz.",
+    title: "Geciken cihaz",
+    text: "Cihaz 7 gün içinde gelmezse kırmızı uyarı çıkar. Bugün sayfasında ve menüde görünür.",
   },
   {
-    title: "Stok sayfası kaldırıldı",
-    text: "Stok, alış ve satış ekranları yerini Cihaz taleplerine bıraktı. Eski kayıtlar silinmedi, saklanıyor.",
+    title: "Bayiler",
+    text: "Cihaz alınan bayileri bir kez ekle: Cihazlar sayfası, Bayiler bölümü. Sonra listeden seçersin. Müşteri kartını açınca o müşterinin cihazları da görünür.",
   },
 ];
