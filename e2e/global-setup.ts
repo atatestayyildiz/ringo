@@ -4,7 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 // Ringo'da yenilikler penceresi (aria-modal) tüm girişlerde çıkar ve diğer akış testlerini engeller.
 // Bu yüzden koşu başında tüm üyelerin güncel notu "okudum" kaydı eklenir (seed'e dokunulmaz).
 // Pencerenin kendisi e2e/yenilikler.spec.ts'te sınanır (orada kişinin kaydı silinip sonda geri eklenir).
-export const NOTE_ID = "2026-12-03";
+export const NOTE_ID = "2026-12-08";
 
 export function adminClient(): SupabaseClient {
   const out = execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });

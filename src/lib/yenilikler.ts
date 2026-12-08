@@ -1,5 +1,5 @@
 /** "Ringo'da yenilikler" içeriği. Yeni sürüm notu: CURRENT_NOTE_ID'yi değiştir (biçim ^[a-z0-9-]{1,40}$) ve maddeleri yenile. */
-export const CURRENT_NOTE_ID = "2026-12-03";
+export const CURRENT_NOTE_ID = "2026-12-08";
 export const NOTE_TITLE = "Ringo'da yenilikler";
 
 export type NoteItem = {
@@ -11,24 +11,19 @@ export type NoteItem = {
 
 export const NOTE_ITEMS: NoteItem[] = [
   {
-    title: "Menü artık solda",
-    text: "Sayfalar bilgisayarda sol kenarda iki grupta duruyor: Günlük iş ve Yönetim. Alttaki Daralt düğmesiyle menüyü küçültebilirsiniz. Telefonda menü yine üstteki düğmeden açılır.",
+    title: "Cihaz talepleri",
+    text: "Menüde yeni Cihazlar sayfası var. Müşterinin hattından bayiden istenen cihazı kaydedin: müşteri, operatör, marka ve model, bayi. IMEI gelince ekleyin, bayi cihazı getirince Geldi deyin. Herkes kullanabilir.",
   },
   {
-    title: "Huni yenilendi",
-    text: "Aşamalar dükkandaki gerçek akışa göre düzenlendi: Dükkana gelecek, Her yer olumsuz, Kabul etmedi, Düşünecek, İşlem tamam. Müşteri gelince sorgu sonucunu doğrudan işaretleyin. Telefonda İlgilenmiyor diyen müşteri artık huniye girmez.",
+    title: "Geciken cihaz uyarısı",
+    text: "Bayiden istenen cihaz 7 gün içinde gelmezse Geciken olarak görünür. Bugün'de kırmızı kartla, menüde sayıyla çıkar. Süreyi yönetici Ayarlar'dan değiştirebilir.",
   },
   {
-    title: "Randevuya gelmeyenler",
-    text: "Randevu gününden 7 gün geçip dükkana gelmeyen müşteri yeniden aranacaklar listesine döner. Bugün'de Gecikenler etiketiyle ayrı görünür, satırında Randevuya gelmedi yazar. Bu dönüş arama hakkından düşmez. Birikmiş yaklaşık 1100 kişi var. Her sabah dağıtımla birlikte randevusu en eski olan 50 kişi listeye eklenir; ilk 50 kişi 2 Aralık akşamı eklendi. Liste yaklaşık 3 haftada erir.",
+    title: "Bayiler ve müşteri kartı",
+    text: "Cihaz aldığınız bayileri Cihazlar sayfasındaki Bayiler bölümünden ekleyin. Müşteri kartında o müşterinin cihaz talepleri görünür, Cihaz talebi aç düğmesiyle doğrudan kayıt açabilirsiniz.",
   },
   {
-    title: "Mesajlar",
-    text: "Facebook sayfasına gelen Messenger mesajlarını Ringo'dan okuyup cevaplayabilirsiniz. Mesaj atan kişiyi tek tıkla müşteri olarak ekleyip randevu verebilirsiniz. Hazır cevaplar için yazma kutusuna / yazın.",
-    feature: "messenger",
-  },
-  {
-    title: "Küçük düzenlemeler",
-    text: "Müşteriler'de Müsaitken filtresi günü belli olmayan randevuları gösterir. Bugün'de Tekrar aranacaklar kartı kendi içinde kayar.",
+    title: "Stok sayfası kaldırıldı",
+    text: "Stok, alış ve satış ekranları yerini Cihaz taleplerine bıraktı. Eski kayıtlar silinmedi, saklanıyor.",
   },
 ];
