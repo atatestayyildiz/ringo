@@ -12,9 +12,8 @@ import { DEFAULT_LOGO } from "@/lib/brand-logo";
 import s from "./Sidebar.module.css";
 
 const GROUPS: { title: string; keys: NavKey[] }[] = [
-  { title: "Günlük iş", keys: ["bugun", "musteriler", "havuz", "huni", "mesajlar"] },
+  { title: "Günlük iş", keys: ["bugun", "musteriler", "havuz", "huni", "mesajlar", "cihazlar"] },
   { title: "Yönetim", keys: ["yonetim", "raporlar", "ayarlar"] },
-  { title: "Stok", keys: ["stok"] },
 ];
 
 function IconCollapse() {
@@ -126,7 +125,7 @@ export function Sidebar({
                   >
                     <Icon />
                     <span className={`${s.linkText} sb-text`}>{label}</span>
-                    {key === "mesajlar" ? <UnreadBadge initial={badges?.[key] ?? 0} /> : <NavBadge count={badges?.[key]} />}
+                    {key === "mesajlar" ? <UnreadBadge initial={badges?.[key] ?? 0} /> : <NavBadge count={badges?.[key]} label={key === "cihazlar" ? "geciken" : undefined} />}
                   </Link>
                 );
               })}

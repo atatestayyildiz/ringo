@@ -27,13 +27,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   // Raporlar herkese (kapsam DB'de), Yönetim yönetici veya view_team, Ayarlar yönetici
   const visible: NavKey[] = navKeys(member);
-  // Stok yalnız yönetici (izinle açılmaz; navKeys'e eklenmez)
-  if (isManager) visible.push("stok");
 
   // Mesajlar yalnız bayrak açıksa menüde; rozet okunmamış toplamı
   const messenger = await messengerNav(await createClient());
   if (messenger.enabled) visible.push("mesajlar");
-  const badges = { mesajlar: messenger.unread };
+  // Cihazlar rozeti: geciken cihaz talebi sayısı (herkese)
+  const { data: overdue } = await (await createClient()).rpc("device_overdue_count");
+  const badges = { mesajlar: messenger.unread, cihazlar: overdue ?? 0 };
 
   // Yenilikler: kişi bu notu "Okudum" demediyse göster; feature'lı maddeler yalnız erişimi olana
   const sb = await createClient();

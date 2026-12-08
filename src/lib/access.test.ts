@@ -12,6 +12,7 @@ const exportReports = { role: "agent", permissions: { export: true, view_reports
 describe("menü ve sayfa erişimi (rol x Raporlar/Yönetim)", () => {
   it("Raporlar herkese açık", () => {
     for (const m of [manager, agent, reports, team, both, exportOnly]) expect(navKeys(m)).toContain("raporlar");
+    for (const m of [manager, agent, reports, team, both, exportOnly]) expect(navKeys(m)).toContain("cihazlar");
   });
 
   it("Yönetim yalnız yönetici veya view_team", () => {

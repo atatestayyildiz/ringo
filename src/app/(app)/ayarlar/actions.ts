@@ -49,6 +49,7 @@ export async function saveRulesAction(v: RulesValues): Promise<ActionResult<{ su
       pool_wait_days: v.pool_wait_days,
       max_rounds: v.max_rounds,
       birthday_notice_days: v.birthday_notice_days,
+      device_delay_days: v.device_delay_days,
       claim_limit: v.claim_limit,
       distribution_mode: v.distribution_mode,
     })
@@ -60,6 +61,7 @@ export async function saveRulesAction(v: RulesValues): Promise<ActionResult<{ su
   const { data: summary } = await supabase.rpc("rules_summary_text");
   revalidatePath("/ayarlar");
   revalidatePath("/bugun");
+  revalidatePath("/cihazlar");
   return { ok: true, summary: summary ?? "" };
 }
 

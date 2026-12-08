@@ -133,7 +133,7 @@ export function MobileMenu({
                   >
                     <Icon />
                     <span>{label}</span>
-                    {key === "mesajlar" ? <UnreadBadge initial={badges?.[key] ?? 0} /> : <NavBadge count={badges?.[key]} />}
+                    {key === "mesajlar" ? <UnreadBadge initial={badges?.[key] ?? 0} /> : <NavBadge count={badges?.[key]} label={key === "cihazlar" ? "geciken" : undefined} />}
                   </Link>
                 );
               })}

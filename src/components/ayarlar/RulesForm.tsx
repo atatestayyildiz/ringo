@@ -22,6 +22,7 @@ const FIELDS: { key: NumKey; label: string; hint: string }[] = [
   { key: "pool_wait_days", label: "Havuzda bekleme (gün)", hint: "Havuza düşen müşteri bu kadar gün sonra döner." },
   { key: "max_rounds", label: "Havuza düşme sınırı", hint: "Bu sayıdan sonra müşteri ulaşılamadı olarak kapanır." },
   { key: "birthday_notice_days", label: "Doğum günü uyarısı (gün)", hint: "Doğum gününe kaç gün kala listede görünsün." },
+  { key: "device_delay_days", label: "Geciken cihaz süresi (gün)", hint: "Bayiden istenen cihaz bu kadar gün içinde gelmezse geciken olarak görünür." },
 ];
 
 export function RulesForm({ settings, summary }: { settings: TenantSettings; summary: string }) {
@@ -32,6 +33,7 @@ export function RulesForm({ settings, summary }: { settings: TenantSettings; sum
     pool_wait_days: String(settings.pool_wait_days),
     max_rounds: String(settings.max_rounds),
     birthday_notice_days: String(settings.birthday_notice_days),
+    device_delay_days: String(settings.device_delay_days),
   });
   const [mode, setMode] = useState<DistributionMode>(
     DISTRIBUTION_MODES.includes(settings.distribution_mode as DistributionMode)

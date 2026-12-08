@@ -175,6 +175,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       }))
     : null;
 
+  const { data: deviceOverdue } = await supabase.rpc("device_overdue_count");
+
   const viewer: Viewer = {
     id: member.id,
     isManager,
@@ -195,6 +197,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       teamView={teamView}
       items={items}
       birthday={birthday}
+      deviceOverdue={deviceOverdue ?? 0}
       pool={pool}
       mode={mode}
       claim={claim}

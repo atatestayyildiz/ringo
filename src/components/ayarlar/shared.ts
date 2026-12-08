@@ -5,6 +5,7 @@ export type RulesValues = {
   pool_wait_days: number;
   max_rounds: number;
   birthday_notice_days: number;
+  device_delay_days: number;
   claim_limit: number;
   distribution_mode: "auto_even" | "free_pool" | "manual";
 };
@@ -14,6 +15,7 @@ export const RULE_LIMITS: Record<Exclude<keyof RulesValues, "distribution_mode">
   pool_wait_days: [1, 60, "Havuz bekleme günü"],
   max_rounds: [0, 10, "Havuza düşme sayısı"],
   birthday_notice_days: [0, 30, "Doğum günü uyarısı"],
+  device_delay_days: [1, 60, "Geciken cihaz süresi"],
   claim_limit: [1, 50, "Açık müşteri sınırı"],
 };
 

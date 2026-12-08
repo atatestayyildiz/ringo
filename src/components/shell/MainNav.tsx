@@ -26,15 +26,15 @@ export function IconReport(props: IconProps) {
   );
 }
 
-export function IconStock(props: IconProps) {
+export function IconDevice(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className="i" aria-hidden="true" focusable="false" {...props}>
-      <path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8L12 12.5 20.5 8M12 12.5v8" />
+      <path d="M7.5 2.5h9a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V4a1.5 1.5 0 0 1 1.5-1.5zM10.5 18.5h3" />
     </svg>
   );
 }
 
-export type NavKey = "bugun" | "musteriler" | "havuz" | "huni" | "mesajlar" | "yonetim" | "raporlar" | "ayarlar" | "stok";
+export type NavKey = "bugun" | "musteriler" | "havuz" | "huni" | "mesajlar" | "yonetim" | "raporlar" | "ayarlar" | "cihazlar";
 
 export const NAV_ITEMS: { key: NavKey; href: string; label: string; Icon: (p: IconProps) => React.ReactElement }[] = [
   { key: "bugun", href: "/bugun", label: "Bugün", Icon: IconHome },
@@ -45,7 +45,7 @@ export const NAV_ITEMS: { key: NavKey; href: string; label: string; Icon: (p: Ic
   { key: "yonetim", href: "/yonetim", label: "Yönetim", Icon: IconChart },
   { key: "raporlar", href: "/raporlar", label: "Raporlar", Icon: IconReport },
   { key: "ayarlar", href: "/ayarlar", label: "Ayarlar", Icon: IconGear },
-  { key: "stok", href: "/stok", label: "Stok", Icon: IconStock },
+  { key: "cihazlar", href: "/cihazlar", label: "Cihazlar", Icon: IconDevice },
 ];
 
 /** Zaten açık olan menüye tekrar basınca sayfayı yeniler (aynı adres Link için işlem yapmaz). */
@@ -59,11 +59,11 @@ export function useNavRefresh() {
   };
 }
 
-/** Okunmamış sayısı rozeti (yalnız Mesajlar). */
-export function NavBadge({ count }: { count?: number }) {
+/** Menü sayı rozeti (Cihazlar: geciken talep sayısı). */
+export function NavBadge({ count, label = "okunmamış" }: { count?: number; label?: string }) {
   if (!count || count <= 0) return null;
   return (
-    <span className="nav-badge" aria-label={`${count} okunmamış`}>
+    <span className="nav-badge" aria-label={`${count} ${label}`}>
       {count > 99 ? "99+" : count}
     </span>
   );
@@ -92,7 +92,7 @@ export function MainNav({ visible, badges }: { visible: NavKey[]; badges?: Parti
           >
             <Icon />
             <span>{label}</span>
-            {key === "mesajlar" ? <UnreadBadge initial={badges?.[key] ?? 0} /> : <NavBadge count={badges?.[key]} />}
+            {key === "mesajlar" ? <UnreadBadge initial={badges?.[key] ?? 0} /> : <NavBadge count={badges?.[key]} label={key === "cihazlar" ? "geciken" : undefined} />}
           </Link>
         ))}
         {overflow.length > 0 ? (
@@ -135,8 +135,8 @@ export function MainNav({ visible, badges }: { visible: NavKey[]; badges?: Parti
   );
 }
 
-/** Mobilde (<=760px) alt menüde en çok 4 birincil öğe + "Diğer" görünür; sıra: Bugün, Müşteriler, Mesajlar, Stok (yoksa Havuz). */
-const PRIMARY_ORDER: NavKey[] = ["bugun", "musteriler", "mesajlar", "stok", "havuz", "huni", "yonetim", "raporlar", "ayarlar"];
+/** Mobilde (<=760px) alt menüde en çok 4 birincil öğe + "Diğer" görünür; sıra: Bugün, Müşteriler, Mesajlar, Cihazlar (yoksa Havuz). */
+const PRIMARY_ORDER: NavKey[] = ["bugun", "musteriler", "mesajlar", "cihazlar", "havuz", "huni", "yonetim", "raporlar", "ayarlar"];
 function splitNav(visible: NavKey[]): NavKey[] {
   if (visible.length <= 5) return [];
   const primary = PRIMARY_ORDER.filter((k) => visible.includes(k)).slice(0, 4);

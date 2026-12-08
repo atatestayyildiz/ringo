@@ -38,9 +38,9 @@ export function canExportReport(member: AccessMember): boolean {
   return can(member, "export") && can(member, "view_reports");
 }
 
-/** Ana menü: Raporlar herkese, Yönetim yönetici veya view_team, Ayarlar yalnız yönetici. */
+/** Ana menü: Raporlar ve Cihazlar herkese, Yönetim yönetici veya view_team, Ayarlar yalnız yönetici. */
 export function navKeys(member: AccessMember): NavKey[] {
-  const keys: NavKey[] = ["bugun", "musteriler", "havuz", "huni", "raporlar"];
+  const keys: NavKey[] = ["bugun", "musteriler", "havuz", "huni", "cihazlar", "raporlar"];
   if (canViewTeam(member)) keys.push("yonetim");
   if (member.role === "manager") keys.push("ayarlar");
   return keys;

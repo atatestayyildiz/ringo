@@ -1226,3 +1226,31 @@
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
+
+/* Geciken cihaz talebi kartı (spec-cihaz-talebi) */
+.devLate {
+  border: 1.5px solid color-mix(in srgb, var(--c-bad) 45%, transparent);
+  background: color-mix(in srgb, var(--c-bad) 7%, var(--surface));
+}
+.devLate h2 {
+  color: var(--c-bad);
+}
+.devLate .bdayBig {
+  color: var(--c-bad);
+}
+.devLate p {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.devLateBtn {
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 11px 18px;
+  font-size: 14px;
+  background: var(--c-bad);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+}

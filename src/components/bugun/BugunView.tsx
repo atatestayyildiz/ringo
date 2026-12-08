@@ -53,6 +53,8 @@ type Props = {
   teamView: boolean;
   items: Item[];
   birthday: BirthdayInfo | null;
+  /** Geciken cihaz talebi sayısı (mağaza geneli, herkese) */
+  deviceOverdue: number;
   pool: PoolInfo;
   /** Kiracının dağıtım yöntemi */
   mode: DistributionMode;
@@ -805,6 +807,8 @@ export function BugunView(props: Props) {
             </div>
           ) : null}
 
+          {props.deviceOverdue > 0 ? <DeviceOverdueCard n={props.deviceOverdue} /> : null}
+
           {!emptyMgr ? poolCard : null}
 
         </div>
@@ -983,6 +987,22 @@ function statusLabel(s: Item["status"]): string {
     unreachable: "Ulaşılamadı",
     disqualified: "Uygun değil",
   }[s];
+}
+
+function DeviceOverdueCard({ n }: { n: number }) {
+  return (
+    <Card className={styles.devLate} data-testid="bugun-cihaz-geciken">
+      <h2>Geciken cihaz</h2>
+      <div className={styles.bdayBig}>
+        {n}
+        <small>cihaz gecikti</small>
+      </div>
+      <p>Bayiden gelmesi beklenen süre doldu. Bayiyle görüşüp geldiyse kaydı kapatın.</p>
+      <Link prefetch={false} className={`${styles.btn} ${styles.devLateBtn}`} href="/cihazlar?d=geciken">
+        Gecikenleri aç
+      </Link>
+    </Card>
+  );
 }
 
 function BirthdayCard({ b }: { b: BirthdayInfo }) {
