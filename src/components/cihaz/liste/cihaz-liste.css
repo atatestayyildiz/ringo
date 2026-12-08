@@ -1,0 +1,474 @@
+/* Cihaz talepleri (/cihazlar): liste + sağda ayrıntı. Önek cz-. Tasarım dili: bugun.html (token, hap). */
+
+.cz-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cz-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cz-head h1 {
+  font-size: 26px;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.cz-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.cz-head-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cz-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--brand);
+  cursor: pointer;
+  text-decoration: none;
+}
+.cz-link:hover {
+  text-decoration: underline;
+}
+
+.cz-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cz-search {
+  flex: 1 1 280px;
+  max-width: 420px;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.cz-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cz-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  white-space: nowrap;
+}
+.cz-pill:hover {
+  background: var(--hatch);
+}
+.cz-pill em {
+  font-style: normal;
+  font-size: 12px;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  text-align: center;
+  background: var(--hatch);
+  color: var(--ink);
+}
+.cz-pill[aria-current="page"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.cz-pill[aria-current="page"] em {
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+.cz-pill[data-tone="warn"] {
+  color: var(--c-bad);
+  background: color-mix(in srgb, var(--c-bad) 12%, transparent);
+}
+.cz-pill[data-tone="warn"] em {
+  background: var(--c-bad);
+  color: #fff;
+}
+.cz-pill[data-tone="warn"][aria-current="page"] {
+  background: var(--c-bad);
+  color: #fff;
+}
+.cz-pill[data-tone="warn"][aria-current="page"] em {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.cz-ws {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cz-ws[data-detail="open"] {
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+@media (min-width: 761px) {
+  .cz-ws {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+}
+.cz-list-pane,
+.cz-detail {
+  background: var(--surface);
+  border-radius: var(--radius-card, 22px);
+  box-shadow: var(--shadow);
+  padding: 12px;
+  min-width: 0;
+}
+.cz-detail {
+  position: sticky;
+  top: 16px;
+  padding: 18px;
+}
+
+.cz-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cz-row-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  padding-right: 10px;
+}
+.cz-row-card:hover,
+.cz-row-card[data-active="true"] {
+  background: var(--surface-2);
+}
+.cz-row-card[data-overdue="true"] {
+  box-shadow: inset 3px 0 0 var(--c-bad);
+}
+.cz-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--ink);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.cz-r1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.cz-r2,
+.cz-r3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.cz-r2 i,
+.cz-r3 i {
+  font-style: normal;
+  color: var(--ink-3);
+}
+.cz-imei {
+  font-variant-numeric: tabular-nums;
+}
+.cz-imei[data-missing="true"] {
+  color: var(--c-wait);
+  font-weight: 650;
+}
+.cz-days {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.cz-days[data-overdue="true"] {
+  color: var(--c-bad);
+  background: color-mix(in srgb, var(--c-bad) 12%, transparent);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.cz-arrived-btn {
+  flex: none;
+}
+
+.cz-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 8px 4px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.cz-pager a {
+  color: var(--brand);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.cz-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.cz-err {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--c-bad);
+}
+
+/* ayrıntı */
+.cz-det-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cz-det-top h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.cz-det dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cz-kv {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.cz-kv dt {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.cz-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.cz-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* form */
+.cz-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cz-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cz-ops {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cz-ops button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.cz-ops button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.cz-picked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.cz-picked em,
+.cz-hits em {
+  font-style: normal;
+  color: var(--ink-2);
+  font-size: 13px;
+  margin-left: 8px;
+}
+.cz-hits,
+.cz-sugg {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cz-sugg {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -6px 0 0;
+}
+.cz-hits button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: var(--surface-2);
+  font: inherit;
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.cz-hits button:hover {
+  background: var(--hatch);
+}
+.cz-sugg button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.cz-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.cz-row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.cz-foot {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+@media (max-width: 760px) {
+  .cz-head h1 {
+    font-size: 22px;
+  }
+  .cz-head-end .btn {
+    min-height: 44px;
+  }
+  .cz-bayi {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .cz-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cz-search {
+    max-width: none;
+    min-height: 44px;
+  }
+  .cz-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .cz-pill {
+    min-height: 44px;
+  }
+  .cz-list-pane {
+    padding: 8px;
+    background: none;
+    box-shadow: none;
+  }
+  .cz-rows {
+    gap: 10px;
+  }
+  .cz-row-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 0 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    border-radius: 20px;
+  }
+  .cz-row-main {
+    min-height: 44px;
+  }
+  .cz-arrived-btn {
+    margin: 0 12px;
+    min-height: 44px;
+    width: calc(100% - 24px);
+  }
+  .cz-days {
+    margin-left: 0;
+  }
+  .cz-actions .btn,
+  .cz-foot .btn {
+    min-height: 44px;
+  }
+  .cz-foot {
+    flex-direction: column-reverse;
+  }
+  .cz-foot .btn {
+    width: 100%;
+  }
+  .cz-ops button,
+  .cz-link {
+    min-height: 44px;
+  }
+  .cz-two {
+    grid-template-columns: 1fr;
+  }
+  .cz-kv {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}
