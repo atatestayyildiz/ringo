@@ -171,6 +171,100 @@ isOneToOne: false
       referencedColumns: ["tenant_id","id"]
     }
                   ]
+                },"device_dealers": {
+                  Row: {
+                    "created_at": string,"created_by": string,"id": string,"is_active": boolean,"name": string,"name_norm": string | null,"note": string | null,"phone": string | null,"tenant_id": string,"updated_at": string,"updated_by": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"id"?: string,"is_active"?: boolean,"name": string,"name_norm"?: never,"note"?: string | null,"phone"?: string | null,"tenant_id": string,"updated_at"?: string,"updated_by": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"name_norm"?: never,"note"?: string | null,"phone"?: string | null,"tenant_id"?: string,"updated_at"?: string,"updated_by"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "device_dealers_tenant_id_created_by_fkey"
+      columns: ["tenant_id","created_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "device_dealers_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "device_dealers_tenant_id_updated_by_fkey"
+      columns: ["tenant_id","updated_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
+                },"device_requests": {
+                  Row: {
+                    "arrived_at": string | null,"arrived_by": string | null,"arrived_on": string | null,"brand": string,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"created_at": string,"created_by": string,"customer_id": string | null,"customer_name": string,"customer_phone": string,"dealer_id": string,"id": string,"imei": string | null,"model": string,"note": string | null,"operator": string,"reopen_reason": string | null,"reopened_at": string | null,"reopened_by": string | null,"requested_on": string,"status": string,"tenant_id": string,"updated_at": string,"updated_by": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "arrived_at"?: string | null,"arrived_by"?: string | null,"arrived_on"?: string | null,"brand": string,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by": string,"customer_id"?: string | null,"customer_name": string,"customer_phone": string,"dealer_id": string,"id"?: string,"imei"?: string | null,"model": string,"note"?: string | null,"operator": string,"reopen_reason"?: string | null,"reopened_at"?: string | null,"reopened_by"?: string | null,"requested_on"?: string,"status"?: string,"tenant_id": string,"updated_at"?: string,"updated_by": string
+                  }
+                  Update: {
+                    "arrived_at"?: string | null,"arrived_by"?: string | null,"arrived_on"?: string | null,"brand"?: string,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string,"customer_id"?: string | null,"customer_name"?: string,"customer_phone"?: string,"dealer_id"?: string,"id"?: string,"imei"?: string | null,"model"?: string,"note"?: string | null,"operator"?: string,"reopen_reason"?: string | null,"reopened_at"?: string | null,"reopened_by"?: string | null,"requested_on"?: string,"status"?: string,"tenant_id"?: string,"updated_at"?: string,"updated_by"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "device_requests_tenant_id_arrived_by_fkey"
+      columns: ["tenant_id","arrived_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "device_requests_tenant_id_cancelled_by_fkey"
+      columns: ["tenant_id","cancelled_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "device_requests_tenant_id_created_by_fkey"
+      columns: ["tenant_id","created_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "device_requests_tenant_id_customer_id_fkey"
+      columns: ["tenant_id","customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "device_requests_tenant_id_dealer_id_fkey"
+      columns: ["tenant_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "device_dealers"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "device_requests_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "device_requests_tenant_id_reopened_by_fkey"
+      columns: ["tenant_id","reopened_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    },{
+      foreignKeyName: "device_requests_tenant_id_updated_by_fkey"
+      columns: ["tenant_id","updated_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["tenant_id","id"]
+    }
+                  ]
                 },"feature_flags": {
                   Row: {
                     "audience": string,"key": string,"member_ids": (string)[],"tenant_id": string,"updated_at": string,"updated_by": string | null
@@ -849,14 +943,14 @@ isOneToOne: false
                   ]
                 },"tenant_settings": {
                   Row: {
-                    "appointment_lead_minutes": number,"birthday_notice_days": number,"brand_color": string,"brand_name": string,"claim_limit": number,"distribution_hour": number,"distribution_minute": number,"distribution_mode": string,"logo_url": string | null,"max_attempts": number,"max_rounds": number,"missed_daily_cap": number,"pool_wait_days": number,"push_enabled": boolean,"summary_hour": number,"summary_minute": number,"tenant_id": string
+                    "appointment_lead_minutes": number,"birthday_notice_days": number,"brand_color": string,"brand_name": string,"claim_limit": number,"device_delay_days": number,"distribution_hour": number,"distribution_minute": number,"distribution_mode": string,"logo_url": string | null,"max_attempts": number,"max_rounds": number,"missed_daily_cap": number,"pool_wait_days": number,"push_enabled": boolean,"summary_hour": number,"summary_minute": number,"tenant_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "appointment_lead_minutes"?: number,"birthday_notice_days"?: number,"brand_color"?: string,"brand_name"?: string,"claim_limit"?: number,"distribution_hour"?: number,"distribution_minute"?: number,"distribution_mode"?: string,"logo_url"?: string | null,"max_attempts"?: number,"max_rounds"?: number,"missed_daily_cap"?: number,"pool_wait_days"?: number,"push_enabled"?: boolean,"summary_hour"?: number,"summary_minute"?: number,"tenant_id": string
+                    "appointment_lead_minutes"?: number,"birthday_notice_days"?: number,"brand_color"?: string,"brand_name"?: string,"claim_limit"?: number,"device_delay_days"?: number,"distribution_hour"?: number,"distribution_minute"?: number,"distribution_mode"?: string,"logo_url"?: string | null,"max_attempts"?: number,"max_rounds"?: number,"missed_daily_cap"?: number,"pool_wait_days"?: number,"push_enabled"?: boolean,"summary_hour"?: number,"summary_minute"?: number,"tenant_id": string
                   }
                   Update: {
-                    "appointment_lead_minutes"?: number,"birthday_notice_days"?: number,"brand_color"?: string,"brand_name"?: string,"claim_limit"?: number,"distribution_hour"?: number,"distribution_minute"?: number,"distribution_mode"?: string,"logo_url"?: string | null,"max_attempts"?: number,"max_rounds"?: number,"missed_daily_cap"?: number,"pool_wait_days"?: number,"push_enabled"?: boolean,"summary_hour"?: number,"summary_minute"?: number,"tenant_id"?: string
+                    "appointment_lead_minutes"?: number,"birthday_notice_days"?: number,"brand_color"?: string,"brand_name"?: string,"claim_limit"?: number,"device_delay_days"?: number,"distribution_hour"?: number,"distribution_minute"?: number,"distribution_mode"?: string,"logo_url"?: string | null,"max_attempts"?: number,"max_rounds"?: number,"missed_daily_cap"?: number,"pool_wait_days"?: number,"push_enabled"?: boolean,"summary_hour"?: number,"summary_minute"?: number,"tenant_id"?: string
                   }
                   Relationships: [
                     {
@@ -913,6 +1007,18 @@ isOneToOne: true
                            },
 "_delete_customer_core":
 { Args: { "p_actor": Omit<Database["public"]['Tables']["members"]['Row'], Database["public"]['Tables']["members"]['ComputedFields']>,"p_customer": string,"p_reason": string }; Returns: undefined
+                           },
+"_device_imei":
+{ Args: { "p": string }; Returns: string
+                           },
+"_device_imei_free":
+{ Args: { "p_except": string,"p_imei": string,"p_tenant": string }; Returns: undefined
+                           },
+"_device_like":
+{ Args: { "p": string }; Returns: string
+                           },
+"_device_reason":
+{ Args: { "p": string }; Returns: string
                            },
 "_distribute_day_for":
 { Args: { "p_day": string,"p_tenant": string }; Returns: number
@@ -1281,6 +1387,39 @@ isOneToOne: true
                            },
 "delete_customers":
 { Args: { "p_customers": (string)[] }; Returns: number
+                           },
+"device_cancel_request":
+{ Args: { "p_id": string,"p_reason": string }; Returns: Json
+                           },
+"device_catalog_suggest":
+{ Args: { "p_q": string }; Returns: {
+              "brand": string,"model": string
+            }[]
+                           },
+"device_customer_lookup":
+{ Args: { "p_q": string }; Returns: {
+              "full_name": string,"id": string,"phone": string
+            }[]
+                           },
+"device_list":
+{ Args: { "p_customer"?: string,"p_dealer"?: string,"p_filter"?: string,"p_limit"?: number,"p_offset"?: number,"p_q"?: string }; Returns: {
+              "arrived_at": string | null,"arrived_by_name": string | null,"arrived_on": string | null,"brand": string,"can_view_customer": boolean,"cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by_name": string | null,"created_at": string,"created_by_name": string | null,"customer_id": string | null,"customer_name": string,"customer_phone": string,"days_waiting": number | null,"dealer_id": string,"dealer_is_active": boolean,"dealer_name": string,"dealer_phone": string | null,"id": string,"imei": string | null,"is_overdue": boolean,"model": string,"note": string | null,"operator": string,"reopen_reason": string | null,"reopened_at": string | null,"reopened_by_name": string | null,"requested_on": string,"status": string,"total_count": number,"updated_at": string
+            }[]
+                           },
+"device_mark_arrived":
+{ Args: { "p_arrived_on": string | null,"p_id": string,"p_imei"?: string | null }; Returns: Json
+                           },
+"device_overdue_count":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"device_reopen_request":
+{ Args: { "p_id": string,"p_reason": string }; Returns: Json
+                           },
+"device_save_dealer":
+{ Args: { "p": Json }; Returns: Json
+                           },
+"device_save_request":
+{ Args: { "p": Json }; Returns: Json
                            },
 "distribute_day":
 { Args: { "p_day"?: string }; Returns: number
