@@ -94,7 +94,7 @@ test("yönetici: IMEI'siz talep, IMEI bekleniyor, Geldi penceresinde IMEI, Gelen
   await dlg.getByRole("button", { name: "Yeni bayi ekle" }).click();
   await dlg.getByLabel("Bayi adı").fill(dealerName);
   await dlg.getByRole("button", { name: "Bayiyi ekle" }).click();
-  await expect(dlg.getByLabel("Bayi", { exact: true })).toHaveValue(/.+/);
+  await expect(dlg.getByLabel("Bayi", { exact: true })).toContainText(dealerName);
   await dlg.getByRole("button", { name: "Talebi kaydet" }).click();
   await expect(dlg).toBeHidden();
 
@@ -132,7 +132,8 @@ test("çalışan: geciken hapı sayılı, iptal gerekçeyle, geri al görünmez"
     await dlg.getByRole("button", { name: "Vodafone" }).click();
     await dlg.getByLabel("Marka").fill("Deneme");
     await dlg.getByLabel("Model").fill(model2);
-    await dlg.getByLabel("Bayi", { exact: true }).selectOption({ label: dealerName });
+    await dlg.getByLabel("Bayi", { exact: true }).click();
+    await page.getByRole("option", { name: dealerName }).click();
     await dlg.getByLabel("Talep tarihi").fill(daysAgo(12));
     await dlg.getByRole("button", { name: "Talebi kaydet" }).click();
     await expect(dlg).toBeHidden();
