@@ -1,0 +1,61 @@
+/* Bayiler: by- öneki. Tasarım jetonları (--surface, --ink, --brand...) bugun.html dilinden. */
+.by-wrap { display: flex; flex-direction: column; gap: 14px; }
+.by-back { font-size: 13px; font-weight: 650; color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+.by-back:hover { color: var(--ink); }
+.by-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.by-head h1 { font-size: 26px; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+.by-head .by-sub { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.by-head-end { margin-left: auto; }
+.by-ws { display: grid; gap: 14px; align-items: start; grid-template-columns: minmax(0, 1fr) 420px; }
+.by-pane { background: var(--surface); border-radius: var(--radius-card, 22px); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.by-side { position: sticky; top: 16px; }
+.by-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.by-table th { text-align: left; font-size: 12px; color: var(--ink-3); font-weight: 650; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.by-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.by-table tr[data-clickable="true"] { cursor: pointer; }
+.by-table tr[data-clickable="true"]:hover td { background: var(--hatch); }
+.by-table tr[data-selected="true"] td { background: var(--surface-2); }
+.by-table tr.by-off td { opacity: 0.6; }
+.by-name { font: inherit; font-weight: 650; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.by-note { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.by-cards { display: none; list-style: none; margin: 0; padding: 0; flex-direction: column; gap: 8px; }
+.by-card { width: 100%; min-height: 44px; text-align: left; font: inherit; color: var(--ink); background: var(--surface-2); border: 0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+.by-card b { font-weight: 700; }
+.by-card small { color: var(--ink-2); font-size: 13px; }
+.by-card.by-off { opacity: 0.6; }
+.by-count { margin: 0; font-size: 12px; color: var(--ink-3); }
+.by-pane-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.by-pane-head h2 { margin: 0; font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+.by-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.by-info { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
+.by-info dt { color: var(--ink-2); }
+.by-info dd { margin: 0; overflow-wrap: anywhere; }
+.by-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-2); flex-wrap: wrap; }
+.by-tabs button { padding: 6px 12px; min-height: 32px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 13px; font-weight: 650; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.by-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.by-req { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.by-req > li { border-bottom: 1px solid var(--line); }
+.by-req a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; color: var(--ink); text-decoration: none; font-size: 14px; min-height: 44px; }
+.by-req small { display: block; color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+.by-req .by-late { color: var(--danger, #c0392b); font-weight: 650; }
+.by-form { display: flex; flex-direction: column; gap: 10px; }
+.by-form-foot { display: flex; gap: 8px; justify-content: flex-end; }
+.by-empty-pane { flex: 1; display: flex; align-items: center; justify-content: center; }
+.by-sheet-only { display: none; }
+
+@media (max-width: 1180px) {
+  .by-ws { grid-template-columns: minmax(0, 1fr); }
+  .by-side { position: static; }
+}
+@media (max-width: 760px) {
+  .by-table { display: none; }
+  .by-cards { display: flex; }
+  .by-side { display: none; }
+  .by-sheet-only { display: block; }
+  .by-head h1 { font-size: 22px; }
+  .by-head-end, .by-head-end button { width: 100%; }
+  .by-head-end button { min-height: 44px; }
+  .by-pane-head button, .by-actions button, .by-form-foot button, .by-tabs button { min-height: 44px; }
+  .by-form-foot { position: sticky; bottom: 0; background: var(--surface); padding-top: 8px; }
+  .by-form-foot button { flex: 1; }
+}
