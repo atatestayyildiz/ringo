@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { loginOk } from "./helpers";
 
 const link = (page: import("@playwright/test").Page) =>
-  page.getByRole("link", { name: "MoonWorks web sitesi (yeni sekmede açılır)" });
+  page.getByRole("link", { name: "MoonWorks web sitesi (tarayıcıda açılır)" });
 
 async function expectSignature(page: import("@playwright/test").Page) {
   const a = link(page);

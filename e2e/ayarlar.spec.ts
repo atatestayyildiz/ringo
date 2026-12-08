@@ -59,9 +59,13 @@ test("logo dosyası yüklenir, kabukta ve girişte görünür, kaldırılır; SV
     await expect(page.getByText("Logo yüklendi.")).toBeVisible();
     await expect(page.getByRole("button", { name: "Logoyu kaldır" })).toBeVisible();
 
-    // Kabuk (üst sol) ve giriş sayfası yüklenen logoyu kullanır
+    // Kabuktaki mağaza işareti (kenar menü ve mobil üst şerit) ve giriş sayfası yüklenen logoyu kullanır.
+    // Sol üstteki ürün logosu (Ringo) değişmez.
     await page.reload();
-    await expect(page.locator(".logo-mark img").first()).toHaveAttribute("src", /\/storage\/v1\/object\/public\/brand-logos\//);
+    const sideLogo = page.getByRole("complementary", { name: "Kenar menü" }).locator('img[src*="/brand-logos/"]');
+    await expect(sideLogo).toHaveAttribute("src", /\/storage\/v1\/object\/public\/brand-logos\//);
+    await expect(page.locator(".store-tag img")).toHaveAttribute("src", /\/storage\/v1\/object\/public\/brand-logos\//);
+    await expect(page.locator(".logo-mark img").first()).toHaveAttribute("src", "/ringo-logo.png");
     const { context, page: anon } = await (async () => {
       const c = await browser.newContext();
       return { context: c, page: await c.newPage() };
@@ -79,11 +83,13 @@ test("logo dosyası yüklenir, kabukta ve girişte görünür, kaldırılır; SV
     }
   }
   await page.reload();
-  // Logo kaldırılınca ürün varsayılanı (Ringo) görünür
+  // Logo kaldırılınca mağaza işareti baş harfe döner, ürün logosu (Ringo) yerinde kalır
+  await expect(page.locator('img[src*="/brand-logos/"]')).toHaveCount(0);
+  await expect(page.locator(".store-tag img")).toHaveCount(0);
   await expect(page.locator(".logo-mark img").first()).toHaveAttribute("src", "/ringo-logo.png");
 });
 
-test("bildirim sekmesinden gönderim saatleri değişir, Kurallar'da saat alanı yok", async ({ page }) => {
+test("bildirim sekmesinden dağıtım saati değişir, Kurallar'da saat alanı yok", async ({ page }) => {
   await loginOk(page, "yonetici");
   await page.goto("/ayarlar");
   await expect(page.getByLabel("Sabah dağıtım saati")).toHaveCount(0);
@@ -95,8 +101,8 @@ test("bildirim sekmesinden gönderim saatleri değişir, Kurallar'da saat alanı
   const changed = original === "08:30" ? "08:45" : "08:30";
   const save = async (value: string) => {
     await morning.fill(value);
-    await page.getByRole("button", { name: "Saatleri kaydet" }).click();
-    await expect(page.getByText("Gönderim saatleri kaydedildi.")).toBeVisible();
+    await page.getByRole("button", { name: "Saati kaydet" }).click();
+    await expect(page.getByText("Dağıtım saati kaydedildi.")).toBeVisible();
   };
   try {
     await morning.fill("24:00");
@@ -110,8 +116,8 @@ test("bildirim sekmesinden gönderim saatleri değişir, Kurallar'da saat alanı
     await expect(page.getByRole("textbox", { name: "Sabah listesi" })).toHaveValue(changed);
   } finally {
     await page.getByRole("textbox", { name: "Sabah listesi" }).fill(original);
-    await page.getByRole("button", { name: "Saatleri kaydet" }).click();
-    await expect(page.getByText("Gönderim saatleri kaydedildi.").first()).toBeVisible();
+    await page.getByRole("button", { name: "Saati kaydet" }).click();
+    await expect(page.getByText("Dağıtım saati kaydedildi.").first()).toBeVisible();
   }
 });
 

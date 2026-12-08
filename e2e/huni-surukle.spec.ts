@@ -14,7 +14,11 @@ const card = (page: Page) => page.getByTitle(name);
 async function setup(page: Page) {
   await page.goto(`/musteriler?q=${encodeURIComponent(tag)}`);
   await page.getByRole("list", { name: /Müşteri listesi/ }).getByRole("button").first().click();
-  await page.getByRole("combobox", { name: "Aşama", exact: true }).click();
+  const stage = page.getByRole("combobox", { name: "Aşama", exact: true });
+  // Özel açılır liste kaydırmada kapanır: önce görünüme al, kaydırma olayı geçsin, sonra aç
+  await stage.scrollIntoViewIfNeeded();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await stage.click();
   await page.getByRole("listbox").getByRole("option", { name: "Dükkana gelecek" }).click();
   await page.getByRole("button", { name: "Aşamayı kaydet" }).click();
   await expect(page.getByRole("status").getByText("Aşama: Dükkana gelecek")).toBeVisible();
@@ -70,10 +74,10 @@ test("masaüstü: kart fareyle başka sütuna sürüklenir, yenileyince orada; a
   await page.waitForTimeout(600);
   await expect(col(page, "Dükkana gelecek").getByTitle(name)).toBeVisible();
 
-  await mouseDrag(page, "Geldi");
-  await expect(col(page, "Geldi").getByTitle(name)).toBeVisible();
+  await mouseDrag(page, "Her yer olumsuz");
+  await expect(col(page, "Her yer olumsuz").getByTitle(name)).toBeVisible();
   await page.reload();
-  await expect(col(page, "Geldi").getByTitle(name)).toBeVisible();
+  await expect(col(page, "Her yer olumsuz").getByTitle(name)).toBeVisible();
   await context.close();
 });
 
@@ -92,10 +96,10 @@ test("masaüstü: menüyle taşıma hâlâ çalışır", async ({ browser }) => 
   await expect(menu).toHaveCount(0);
   await card(page).getByRole("button", { expanded: false }).press("Space");
   await menu.click();
-  await page.getByRole("listbox").getByRole("option", { name: "Başvuru" }).click();
-  await expect(col(page, "Başvuru").getByTitle(name)).toBeVisible();
+  await page.getByRole("listbox").getByRole("option", { name: "Kabul etmedi" }).click();
+  await expect(col(page, "Kabul etmedi").getByTitle(name)).toBeVisible();
   await page.reload();
-  await expect(col(page, "Başvuru").getByTitle(name)).toBeVisible();
+  await expect(col(page, "Kabul etmedi").getByTitle(name)).toBeVisible();
   await context.close();
 });
 
@@ -107,10 +111,10 @@ test("mobil 375px: basılı tutunca dokunmatik sürükleme çalışır", async (
   });
   await loginOk(page, "yonetici");
   await page.goto("/huni");
-  await expect(col(page, "Başvuru").getByTitle(name)).toBeVisible();
+  await expect(col(page, "Kabul etmedi").getByTitle(name)).toBeVisible();
 
   const from = (await card(page).boundingBox())!;
-  const target = (await col(page, "Onaylandı").boundingBox())!;
+  const target = (await col(page, "Düşünecek").boundingBox())!;
   const cdp = await context.newCDPSession(page);
   const pt = (x: number, y: number) => [{ x, y }];
   const sx = from.x + from.width / 2;
@@ -130,6 +134,6 @@ test("mobil 375px: basılı tutunca dokunmatik sürükleme çalışır", async (
   await expect(page.getByText(new RegExp(`${name}: `))).toBeVisible();
   await page.reload();
   await expect(card(page)).toBeVisible();
-  await expect(page.getByRole("listitem").filter({ has: card(page) })).toHaveAccessibleName("Onaylandı");
+  await expect(page.getByRole("listitem").filter({ has: card(page) })).toHaveAccessibleName("Düşünecek");
   await context.close();
 });
