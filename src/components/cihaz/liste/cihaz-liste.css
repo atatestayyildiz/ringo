@@ -28,6 +28,9 @@
   align-items: center;
   gap: 14px;
 }
+.cz-nw {
+  white-space: nowrap;
+}
 .cz-link {
   background: none;
   border: 0;
@@ -286,6 +289,12 @@
 }
 
 /* form */
+.cz-form .cz-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: 8px;
+}
 .cz-form {
   display: flex;
   flex-direction: column;
@@ -412,6 +421,7 @@
     align-items: stretch;
   }
   .cz-search {
+    flex: none;
     max-width: none;
     min-height: 44px;
   }
@@ -462,8 +472,15 @@
     width: 100%;
   }
   .cz-ops button,
-  .cz-link {
+  .cz-link,
+  .cz-sugg button,
+  .cz-hits button {
     min-height: 44px;
+  }
+  .cz-kv .cz-link,
+  .cz-picked .cz-link {
+    display: inline-flex;
+    align-items: center;
   }
   .cz-two {
     grid-template-columns: 1fr;
@@ -471,4 +488,17 @@
   .cz-kv {
     grid-template-columns: 96px minmax(0, 1fr);
   }
+}
+
+/* ayraç noktası kendinden sonraki öğeyle birlikte satır değiştirir (satır sonunda yalnız kalmaz) */
+.cz-r2 > i,
+.cz-r3 > i {
+  display: none;
+}
+.cz-r2 > .cz-imei::before,
+.cz-r3 > span:not(:first-child):not(.cz-days)::before {
+  content: "\00b7";
+  margin-right: 6px;
+  color: var(--ink-3);
+  font-weight: 400;
 }

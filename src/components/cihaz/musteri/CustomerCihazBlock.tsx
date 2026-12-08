@@ -66,7 +66,7 @@ export function CustomerCihazBlock({ customerId }: { customerId: string }) {
                   </b>
                   <small>
                     {r.imei ? `IMEI ${r.imei}` : "IMEI bekleniyor"} · {r.dealer_name} · {OPERATOR[r.operator] ?? r.operator} ·{" "}
-                    {day(r.requested_on)}
+                    <span className="ms-nw">{day(r.requested_on)}</span>
                   </small>
                   <span className="ms-tag" data-k={tag.k}>
                     {tag.text}

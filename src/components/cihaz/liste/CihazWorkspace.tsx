@@ -376,7 +376,7 @@ function Detail({ row: r, isManager, onAct }: { row: DeviceRow; isManager: boole
         {dl("Telefon", formatPhone(r.customer_phone) || r.customer_phone)}
         {dl("Operatör", <OperatorLogo operator={r.operator} />)}
         {dl("IMEI", r.imei ?? <span className="cz-imei" data-missing="true">IMEI bekleniyor</span>)}
-        {dl("Bayi", <>{r.dealer_name}{r.dealer_is_active ? "" : " (pasif)"}{r.dealer_phone ? `, ${formatPhone(r.dealer_phone) || r.dealer_phone}` : ""}</>)}
+        {dl("Bayi", <>{r.dealer_name}{r.dealer_is_active ? "" : " (pasif)"}{r.dealer_phone ? <>, <span className="cz-nw">{formatPhone(r.dealer_phone) || r.dealer_phone}</span></> : ""}</>)}
         {dl("Talep tarihi", formatDay(r.requested_on))}
         {r.note ? dl("Not", r.note) : null}
         {dl("Talebi açan", r.created_by_name ?? "-")}

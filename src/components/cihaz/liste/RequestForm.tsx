@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Button, Input, Textarea, useToast } from "@/components/ui";
+import { Button, Input, Select, Textarea, useToast } from "@/components/ui";
 import {
   lookupCustomersAction,
   quickAddDealerAction,
@@ -11,6 +11,7 @@ import {
   type DealerOption,
 } from "@/app/(app)/cihazlar/actions";
 import { cleanImei, imeiError, OPERATORS, type Operator } from "@/lib/cihaz/model";
+import { formatPhone } from "@/lib/format";
 import type { DeviceRow, PrefillCustomer } from "./CihazWorkspace";
 
 type Props = {
@@ -138,7 +139,7 @@ export function RequestForm({ row, prefill, dealers, today, onClose, onSaved, on
           <div className="cz-picked">
             <span>
               <b>{customer.name}</b>
-              {customer.phone ? <em>{customer.phone}</em> : null}
+              {customer.phone ? <em>{formatPhone(customer.phone) || customer.phone}</em> : null}
             </span>
             <button type="button" className="cz-link" onClick={() => setCustomer(null)}>
               Değiştir
@@ -176,7 +177,7 @@ export function RequestForm({ row, prefill, dealers, today, onClose, onSaved, on
                         }}
                       >
                         <b>{h.full_name}</b>
-                        <em>{h.phone}</em>
+                        <em>{formatPhone(h.phone) || h.phone}</em>
                       </button>
                     </li>
                   ))}
@@ -235,17 +236,14 @@ export function RequestForm({ row, prefill, dealers, today, onClose, onSaved, on
       />
 
       <div className="field">
-        <label className="lbl" htmlFor="cz-dealer">
-          Bayi
-        </label>
-        <select id="cz-dealer" className="input" value={dealerId} onChange={(e) => setDealerId(e.target.value)}>
+        <Select label="Bayi" id="cz-dealer" value={dealerId} onChange={(e) => setDealerId(e.target.value)}>
           <option value="">Bayi seçin</option>
           {dealerOptions.map((d) => (
             <option key={d.id} value={d.id}>
               {d.name}
             </option>
           ))}
-        </select>
+        </Select>
         {!addingDealer ? (
           <button type="button" className="cz-link" onClick={() => setAddingDealer(true)}>
             Yeni bayi ekle
