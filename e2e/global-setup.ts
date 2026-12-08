@@ -23,6 +23,24 @@ export async function markAllRead(admin: SupabaseClient) {
   if (e2) throw new Error("okundu kayıtları yazılamadı");
 }
 
+// Seed'deki demo yetkileri (supabase/seed.sql). Yarıda kalan bir test yetkiyi açık, açık unutulan bir
+// tarayıcı sekmesi de paneli kilitli bırakabilir (kilit üye bazındadır); ikisi de sonraki koşuyu düşürür.
+const DEMO_PERMISSIONS: Record<string, Record<string, boolean>> = {
+  "bbbbbbbb-0000-4000-8000-000000000001": {},
+  "bbbbbbbb-0000-4000-8000-000000000002": { import_customers: true, view_reports: true, view_team: true },
+  "bbbbbbbb-0000-4000-8000-000000000003": {},
+  "bbbbbbbb-0000-4000-8000-000000000004": {},
+};
+
+async function resetDemoMembers(admin: SupabaseClient) {
+  for (const [id, permissions] of Object.entries(DEMO_PERMISSIONS)) {
+    const { error } = await admin.from("members").update({ permissions, locked_at: null, pin_failed: 0 }).eq("id", id);
+    if (error) throw new Error("demo üyeler sıfırlanamadı");
+  }
+}
+
 export default async function globalSetup() {
-  await markAllRead(adminClient());
+  const admin = adminClient();
+  await resetDemoMembers(admin);
+  await markAllRead(admin);
 }

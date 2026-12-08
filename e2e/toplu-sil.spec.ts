@@ -61,25 +61,33 @@ test("Ayarlar'da ekleme ve silme tek anahtardır", async ({ page }) => {
   await expect(card.getByText("Müşteri silebilsin")).toHaveCount(0);
 
   const sw = card.getByRole("switch", { name: /Müşteri eklesin \/ silsin/ });
+  // Anahtar iyimser güncellenir: sunucu action'ı bitmeden sayfa yenilenirse kayıt yarışa kalır
+  const saved = () =>
+    page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).pathname === "/ayarlar");
   const wasOn = (await sw.getAttribute("aria-checked")) === "true" || (await sw.isChecked());
   expect(wasOn).toBe(false);
   try {
+    const done = saved();
     await sw.click({ force: true });
     await expect(sw).toBeChecked();
+    await done;
     await page.reload();
     await page.getByText("Ekip", { exact: true }).click();
     const card2 = page.locator('[data-member="ayse@demo.test"]');
     await card2.getByRole("button", { name: "Yetkiler" }).click();
     await expect(card2.getByRole("switch", { name: /Müşteri eklesin \/ silsin/ })).toBeChecked();
   } finally {
+    // Sunucudaki durumu yeniden okuyup geri al; yetki açık kalırsa yetki testi düşer
+    await page.goto("/ayarlar");
+    await page.getByText("Ekip", { exact: true }).click();
     const card3 = page.locator('[data-member="ayse@demo.test"]');
-    if ((await card3.getByRole("switch", { name: /Müşteri eklesin \/ silsin/ }).count()) === 0) {
-      await card3.getByRole("button", { name: "Yetkiler" }).click();
-    }
+    await card3.getByRole("button", { name: "Yetkiler" }).click();
     const s3 = card3.getByRole("switch", { name: /Müşteri eklesin \/ silsin/ });
     if (await s3.isChecked()) {
+      const done = saved();
       await s3.click({ force: true });
       await expect(s3).not.toBeChecked();
+      await done;
     }
   }
 });
