@@ -1,6 +1,6 @@
 # Cihaz talebi takibi (stok modülünün yerine)
 
-Durum: taslak (2026-12-08), kullanıcı son okuması bekliyor. Kaynak: mağaza sahibi Osman ile görüşme (kullanıcı aktardı, 2026-12-08).
+Durum: kullanıcı onayladı (2026-12-08), uygulanıyor. Kaynak: mağaza sahibi Osman ile görüşme (kullanıcı aktardı, 2026-12-08).
 
 ## Amaç
 Mağaza, nakit ihtiyacı olan Ringo müşterisine operatörü üzerinden (Turkcell, Vodafone, Türk Telekom) taksitli cihaz başvurusu yapar. Onaylanınca müşteriye anlaşılan nakit verilir ve cihaz çevredeki bir bayiden istenir. Bayi önce IMEI'yi iletir, cihazı 5-10 gün içinde elden teslim eder. Cihaz sözleşmeyle mağazaya (Birey İletişim) geçer, mağaza onu toptancıya satar; bu kısım Ringo'da izlenmez.
@@ -66,7 +66,7 @@ RLS açık; okuma politikası `tenant_id = auth_tenant_id() and auth_unlocked()`
 Hepsi `security definer`, başta aktif + kilitsiz üye kontrolü (değilse `42501`), `revoke ... from public, anon` + `grant ... to authenticated`. Türkçe hata metni; sunucu action'ı ham metni göstermez.
 - `device_save_dealer(p jsonb)`: ekle/düzenle/pasife al.
 - `device_save_request(p jsonb)`: yeni ya da `waiting` talebi düzenle; müşteri görme yetkisi kontrolü (yeni talepte), kopya alanlar sunucuda doldurulur, IMEI doğrulama (`_stock_imei_valid` yeniden kullanılabilir).
-- `device_mark_arrived(id, arrived_on)`: IMEI şart.
+- `device_mark_arrived(id, arrived_on, imei default null)`: talepte IMEI yoksa `imei` parametresi şart; IMEI kaydı ve geliş tek işlemde.
 - `device_cancel_request(id, reason)`.
 - `device_reopen_request(id, reason)`: yalnız yönetici, `arrived` → `waiting`.
 - `device_catalog_suggest(q)`: marka/model önerisi (en çok 20).
